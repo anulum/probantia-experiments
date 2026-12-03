@@ -1,0 +1,28 @@
+{
+  "capabilities": [],
+  "claims": [],
+  "domain_runtime_dependencies": [],
+  "evidence_maturity": "architecture_only",
+  "lifecycle": "local_scaffold",
+  "owner_group": "SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION",
+  "planned_owned_schema_ids": [
+    "probantia_experiments.adapter_declaration.v1",
+    "probantia_experiments.inspection_report.v1",
+    "probantia_experiments.planted_challenge_set.v1",
+    "probantia_experiments.scorer_projection.v1"
+  ],
+  "qualified_owned_schema_ids": [],
+  "repository_name": "PROBANTIA-EXPERIMENTS",
+  "tooling_python": {
+    "actual_version": "3.13.16",
+    "design_baseline": "3.13",
+    "development_lock_sha256": "64ef85757ccf90a2599d5df842b1633c09455a1ed26611c03075e97a1dc227f7",
+    "supported_range": ">=3.13.16,<3.14"
+  },
+  "validation_profile": {
+    "id": "gotm.enterprise-repository-tier0.local-scaffold",
+    "profile_sha256": "f453a70eae008c41f8d26a1f495ec3636f64739bcedb9caac0bdf8774300905c",
+    "revision": "2026-10-04",
+    "standard_sha256": "8421674a61444474447fad2f4d2bfc54dc5a1ea12ae988785e57dbcab385938c"
+  }
+}

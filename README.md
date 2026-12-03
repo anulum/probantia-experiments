@@ -1,0 +1,109 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA-EXPERIMENTS — repository foundation
+-->
+
+# Probantia Experiments
+
+Probantia Experiments is being built to hold the Discovery side of each experiment: the adapters through which the discovery cycle inspects an experiment's inputs and outputs, without ever owning the domain model or its oracle. It covers:
+
+- one adapter per experiment, implementing the adapter protocol from Probantia Admission;
+- inspectors that check retained files, arrays and reported facts without recomputing domain decisions;
+- planted challenges that test whether a check can be fooled;
+- forecast scorers that project outcomes into the benchmark format.
+
+Probantia Experiments is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The group's seven repositories and their dependencies are described in the group map, `docs/ecosystem.md` in Probantia, which is written once the foundations are complete.
+
+**What this checkout holds:** repository validation tooling and documentation only. Full foundation qualification is in progress.
+
+There is no inspect, challenge or score command, no registered record format, and no experiment adapter, planted challenge or score.
+
+**What does not exist yet:**
+- an experiment adapter or inspector;
+- a planted challenge set;
+- a forecast scorer;
+- a registered record schema.
+
+## Boundary
+
+**What this project owns:**
+
+| Record | Scope |
+|---|---|
+| Adapter declaration | Which experiment an adapter serves, the protocol version and the pinned domain distribution it reads |
+| Inspection report | What an inspector checked, against which bound parameters, and every refusal |
+| Planted challenge set | Challenges committed before a cycle, realised only by a separate actor |
+| Scorer projection | A forecast score projected into the benchmark format, with its numeric environment |
+
+**Static imports:** only Probantia Admission and Congruentia Benchmark. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
+
+**Records read without importing their code:**
+
+| Source | Records consumed |
+|---|---|
+| Domain projects | released, pinned distributions and digest-pinned domain-side invocations |
+| Oracle editions | their published parameters by digest; an oracle rule is never restated as a literal |
+
+**Downstream:** Probantia loads its adapters through an entry point and never imports them.
+
+**Explicit non-claims and operating boundaries:**
+- No domain model, simulator or oracle lives here; oracle values stay with their domain.
+- An inspector checks; it never recomputes a domain decision.
+- Domain code is consumed only as a released, pinned distribution, never an editable sibling checkout.
+
+## Current tooling
+
+Repository controls inspect:
+- metadata and source attribution;
+- workflows and dependency alignment;
+- native documentation and repository inventory;
+- preflight orchestration.
+
+Metadata declares architecture-only maturity with empty implemented domain capability and claim inventories.
+
+- Use the exact environment in [Contributing](CONTRIBUTING.md).
+- Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.
+- See [Validation](VALIDATION.md) for the maintained validation scope.
+
+## Intended evidence
+
+Every inspection will bind the oracle edition's parameters by digest, and every score will carry its numeric environment so that a replay on another platform can reproduce it.
+
+None of the planned record schemas is registered or qualified by this foundation.
+
+## Documentation and support
+
+Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff).
+
+**Not claimed:**
+- a hosted service, released package or DOI;
+- a public CI status;
+- an inspected experiment, a challenge result or a score.
+
+## Licence
+
+Source is licensed under [AGPL-3.0-or-later](LICENSE). A commercial licence is available through the contact in [NOTICE](NOTICE.md).
+
+![ANULUM](docs/assets/anulum_logo_company.jpg)
+
+![Fortis Studio](docs/assets/fortis_studio_logo.jpg)
+
+## Text and data mining reservation
+The rightsholder, Miroslav Šotek (ANULUM), expressly reserves the use of the
+works in this repository for text and data mining, including the collection of
+this content for, and its use in, training, fine-tuning or evaluating machine
+learning and artificial intelligence models, in accordance with Article 4(3) of
+Directive (EU) 2019/790 and the national provisions transposing it.
+
+No permission for such use has been granted beyond what the licence in
+`LICENSE` grants. This reservation does not change that licence: uses the
+licence permits remain permitted on its terms, including its attribution and
+share-alike conditions.
+
+Reservation made on 2026-12-03. Requests for permission: contact the
+rightsholder through the contact listed in this repository.
