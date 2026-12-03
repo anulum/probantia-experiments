@@ -3774,7 +3774,7 @@
       "requirements-dev.txt": "64ef85757ccf90a2599d5df842b1633c09455a1ed26611c03075e97a1dc227f7",
       "requirements-rejection.in": "3534d6205a0e3149ddfae33c66e9c80f732ff2cd1ae2705d44646c549d853463",
       "requirements-rejection.txt": "1cb34ab8ed4bf470d6dee717fe0135020c35044b9f5b66fa783fe63fc199a3f5",
-      "workflow-provenance.json": "cef4d3ad62facf36ff9a2262fab280032301ea4598bfb95463002b6494da5ee7"
+      "workflow-provenance.json": "0b2768d15d036047e1cf150dca29b0ae9225609f139a73eda704ff81132c0da5"
     },
     "installed_metadata_sha256": {
       "mkdocs-1.6.1.dist-info/METADATA": "fc27725a75617c8fa3a63108f1086ec2149071d6f8edf790a30b586f7700b34e",

@@ -18,7 +18,7 @@
       "const": "architecture_only"
     },
     "lifecycle": {
-      "const": "local_scaffold"
+      "const": "public_repository"
     },
     "owner_group": {
       "const": "SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION"
@@ -30,6 +30,9 @@
         "probantia_experiments.planted_challenge_set.v1",
         "probantia_experiments.scorer_projection.v1"
       ]
+    },
+    "public_remote": {
+      "const": "https://github.com/anulum/probantia-experiments"
     },
     "qualified_owned_schema_ids": {
       "maxItems": 0,
@@ -95,6 +98,7 @@
     "lifecycle",
     "owner_group",
     "planned_owned_schema_ids",
+    "public_remote",
     "qualified_owned_schema_ids",
     "repository_name",
     "tooling_python",
