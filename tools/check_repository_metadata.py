@@ -24,7 +24,7 @@ LIFECYCLE = "public_repository"
 PUBLIC_REMOTE = "https://github.com/anulum/probantia-experiments"
 PROFILE_SHA256 = "f453a70eae008c41f8d26a1f495ec3636f64739bcedb9caac0bdf8774300905c"
 STANDARD_SHA256 = "8421674a61444474447fad2f4d2bfc54dc5a1ea12ae988785e57dbcab385938c"
-LOCK_SHA256 = "64ef85757ccf90a2599d5df842b1633c09455a1ed26611c03075e97a1dc227f7"
+LOCK_SHA256 = "1b4ef90f0073568f10c28f468948fe2fb5f7fb49d14a3da81e215c457da53814"
 MAX_INPUT_BYTES = 1_048_576
 #: The four record schemas this repository plans to own and byte-host, in contract order.
 PLANNED_OWNED_SCHEMA_IDS = (
