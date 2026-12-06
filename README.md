@@ -20,6 +20,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![REUSE status](https://api.reuse.software/badge/github.com/anulum/probantia-experiments)](https://api.reuse.software/info/github.com/anulum/probantia-experiments)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17491/badge)](https://www.bestpractices.dev/projects/17491)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/probantia-experiments/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/probantia-experiments)
 
 Probantia Experiments is being built to hold the Discovery side of each experiment: the adapters through which the discovery cycle inspects an experiment's inputs and outputs, without ever owning the domain model or its oracle. It covers:
 
