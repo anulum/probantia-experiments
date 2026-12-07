@@ -21,6 +21,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 [![REUSE status](https://api.reuse.software/badge/github.com/anulum/probantia-experiments)](https://api.reuse.software/info/github.com/anulum/probantia-experiments)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17491/badge)](https://www.bestpractices.dev/projects/17491)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/probantia-experiments/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/probantia-experiments)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24905898.svg)](https://doi.org/10.5281/zenodo.24905898)
 
 Probantia Experiments is being built to hold the Discovery side of each experiment: the adapters through which the discovery cycle inspects an experiment's inputs and outputs, without ever owning the domain model or its oracle. It covers:
 
@@ -90,10 +91,10 @@ None of the planned record schemas is registered or qualified by this foundation
 
 ## Documentation and support
 
-Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff).
+Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
-- a hosted service, released package or DOI;
+- a hosted service or released package;
 - a public CI status;
 - an inspected experiment, a challenge result or a score.
 

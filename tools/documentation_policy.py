@@ -20,7 +20,7 @@ MAX_BYTES = 2_097_152
 SELECTED_INPUTS = {
     "mkdocs.yml": "c3267d77f1ccd84f5cae4176becd117c2c4e857a1507221eeb5e2db65ac9c768",
     "tools/documentation_hooks.py": "fc537fc1e8cecb3218821349de6a123267d105f41b62ebe966dbc80f2b5882b7",
-    "CITATION.cff": "4c62584d92205f66610c51073d66e7a5287c218a9ad6ff90f56ad4fb450c7e32",
+    "CITATION.cff": "541da12979c251e4119f36963e281588256ac201f05268560a42711c28dfd5bc",
     ".zenodo.json": "9e6e1d9e9f37608dde1bb53da927f1af8fe6d931dffb284f74112e0c8daa628f",
 }
 ROOT_DOCUMENTS = frozenset(
@@ -95,6 +95,16 @@ UNSUPPORTED_CLAIM = re.compile(
     r"(?:pip3?|uv\s+pip)\s+install\s+probantia[-_]experiments|"
     r"probantia-experiments\s+(?:inspect|challenge|score)\b",
     re.IGNORECASE,
+)
+
+# The repository's Zenodo concept DOI, which always resolves to its newest archived release. Once
+# CITATION.cff declares it (``doi:`` followed by CONCEPT_DOI), a link (href or src) whose whole value
+# is one of DOI_LINKS is admitted: the README's DOI badge image and its doi.org target. Every other
+# DOI or doi.org reference, in a link or in visible text, stays refused.
+CONCEPT_DOI = "10.5281/zenodo.24905898"
+DOI_LINKS = (
+    "https://zenodo.org/badge/DOI/" + CONCEPT_DOI + ".svg",
+    "https://doi.org/" + CONCEPT_DOI,
 )
 
 
