@@ -33,7 +33,7 @@ LIFECYCLE = "release_or_deployment"
 PUBLIC_REMOTE = "https://github.com/anulum/probantia-experiments"
 PROFILE_SHA256 = "f453a70eae008c41f8d26a1f495ec3636f64739bcedb9caac0bdf8774300905c"
 STANDARD_SHA256 = "8421674a61444474447fad2f4d2bfc54dc5a1ea12ae988785e57dbcab385938c"
-LOCK_SHA256 = "bfa7a15b6a2bb890afbf20738e51d68eda5b8e3e86e332aa763e505e1d2e93d9"
+LOCK_SHA256 = "1af4a59d6ece0286c7edbc7ec35ae861e1ca1ecc5d13b81c01cc1c45465ec78f"
 MAX_INPUT_BYTES = 1_048_576
 
 
