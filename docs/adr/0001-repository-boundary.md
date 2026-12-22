@@ -17,6 +17,7 @@ The first experiments were built with their checks entangled in the cycle machin
 ## Decision
 
 **What Probantia Experiments owns:**
+
 - adapter declaration;
 - inspection report;
 - planted challenge set;
@@ -40,6 +41,7 @@ The first experiments were built with their checks entangled in the cycle machin
 **What it cannot qualify:** unimplemented schemas, checks or records.
 
 **Architectural consequences:**
+
 - The cycle stays generic; each experiment is one adapter.
 - Untested inspectors get behavioural tests before they move here, never after.
 - A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.

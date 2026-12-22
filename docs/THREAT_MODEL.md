@@ -23,11 +23,13 @@ Foundation qualification is in progress.
 ## Future domain inputs
 
 **Supplied data, with no authority.** The following inputs are treated strictly as supplied data:
+
 - domain distributions and their outputs;
 - retained files and arrays;
 - oracle editions.
 
 They grant no authority to:
+
 - compute an oracle value;
 - change a domain decision;
 - load an unpinned domain package.

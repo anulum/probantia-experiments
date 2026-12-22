@@ -13,6 +13,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 ## Current foundation
 
 **Being qualified:**
+
 - repository identity and legal texts;
 - architecture and governance;
 - native documentation;
@@ -27,12 +28,14 @@ PROBANTIA-EXPERIMENTS — repository foundation
 3. **Forecast scorers** projected into the benchmark format.
 
 **Enrolled with every implementation change:**
+
 - strict native typing and linting;
 - native documentation;
 - meaningful statement and branch coverage;
 - affected boundary tests and benchmarks.
 
 **Requires its own evidence and explicit approval:**
+
 - any experiment on real data;
 - public activation and release.
 

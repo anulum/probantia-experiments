@@ -37,6 +37,7 @@ Probantia Experiments is part of the **Scientific Discovery and Experimentation*
 There is no inspect, challenge or score command, no registered record format, and no experiment adapter, planted challenge or score.
 
 **What does not exist yet:**
+
 - an experiment adapter or inspector;
 - a planted challenge set;
 - a forecast scorer;
@@ -65,6 +66,7 @@ There is no inspect, challenge or score command, no registered record format, an
 **Downstream:** Probantia loads its adapters through an entry point and never imports them.
 
 **Explicit non-claims and operating boundaries:**
+
 - No domain model, simulator or oracle lives here; oracle values stay with their domain.
 - An inspector checks; it never recomputes a domain decision.
 - Domain code is consumed only as a released, pinned distribution, never an editable sibling checkout.
@@ -72,6 +74,7 @@ There is no inspect, challenge or score command, no registered record format, an
 ## Current tooling
 
 Repository controls inspect:
+
 - metadata and source attribution;
 - workflows and dependency alignment;
 - native documentation and repository inventory;
@@ -94,6 +97,7 @@ None of the planned record schemas is registered or qualified by this foundation
 Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
+
 - a hosted service or released package;
 - a public CI status;
 - an inspected experiment, a challenge result or a score.
@@ -119,6 +123,7 @@ Source is licensed under [AGPL-3.0-or-later](LICENSE). A commercial licence is a
 </p>
 
 ## Text and data mining reservation
+
 The rightsholder, Miroslav Šotek (ANULUM), expressly reserves the use of the
 works in this repository for text and data mining, including the collection of
 this content for, and its use in, training, fine-tuning or evaluating machine
