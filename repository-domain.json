@@ -15,9 +15,9 @@
   "qualified_owned_schema_ids": [],
   "repository_name": "PROBANTIA-EXPERIMENTS",
   "tooling_python": {
-    "actual_version": "3.13.16",
+    "actual_version": "3.13.18",
     "design_baseline": "3.13",
-    "development_lock_sha256": "f38f123711235bb89d112a89f3fd16da00125502bcb32353b170ec42ccfd7fb5",
+    "development_lock_sha256": "a41859d8cc458f79afd64aa55b0f54a58b15c18d1a55d9cb61e17014c93c7ca8",
     "supported_range": ">=3.13.16,<3.14"
   }
 }
