@@ -14,6 +14,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 
 The checkout contains:
 
+- the package `probantia-experiments`, whose command prints the declared design;
 - repository validation tooling;
 - dedicated tests;
 - workflow definitions;

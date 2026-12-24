@@ -10,7 +10,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 
 # Probantia Experiments
 
-Probantia Experiments is being built to hold the Discovery side of each experiment: adapters behind a protocol, inspectors that never recompute domain decisions, planted challenges and forecast scorers. Its current executable surface is repository validation tooling. It has no inspect, challenge or score command, no registered record format and no experiment adapter.
+Probantia Experiments is being built to hold the Discovery side of each experiment: adapters behind a protocol, inspectors that never recompute domain decisions, planted challenges and forecast scorers. Its current executable surface is the package `probantia-experiments`, whose command prints the declared design, and repository validation tooling. It has no inspect, challenge or score command, no registered record format and no experiment adapter.
 
 No domain model or oracle lives here, and an oracle rule is never restated as a literal.
 
