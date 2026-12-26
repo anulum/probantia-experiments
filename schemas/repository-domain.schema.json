@@ -149,7 +149,7 @@
           "const": "ab43cfe0f842d2ecb71dfb093575b55a1d7979b70e307718d4352c94eeeae830"
         },
         "supported_range": {
-          "const": ">=3.13.16,<3.14"
+          "const": ">=3.13.16,<3.16"
         }
       },
       "required": [
