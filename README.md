@@ -56,7 +56,7 @@ There is no inspect, challenge or score command, no registered record format, an
 | Planted challenge set | Challenges committed before a cycle, realised only by a separate actor |
 | Scorer projection | A forecast score projected into the benchmark format, with its numeric environment |
 
-**Static imports:** only Probantia Admission and Congruentia Benchmark. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
+**Static imports allowed by the design, none of them made yet:** only Probantia Admission and Congruentia Benchmark. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
 
 **Records read without importing their code:**
 
@@ -65,7 +65,7 @@ There is no inspect, challenge or score command, no registered record format, an
 | Domain projects | released, pinned distributions and digest-pinned domain-side invocations |
 | Oracle editions | their published parameters by digest; an oracle rule is never restated as a literal |
 
-**Downstream:** Probantia loads its adapters through an entry point and never imports them.
+**Planned downstream:** Probantia loads its adapters through an entry point and never imports them.
 
 **Explicit non-claims and operating boundaries:**
 
@@ -100,7 +100,7 @@ The [documentation](https://anulum.github.io/probantia-experiments/) has a tutor
 
 **Not claimed:**
 
-- a hosted service or released package;
+- a hosted service or a package on PyPI;
 - an inspected experiment, a challenge result or a score.
 
 ## Licence
