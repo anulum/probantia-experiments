@@ -24,7 +24,7 @@ from typing import BinaryIO, TextIO, cast
 
 from process_exit import run_main
 
-PROVENANCE_SHA256 = "3914a4175a44b0152c6fa1675735ceb76fcced2aaefff9418708b076d29f0584"
+PROVENANCE_SHA256 = "32f2798bd132f84f3ff4f7bf101535adeec4a9449f50a4632ac9f1eda0062bbd"
 RECEIPT_SIZE = 6965
 #: Tools released as an archive: the tool, the archive's name, size and SHA-256, the licence's name, the executable's
 #: size and SHA-256, and the folder inside the archive that holds both files, with its slash.
@@ -61,12 +61,12 @@ TOOL_FILES: tuple[tuple[str, str, int, str, str, int, str, str], ...] = (
     ),
     (
         "vale",
-        "vale_3.33.1_Linux_64-bit.tar.gz",
-        13979977,
-        "72ea3b5b3fd73a06c036e30327feba0d0f90b76bb0921164be389f3feeea6bf1",
+        "vale_3.33.2_Linux_64-bit.tar.gz",
+        13997699,
+        "ef04b950da574cc8eda6bc51293e49efae84026a6a8df7928a7f8ca0333af706",
         "LICENSE",
-        32968864,
-        "5d0bdcb875d7e50d332ac533ee0140c1a7a498a6673646196951f9c343f7746b",
+        33022112,
+        "665a304ef98919f7c56efa8039607e57244e8ec2ee2fba4874a51ea5ce8aa89f",
         "",
     ),
 )
