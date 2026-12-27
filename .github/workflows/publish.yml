@@ -37,7 +37,7 @@ jobs:
       attestations: write
       contents: read
       id-token: write
-    uses: anulum/probantia-experiments/.github/workflows/release-build.yml@dc7cd48cf0028304b3700bc4ef3f61320ade1cd0
+    uses: anulum/probantia-experiments/.github/workflows/release-build.yml@11b1ab4268393f9fa13cad437eb9cdbf1b40c637
     with:
       tag: ${{ github.event.release.tag_name || inputs.tag }}
   publish:
