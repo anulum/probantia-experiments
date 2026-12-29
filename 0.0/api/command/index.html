@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Architecture and repository foundation for experiment adapters, inspectors, planted challenges and forecast scorers">
+        <meta name="description" content="A frozen-rule score of paired improvements, and the design of experiment adapters, inspectors and planted challenges">
       
       
       
@@ -413,6 +413,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../improvement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improvement reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorials/first-report/" class="md-nav__link">
         
   
@@ -421,6 +475,60 @@
     
   
     Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first score
   
 
     
@@ -529,10 +637,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
             
   
   
@@ -550,8 +658,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -879,11 +987,13 @@ PROBANTIA-EXPERIMENTS — command reference
 -->
 
 <h1 id="the-probantia-experiments-command">The probantia-experiments command</h1>
-<p>The package installs one command, named after the project. Its one subcommand group is <code>describe</code>:</p>
+<p>The package installs one command, named after the project, with two subcommand groups:</p>
 <pre><code class="language-text">probantia-experiments describe
+probantia-experiments improvement score COHORT
+probantia-experiments improvement verify SCORE COHORT
 probantia-experiments --help
 </code></pre>
-<p>Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for <code>--help</code>, and chooses the exit code: 0 when described, 2 when refused, 3 when an input is unavailable or the report cannot be written and 4 for an invalid invocation, also when its report cannot be written. A missing or unknown group is an invalid invocation. See the <a href="../describe/">describe reference</a> for the <code>describe</code> group.</p>
+<p>Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for <code>--help</code>, and chooses the exit code: 0 when done, 2 when a document is refused, 3 when a file is unavailable or the report cannot be written, 4 for an invalid invocation, also when its report cannot be written, and 5 for a score that is not the score of its cohort. A missing or unknown group is an invalid invocation. See the <a href="../describe/">describe reference</a> and the <a href="../improvement/">improvement reference</a> for the two groups.</p>
 
 
 <div class="doc doc-object doc-module">
@@ -894,13 +1004,15 @@ probantia-experiments --help
     <div class="doc doc-contents first">
 
         <p>Run the <code>probantia-experiments</code> command: one entry point, one subcommand group per part.</p>
-<p>The command carries the project's name. Its one group is <code>describe</code>:</p>
+<p>The command carries the project's name and has two groups:</p>
 <p>.. code-block:: text</p>
 <pre><code>probantia-experiments describe
+probantia-experiments improvement score COHORT
+probantia-experiments improvement verify SCORE COHORT
 </code></pre>
-<p>Everything after the group name goes unchanged to the group's own entry point, here
-:func:<code>probantia_experiments.describe.main</code>. That entry point writes the report and chooses the
-exit code.</p>
+<p>Everything after the group name goes unchanged to the group's own entry point,
+:func:<code>probantia_experiments.describe.main</code> or :func:<code>probantia_experiments.improvement.main</code>. That
+entry point writes the report and chooses the exit code.</p>
 
 
 

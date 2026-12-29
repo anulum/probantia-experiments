@@ -1,6 +1,6 @@
 # Probantia Experiments
 
-> Architecture and repository foundation for experiment adapters, inspectors, planted challenges and forecast scorers
+> A frozen-rule score of paired improvements, and the design of experiment adapters, inspectors and planted challenges
 
 ## Documentation
 
@@ -9,7 +9,11 @@
 - [Validation tooling](validation-tooling/)
 - [Command reference](api/command/)
 - [Describe reference](api/describe/)
+- [Harness reference](api/harness/)
+- [Improvement reference](api/improvement/)
 - [Tutorial](tutorials/first-report/)
+- [Tutorial of a first step](tutorials/first-step/)
+- [Tutorial of a first score](tutorials/first-score/)
 - [Package description](package/)
 - [Data and authority boundaries](THREAT_MODEL/)
 - [Repository boundary](adr/0001-repository-boundary/)

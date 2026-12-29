@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Architecture and repository foundation for experiment adapters, inspectors, planted challenges and forecast scorers">
+        <meta name="description" content="A frozen-rule score of paired improvements, and the design of experiment adapters, inspectors and planted challenges">
       
       
       
         <link rel="canonical" href="https://anulum.github.io/probantia-experiments/0.0/tutorials/first-report/">
       
       
-        <link rel="prev" href="../../api/describe/">
+        <link rel="prev" href="../../api/improvement/">
       
       
-        <link rel="next" href="../../package/">
+        <link rel="next" href="../first-step/">
       
       
         
@@ -64,7 +64,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#read-the-declared-design-from-python" class="md-skip">
+        <a href="#read-the-declared-state-from-python" class="md-skip">
           Skip to content
         </a>
       
@@ -330,6 +330,60 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/improvement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improvement reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -440,6 +494,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../first-step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../package/" class="md-nav__link">
         
   
@@ -529,10 +637,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
             
   
   
@@ -550,8 +658,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -878,8 +986,8 @@ Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA-EXPERIMENTS — tutorial
 -->
 
-<h1 id="read-the-declared-design-from-python">Read the declared design from Python</h1>
-<p>This page takes a few minutes. It prints the repository's declared design, reads one field of it and shows how the package refuses. The checks run every example on this page and compare its output.</p>
+<h1 id="read-the-declared-state-from-python">Read the declared state from Python</h1>
+<p>This page takes a few minutes. It prints the repository's declared state, reads one field of it and shows how the package refuses. The checks run every example on this page and compare its output.</p>
 <h2 id="install-the-package">Install the package</h2>
 <p>From a checkout of the repository, with CPython 3.13.16 or later, up to 3.15:</p>
 <pre><code class="language-text">python -m pip install .
@@ -899,9 +1007,9 @@ probantia-experiments describe
 ('PROBANTIA-EXPERIMENTS', 'described')
 
 </code></pre>
-<p>The report states what the package does not do yet: it names no capability and makes no claim.</p>
+<p>The report states what the package does: it is a prototype, names its two capabilities and makes no claim.</p>
 <pre><code class="language-pycon">&gt;&gt;&gt; report[&quot;evidence_maturity&quot;], report[&quot;capabilities&quot;], report[&quot;claims&quot;]
-('architecture_only', [], [])
+('computational_prototype', ['experiment-harness', 'improvement-score'], [])
 
 </code></pre>
 <h2 id="see-a-refusal">See a refusal</h2>
@@ -920,7 +1028,7 @@ probantia-experiments describe
 descriptor_not_selected 2
 
 </code></pre>
-<p>The <a href="../../api/command/">command reference</a> and the <a href="../../api/describe/">describe reference</a> list every code.</p>
+<p>The <a href="../../api/command/">command reference</a> and the <a href="../../api/describe/">describe reference</a> list every code. The next tutorial <a href="../first-score/">scores a first cohort</a>.</p>
 
 
 

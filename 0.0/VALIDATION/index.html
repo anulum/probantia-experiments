@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Architecture and repository foundation for experiment adapters, inspectors, planted challenges and forecast scorers">
+        <meta name="description" content="A frozen-rule score of paired improvements, and the design of experiment adapters, inspectors and planted challenges">
       
       
       
@@ -331,6 +331,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/improvement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improvement reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/first-report/" class="md-nav__link">
         
   
@@ -339,6 +393,60 @@
     
   
     Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/first-step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/first-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first score
   
 
     
@@ -449,10 +557,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" checked>
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
             
   
   
@@ -470,8 +578,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_14">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -744,6 +852,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#experiment-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiment harness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#improvement-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improvement score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#maintained-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -819,6 +949,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#experiment-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiment harness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#improvement-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improvement score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#maintained-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -883,9 +1035,40 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <p><strong>Not qualified here:</strong></p>
 <ul>
 <li>any adapter schema;</li>
-<li>any inspector, challenge or scorer;</li>
+<li>any inspector or challenge;</li>
+<li>the experiment harness and the improvement score, beyond what their sections state;</li>
 <li>any experiment.</li>
 </ul>
+<h2 id="experiment-harness">Experiment harness</h2>
+<p>The first implemented capability is the harness that every experiment runs in, <code>probantia_experiments.common.harness</code>, with the frame, the custody of a secret and the random numbers derived from it in the modules beside it.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_common_frame.py</code>, <code>tests/test_common_step.py</code>, <code>tests/test_common_launch.py</code>, <code>tests/test_common_custody.py</code>, <code>tests/test_common_randomness.py</code>):</p>
+<ul>
+<li>a frame with one other byte, a changed document of the plan and a pin of another form are refused before anything is interpreted or started;</li>
+<li>without a declared network, a step, its child and its grandchild reach neither a numeric address nor a local socket by name or by path, while the same program reaches all of them once the frame declares a network;</li>
+<li>the calls that could stand in for a socket are refused, also in the conventions of an older machine;</li>
+<li>where the kernel refuses the isolation, or reports a success that never happened, no step runs;</li>
+<li>a step sees its declared variables only, and no process of it outlives a normal end, a bound, an interrupted or a killed harness;</li>
+<li>a launcher is told each ending, both outputs and every refusal, and it is told that nobody saw the end of a step whose isolating process was killed;</li>
+<li>a secret is released once, whatever the order of the calls, with six requests at the same time, and when the process is ended at each step of a release;</li>
+<li>the random numbers equal vectors that another program computed, and a second derivation from the definition alone.</li>
+</ul>
+<p><strong>Limits.</strong> The tests ran on Linux with the restriction of unprivileged user namespaces that Ubuntu 24.04 sets. The harness isolates the network and the processes of a step, not its files, its memory or its processor time. It cannot tell whether two names belong to two people. No experiment has run in it.</p>
+<h2 id="improvement-score">Improvement score</h2>
+<p>The second implemented capability is the score of a paired improvement over three alternatives, <code>probantia_experiments.improvement</code>, run as <code>probantia-experiments improvement score|verify</code> through the command module <code>probantia_experiments.command</code>.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_improvement.py</code>, <code>tests/test_improvement_command.py</code>, <code>tests/test_improvement_form.py</code>, <code>tests/test_improvement_properties.py</code>, <code>tests/test_improvement_score_schema.py</code>, <code>tests/test_student_quantiles.py</code>, <code>tests/test_strict_json.py</code>):</p>
+<ul>
+<li>the quantiles of Student's t round to every value taken from a published table, agree with their closed forms for one, two and four degrees of freedom and with an integration of the density that shares no formula with the package, and the stated error encloses the root at the edges of the permitted range;</li>
+<li>each of the six outcomes is reached, the first condition that holds decides, and the conditions behind it stay visible;</li>
+<li>the edges of the band around a threshold belong to the band;</li>
+<li>one alternative that does not pass is enough to prevent the outcome, whichever of the three it is;</li>
+<li>an epoch counts once, whatever its number of blocks, and every epoch and block that is left out is named and counted;</li>
+<li>the bootstrap equals a second program that draws the same resamples, and the variances equal an analysis of variance that was worked out by hand, also for epochs of different size;</li>
+<li>over generated cohorts, means and spreads agree with the standard library's statistics, and the order of epochs and blocks decides nothing;</li>
+<li>the reader and the hosted JSON Schema give one answer to each listed fault, except for the rules that the schema's description leaves to the reader;</li>
+<li>the schema of a score refuses a wrong value at every place of one, an incomplete set of alternatives and a secondary estimate that neither is complete nor says why not;</li>
+<li>every altered place of a recorded score is named with its meaning.</li>
+</ul>
+<p><strong>Limits.</strong> All cohorts of the tests are synthetic; no real experiment has been scored. The scorer reads values that were already averaged per arm. A confirmed score is the right computation from its document. Averaged values establish neither the pairing of the measurements nor the independence of the epochs; both are taken as stated. A score also does not show that the values, the exclusions or the time of the registration are as stated, or that the means of the epochs are close enough to a normal distribution for the bound to hold at its level. The reference page, <code>docs/api/improvement.md</code>, lists what a score does not show.</p>
 <h2 id="maintained-scope">Maintained scope</h2>
 <p>The Python repository controls and their dedicated tests are enrolled in:</p>
 <ul>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Architecture and repository foundation for experiment adapters, inspectors, planted challenges and forecast scorers">
+        <meta name="description" content="A frozen-rule score of paired improvements, and the design of experiment adapters, inspectors and planted challenges">
       
       
       
@@ -296,6 +296,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#implemented-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implemented capabilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Implemented capabilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The harness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The score
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#intended-domain-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -318,10 +357,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#planned-record-schemas" class="md-nav__link">
+  <a href="#record-schemas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Planned record schemas
+        Record schemas
       
     </span>
   </a>
@@ -424,6 +463,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/improvement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improvement reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/first-report/" class="md-nav__link">
         
   
@@ -432,6 +525,60 @@
     
   
     Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/first-step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/first-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first score
   
 
     
@@ -540,10 +687,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
             
   
   
@@ -561,8 +708,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -841,6 +988,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#implemented-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implemented capabilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Implemented capabilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The harness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The score
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#intended-domain-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -863,10 +1049,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#planned-record-schemas" class="md-nav__link">
+  <a href="#record-schemas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Planned record schemas
+        Record schemas
       
     </span>
   </a>
@@ -906,6 +1092,68 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <p><strong>What each control does:</strong> it inspects its fixed, declared local scope.</p>
 <p><strong>What received metadata cannot do:</strong> select another acceptance policy or grant domain authority.</p>
 <p>Foundation qualification is in progress.</p>
+<h2 id="implemented-capabilities">Implemented capabilities</h2>
+<p>The package has two capabilities, the <a href="../api/harness/">experiment harness</a> and the <a href="../api/improvement/">improvement score</a>. Neither imports the other.</p>
+<h3 id="the-harness">The harness</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>probantia_experiments.common.launch</code></td>
+<td>Starts one step for a launcher that keeps the record of a run</td>
+</tr>
+<tr>
+<td><code>probantia_experiments.common.harness</code></td>
+<td>Runs one step and reports how it ended</td>
+</tr>
+<tr>
+<td><code>probantia_experiments.common.custody</code></td>
+<td>Keeps a secret and releases it once</td>
+</tr>
+<tr>
+<td><code>probantia_experiments.common.randomness</code></td>
+<td>Derives random numbers from a released secret</td>
+</tr>
+<tr>
+<td><code>probantia_experiments.common.frame</code></td>
+<td>Admits the sealed frame and its documents</td>
+</tr>
+<tr>
+<td><code>probantia_experiments.common.refusal</code></td>
+<td>The refusal with a closed code</td>
+</tr>
+</tbody>
+</table>
+<p>The step and the custody do not import each other; both read the frame through the modules below them. <code>make discipline</code> refuses an import against this direction. The program that isolates a step imports the standard library only. A launcher finds the harness by an entry point; neither side imports the other.</p>
+<h3 id="the-score">The score</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>probantia_experiments.command</code></td>
+<td>One entry point that hands the arguments to a group</td>
+</tr>
+<tr>
+<td><code>probantia_experiments.improvement</code></td>
+<td>The score, its comparison with a recorded one and their command</td>
+</tr>
+<tr>
+<td><code>probantia_experiments.refusal</code></td>
+<td>The refusal of a document with a closed code</td>
+</tr>
+</tbody>
+</table>
+<p>Below them lie modules without a public interface: the secondary estimates above the primary result, the reader of the cohort document and the quantiles of Student's t below it, and strict JSON at the bottom. <code>make discipline</code> refuses an import against this direction.</p>
 <h2 id="intended-domain-boundaries">Intended domain boundaries</h2>
 <table>
 <thead>
@@ -944,14 +1192,20 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <li><strong>One-way imports.</strong> Adapters import Probantia Admission and Congruentia Benchmark only.</li>
 <li><strong>Dependencies.</strong> A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.</li>
 </ul>
-<h2 id="planned-record-schemas">Planned record schemas</h2>
+<h2 id="record-schemas">Record schemas</h2>
+<p>Implemented as prototypes, each hosted in <code>schemas/</code> and shipped with the package:</p>
+<ul>
+<li><code>probantia_experiments.improvement_cohort.v1</code></li>
+<li><code>probantia_experiments.improvement_score.v1</code></li>
+</ul>
+<p>Planned:</p>
 <ul>
 <li><code>probantia_experiments.adapter_declaration.v1</code></li>
 <li><code>probantia_experiments.inspection_report.v1</code></li>
 <li><code>probantia_experiments.planted_challenge_set.v1</code></li>
 <li><code>probantia_experiments.scorer_projection.v1</code></li>
 </ul>
-<p>These are planned identifiers. None of them is registered or qualified here.</p>
+<p>The planned identifiers are declarations. None of these four is registered or qualified here.</p>
 <p>Read <a href="../validation-tooling/">validation tooling</a> for the executable repository interfaces.</p>
 
 

@@ -1,0 +1,2403 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A frozen-rule score of paired improvements, and the design of experiment adapters, inspectors and planted challenges">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia-experiments/0.0/api/improvement/">
+      
+      
+        <link rel="prev" href="../harness/">
+      
+      
+        <link rel="next" href="../../tutorials/first-report/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Improvement reference - Probantia Experiments</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#improvement-score" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia Experiments" class="md-header__button md-logo" aria-label="Probantia Experiments" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia Experiments
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Improvement reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia Experiments" class="md-nav__button md-logo" aria-label="Probantia Experiments" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia Experiments
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improvement reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improvement reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-cohort-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The cohort document
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-primary-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The primary result
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The outcome
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secondary-estimates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secondary estimates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#numbers-and-digests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numbers and digests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking a score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-score-does-not-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a score does not show
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.improvement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        improvement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.improvement.Difference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Difference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.improvement.differences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        differences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.improvement.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.improvement.score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-refusal-of-a-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The refusal of a document
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        refusal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.refusal.DocumentError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DocumentError
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DocumentError">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.refusal.DocumentError.__str__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __str__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-cohort-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The cohort document
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-primary-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The primary result
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The outcome
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secondary-estimates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secondary estimates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#numbers-and-digests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numbers and digests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking a score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-score-does-not-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a score does not show
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.improvement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        improvement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.improvement.Difference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Difference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.improvement.differences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        differences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.improvement.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.improvement.score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        score
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-refusal-of-a-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The refusal of a document
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        refusal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.refusal.DocumentError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DocumentError
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DocumentError">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.refusal.DocumentError.__str__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __str__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA-EXPERIMENTS — improvement reference
+-->
+
+<h1 id="improvement-score">Improvement score</h1>
+<p>The <code>improvement</code> group of the <a href="../command/"><code>probantia-experiments</code> command</a> decides whether one model improves on three alternatives. It reads the paired improvements of an experiment and a rule that was frozen before the experiment ran, and gives one of six outcomes with every number behind it.</p>
+<pre><code class="language-text">probantia-experiments improvement score COHORT
+probantia-experiments improvement verify SCORE COHORT
+</code></pre>
+<p><code>score</code> prints the score of a cohort document as one line of JSON. <code>verify</code> computes a recorded score again and names every place that differs. The <a href="../../tutorials/first-score/">tutorial</a> goes through both. All cohorts on these pages and in the tests are synthetic; no real experiment has been scored.</p>
+<h2 id="words">Words</h2>
+<ul>
+<li>An <em>improvement</em> is a difference between two models on the same data: by how much the scored model was better than an alternative. It is negative where the model was worse.</li>
+<li>An <em>arm</em> is one part of a block, for example one kind of question. All arms count equally.</li>
+<li>A <em>block</em> is one repetition of all arms.</li>
+<li>An <em>epoch</em> is a period whose blocks share their conditions, for example one day or one session.</li>
+</ul>
+<p>Blocks of one epoch are alike because of what they share. Counting them as independent would make an interval too narrow. The epoch is therefore the unit of inference: <code>K</code> eligible epochs give <code>K - 1</code> degrees of freedom, however many blocks they hold.</p>
+<h2 id="the-cohort-document">The cohort document</h2>
+<p>The document is strict JSON of at most 16 MiB in the closed form of the schema <code>probantia_experiments.improvement_cohort.v1</code>, which the package ships as <code>schemas/improvement_cohort.v1.schema.json</code>. Decimal numbers travel as text, with at most 15 digits before the point and 40 after it, and are taken exactly.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_id</code></td>
+<td><code>probantia_experiments.improvement_cohort.v1</code>.</td>
+</tr>
+<tr>
+<td><code>registration_sha256</code>, <code>planning_sha256</code></td>
+<td>The digests of the study's registration and of its planning record, as the author states them. The score repeats them.</td>
+</tr>
+<tr>
+<td><code>enrolment_complete</code></td>
+<td>Whether every epoch that was enrolled is listed.</td>
+</tr>
+<tr>
+<td><code>rule</code></td>
+<td>The frozen rule, below.</td>
+</tr>
+<tr>
+<td><code>epochs</code></td>
+<td>At most 1000 epochs, each with an <code>epoch_id</code> and at most 1000 <code>blocks</code>. An epoch that gave nothing is listed with no block.</td>
+</tr>
+</tbody>
+</table>
+<p>The scorer reads values that were already averaged: one number for every alternative and arm of a block. The single measurements behind it are not in the document, so nothing about them is checked.</p>
+<p>A block has a <code>block_id</code>, which is unique in its epoch. An eligible block has <code>excluded_for: null</code>, one value for every alternative and arm in <code>improvements</code>, and in <code>samples</code> the number of single measurements behind each arm or <code>null</code>. An excluded block states its reason as one word in <code>excluded_for</code> and has <code>null</code> in the other two: a block whose values are listed cannot be left out.</p>
+<table>
+<thead>
+<tr>
+<th>Member of <code>rule</code></th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unit</code></td>
+<td>The unit of the values, of the margin and of the width, as one word.</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td>The smallest improvement that matters in practice, above zero.</td>
+</tr>
+<tr>
+<td><code>alpha</code></td>
+<td>The error of each one-sided bound, above zero and below one half, with at most 12 decimals.</td>
+</tr>
+<tr>
+<td><code>interval_level</code></td>
+<td>The level of the two-sided interval whose width is judged, between zero and one, with at most 12 decimals.</td>
+</tr>
+<tr>
+<td><code>maximum_width</code></td>
+<td>The largest interval width that counts as precise, above zero.</td>
+</tr>
+<tr>
+<td><code>minimum_epochs</code></td>
+<td>The fewest eligible epochs that support a decision, at least two.</td>
+</tr>
+<tr>
+<td><code>minimum_eligible_blocks</code></td>
+<td>The fewest eligible blocks that make an epoch eligible, at least one.</td>
+</tr>
+<tr>
+<td><code>alternatives</code></td>
+<td>The names of exactly three alternatives.</td>
+</tr>
+<tr>
+<td><code>arms</code></td>
+<td>The names of the arms, at most 64.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-primary-result">The primary result</h2>
+<p>The value of a block is the equal mean of its arms, the value of an epoch the equal mean of its eligible blocks, and the estimate the equal mean of the eligible epochs. For every alternative, with the mean <code>m</code> and the standard deviation <code>s</code> of the <code>K</code> epoch values and the quantile <code>t</code> of Student's distribution with <code>K - 1</code> degrees of freedom:</p>
+<ul>
+<li><code>lower_bound</code> is <code>m - t(1 - alpha) * s / sqrt(K)</code>, the end of a one-sided confidence interval;</li>
+<li><code>width</code> is <code>2 * t((1 + interval_level) / 2) * s / sqrt(K)</code>, the width of a two-sided interval.</li>
+</ul>
+<p>Every bound and width is then compared with its threshold. The relation is <code>above</code>, <code>below</code> or <code>within</code>; a number within <code>1e-12 * max(1, threshold)</code> of the threshold, edges included, is <code>within</code>, and nothing is concluded from it. The comparison takes the exact value of the reported number, never the copy in <code>display</code>.</p>
+<p>The claim that the model improves on three alternatives is the claim that it improves on each of them. All three bounds have to pass, each at the level <code>alpha</code>, and the error of the joint claim is still at most <code>alpha</code>. This is an intersection-union test (R. L. Berger, Multiparameter Hypothesis Testing and Acceptance Sampling, <em>Technometrics</em> 24, 1982, 295–300).</p>
+<h2 id="the-outcome">The outcome</h2>
+<p>The first line that applies is the outcome:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Applies when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>incomplete_enrolment</code></td>
+<td>The document says that enrolled epochs are missing.</td>
+</tr>
+<tr>
+<td><code>insufficient_support</code></td>
+<td>Fewer epochs are eligible than <code>minimum_epochs</code>.</td>
+</tr>
+<tr>
+<td><code>practically_established</code></td>
+<td>Every lower bound is above the margin.</td>
+</tr>
+<tr>
+<td><code>insufficient_precision</code></td>
+<td>At least one interval is wider than <code>maximum_width</code>.</td>
+</tr>
+<tr>
+<td><code>detected_below_margin</code></td>
+<td>Every lower bound is above zero.</td>
+</tr>
+<tr>
+<td><code>not_detected</code></td>
+<td>None of these.</td>
+</tr>
+</tbody>
+</table>
+<p>No outcome hides another fact. <code>conditions</code> states all five conditions beside the outcome, so an established improvement with a wide interval still shows <code>failed_precision: true</code>, and an incomplete cohort still shows where its bounds lie. <code>counts</code> has the epochs that were enrolled and are eligible, and the blocks that were enrolled, are eligible and are included; a block of an epoch that is left out is eligible and not included. <code>excluded</code> names every epoch that is left out and every excluded block with its reason. With fewer than two eligible epochs there is no spread and <code>components</code> is <code>null</code>.</p>
+<p><code>score</code> exits with 0 for each of the six outcomes. The outcome is in the report, not in the exit code.</p>
+<h2 id="secondary-estimates">Secondary estimates</h2>
+<p>Three other estimates stand beside the primary result, which is complete before they are computed. Each names it by <code>primary_sha256</code> and <code>projection_sha256</code>, states its own epochs and blocks, and has the status <code>completed</code> or <code>failed</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Estimate</th>
+<th>Fails with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>epoch_bootstrap</code></td>
+<td>The percentile interval of the mean at <code>interval_level</code> from 4000 resamples of whole epochs, drawn with SplitMix64. The seed is an arbitrary number, fixed for every cohort and stated in the score. The alternatives share the draws.</td>
+<td><code>insufficient_support</code> with fewer than two epochs.</td>
+</tr>
+<tr>
+<td><code>epoch_random_effects</code></td>
+<td>The variances between and within epochs from a one-way analysis of variance, also for epochs of different size. A negative estimate is cut to zero and marked.</td>
+<td><code>insufficient_support</code>; <code>one_block_per_epoch</code> when no epoch has a second block.</td>
+</tr>
+<tr>
+<td><code>pooled_samples</code></td>
+<td>The mean over all samples of all eligible blocks, also those of an epoch that is left out; its denominators count the epochs with such a block.</td>
+<td><code>no_eligible_block</code>; <code>sample_counts_not_supplied</code> when an eligible block does not state them.</td>
+</tr>
+</tbody>
+</table>
+<p>The pooled mean answers another question than the primary result: it lets the arms and epochs with the most samples decide, and it can have the opposite sign. The methods are described by B. Efron and R. J. Tibshirani (<em>An Introduction to the Bootstrap</em>, Chapman and Hall/CRC, 1994), S. R. Searle, G. Casella and C. E. McCulloch (<em>Variance Components</em>, Wiley, 1992) and G. L. Steele, D. Lea and C. H. Flood (Fast splittable pseudorandom number generators, OOPSLA 2014, 453–472).</p>
+<h2 id="numbers-and-digests">Numbers and digests</h2>
+<p>Sums, means and squares are exact. The quantile is computed for whole degrees of freedom from finite sums (Abramowitz and Stegun, <em>Handbook of Mathematical Functions</em>, 26.7.3 and 26.7.4) in decimal arithmetic of eighty digits, with an error below <code>1e-30</code>. Each result is then rounded once to the nearest binary64 number and written as the shortest text that reads back as this number. The score is therefore the same on every platform. <code>numeric_environment</code> names the interpreter and the machine that computed it, as the running process states them; <code>verify</code> checks only its form, because no number depends on it.</p>
+<p>The score has two digests, each for its own purpose. Both are SHA-256 over the canonical form of <a href="https://www.rfc-editor.org/rfc/rfc8785">RFC 8785</a>.</p>
+<ul>
+<li><code>primary_sha256</code> identifies the whole primary result with every digit. Cite it when you mean this result and no other; it changes when any number changes.</li>
+<li><code>projection_sha256</code> identifies the decision. It covers the primary result without this member and with the <code>relations</code> of each alternative in place of its component, so no mean, bound or width is in it. Another implementation whose last digits differ gets the same digest when it decided alike from the same document. It does not show that the numbers agree.</li>
+</ul>
+<p>The score has the closed form of the schema <code>probantia_experiments.improvement_score.v1</code>, which the package ships as <code>schemas/improvement_score.v1.schema.json</code>.</p>
+<h2 id="checking-a-score">Checking a score</h2>
+<p><code>verify</code> prints <code>confirmed</code> and exits with 0 when the recorded score is the score of the cohort. Otherwise it prints <code>differs</code>, exits with 5 and lists every place that differs with its meaning. The numeric environment may be any.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alternative_set_incomplete</code></td>
+<td>The components are not those of the three alternatives.</td>
+</tr>
+<tr>
+<td><code>another_cohort</code></td>
+<td>The digest of the cohort, of its registration or of its planning record.</td>
+</tr>
+<tr>
+<td><code>component_inconsistent</code></td>
+<td>A number of an alternative or its copy for reading.</td>
+</tr>
+<tr>
+<td><code>conditions_inconsistent</code></td>
+<td>A condition of the rule, such as a failed precision that is not shown.</td>
+</tr>
+<tr>
+<td><code>counts_inconsistent</code></td>
+<td>A denominator.</td>
+</tr>
+<tr>
+<td><code>exclusions_inconsistent</code></td>
+<td>The epochs or blocks that were left out.</td>
+</tr>
+<tr>
+<td><code>inference_unit_not_epoch</code></td>
+<td>The unit of inference, its number or the degrees of freedom.</td>
+</tr>
+<tr>
+<td><code>invalid_environment</code></td>
+<td>A part of the numeric environment is no short text.</td>
+</tr>
+<tr>
+<td><code>invalid_value</code></td>
+<td>The document is no score, or a member with one possible value has another.</td>
+</tr>
+<tr>
+<td><code>missing_field</code></td>
+<td>A member is missing.</td>
+</tr>
+<tr>
+<td><code>outcome_inconsistent</code></td>
+<td>The outcome does not follow from the conditions.</td>
+</tr>
+<tr>
+<td><code>precedence_not_exact</code></td>
+<td>The order of the outcomes.</td>
+</tr>
+<tr>
+<td><code>primary_digest_mismatch</code></td>
+<td>The digest of the primary result.</td>
+</tr>
+<tr>
+<td><code>projection_digest_mismatch</code></td>
+<td>The digest of the decisions.</td>
+</tr>
+<tr>
+<td><code>relation_inconsistent</code></td>
+<td>How a bound or a width lies to its threshold.</td>
+</tr>
+<tr>
+<td><code>rule_inconsistent</code></td>
+<td>The rule is not the one of the cohort.</td>
+</tr>
+<tr>
+<td><code>secondary_inconsistent</code></td>
+<td>A secondary estimate or its denominators.</td>
+</tr>
+<tr>
+<td><code>secondary_not_bound_to_primary</code></td>
+<td>A secondary estimate names another primary result.</td>
+</tr>
+<tr>
+<td><code>unexpected_field</code></td>
+<td>A member that no score has.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="refusals">Refusals</h2>
+<p>A document that breaks its form is refused with exit code 2 and one of these codes, and a file that cannot be read with exit code 3. The report names the file and the place, never the content.</p>
+<table>
+<thead>
+<tr>
+<th>Code in the report</th>
+<th>Exit code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte_order_mark</code></td>
+<td>2</td>
+<td>The document starts with a byte order mark.</td>
+</tr>
+<tr>
+<td><code>document_too_large</code></td>
+<td>2</td>
+<td>The document has more than 16 MiB.</td>
+</tr>
+<tr>
+<td><code>duplicate_key</code></td>
+<td>2</td>
+<td>An object names a member twice.</td>
+</tr>
+<tr>
+<td><code>duplicate_name</code></td>
+<td>2</td>
+<td>Two epochs, two blocks of an epoch, two arms or two alternatives have one name.</td>
+</tr>
+<tr>
+<td><code>file_unavailable</code></td>
+<td>3</td>
+<td>The file cannot be opened or read.</td>
+</tr>
+<tr>
+<td><code>float_not_allowed</code></td>
+<td>2</td>
+<td>A fraction stands as a number instead of as text.</td>
+</tr>
+<tr>
+<td><code>integer_out_of_range</code></td>
+<td>2</td>
+<td>An integer is beyond the range that every JSON reader keeps exact.</td>
+</tr>
+<tr>
+<td><code>invalid_arguments</code></td>
+<td>4</td>
+<td>The command was called with arguments that its usage does not know.</td>
+</tr>
+<tr>
+<td><code>invalid_unicode</code></td>
+<td>2</td>
+<td>A text holds a lone surrogate.</td>
+</tr>
+<tr>
+<td><code>invalid_value</code></td>
+<td>2</td>
+<td>A value has the right type and not the right form or size.</td>
+</tr>
+<tr>
+<td><code>missing_field</code></td>
+<td>2</td>
+<td>A member is missing, for example an arm of the rule.</td>
+</tr>
+<tr>
+<td><code>nesting_too_deep</code></td>
+<td>2</td>
+<td>The document is nested too deeply.</td>
+</tr>
+<tr>
+<td><code>non_finite_number</code></td>
+<td>2</td>
+<td>A number is <code>NaN</code> or infinite.</td>
+</tr>
+<tr>
+<td><code>not_json</code></td>
+<td>2</td>
+<td>The document is not one JSON value.</td>
+</tr>
+<tr>
+<td><code>not_regular_file</code></td>
+<td>2</td>
+<td>The path is a link, a folder, a pipe, a socket or a device.</td>
+</tr>
+<tr>
+<td><code>not_single_link</code></td>
+<td>2</td>
+<td>The file has a second name through which it could change.</td>
+</tr>
+<tr>
+<td><code>not_utf8</code></td>
+<td>2</td>
+<td>The document is not UTF-8.</td>
+</tr>
+<tr>
+<td><code>too_many_members</code></td>
+<td>2</td>
+<td>There are more epochs, blocks, arms or alternatives than permitted.</td>
+</tr>
+<tr>
+<td><code>unexpected_field</code></td>
+<td>2</td>
+<td>A member that the form does not know, for example an arm that the rule does not name.</td>
+</tr>
+<tr>
+<td><code>values_of_excluded_block</code></td>
+<td>2</td>
+<td>An excluded block has values or samples.</td>
+</tr>
+<tr>
+<td><code>wrong_type</code></td>
+<td>2</td>
+<td>A value has another type.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-a-score-does-not-show">What a score does not show</h2>
+<ul>
+<li><strong>How the values came about.</strong> The improvements, the numbers of samples and the reasons of exclusions are taken as stated. The values were averaged before they reached the document. Neither the data nor the forecasts behind them are read.</li>
+<li><strong>That the pairs are pairs.</strong> An improvement is a paired difference only if both models were evaluated on the same data. Averaged values cannot show that. A confirmed score does not prove that the paired measurements really were paired.</li>
+<li><strong>That the epochs are independent.</strong> Averaged values cannot show this either. Conditions that several epochs share, or data that occur in more than one of them, make the bound too good, and nothing in the document reveals it. Independence is taken as stated by whoever divided the study into epochs.</li>
+<li><strong>That the rule came first.</strong> The digests of the registration and of the planning record are repeated, not looked up. Whether the rule in the document is the registered one, and whether every enrolled epoch is listed, has to be checked where these records are.</li>
+<li><strong>That the exclusions were fair.</strong> They are counted and named. Blocks that were excluded after their values were seen bias every number here.</li>
+<li><strong>That the bound holds at its level.</strong> It does when the epoch values are independent and their mean is close to a normal distribution. A trend over many epochs or a few extreme epochs break this, and a small number of epochs cannot show it.</li>
+<li><strong>Certainty from equal epochs.</strong> When all epoch values are equal, the width is zero and the bound is the mean. That says something about the source of the values, for example that they were rounded or copied, and not that the improvement is exact.</li>
+<li><strong>Equality.</strong> <code>not_detected</code> and <code>insufficient_precision</code> are no evidence that the models are equally good.</li>
+<li><strong>Anything beyond the comparison.</strong> The outcome is about these three alternatives, under conditions like those of the enrolled epochs. It does not say that the model is true, why it is better or how it does with other data.</li>
+<li><strong>A result while data still arrive.</strong> The rule holds for one analysis of the complete cohort. Whoever scores after every epoch and stops at the first good outcome has a larger error than <code>alpha</code>.</li>
+</ul>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_experiments.improvement"></a>
+    <div class="doc doc-contents first">
+
+        <p>Decide by a frozen rule whether one model improves on three alternatives, epoch by epoch.</p>
+<p>A cohort document states paired improvements: for every block and arm, by how much the model was
+better than each of three alternatives, as a mean that was already taken over the arm's samples.
+The blocks lie in epochs, such as the days of a study. Blocks of one epoch share its conditions, so
+the epoch is the unit of inference: <code>K</code> epochs give <code>K - 1</code> degrees of freedom, however many
+blocks they hold.</p>
+<p>For every alternative the score has a one-sided lower confidence bound of the mean improvement from
+Student's t distribution, and the width of a two-sided interval. The model improves on the
+alternatives only if it improves on each of them, so every one of the three bounds has to pass, and
+no correction for testing three is needed (an intersection-union test; Berger, Technometrics 24,
+1982, pages 295 to 300). One of six outcomes follows in a fixed order. The score
+states every condition beside it, all denominators and everything that was left out.</p>
+<p>The command scores a document, and checks a score that somebody else hands over by computing it
+again:</p>
+<p>.. code-block:: text</p>
+<pre><code>probantia-experiments improvement score COHORT
+probantia-experiments improvement verify SCORE COHORT
+</code></pre>
+<p>The numbers do not depend on the platform, so the comparison is exact.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_experiments.improvement.Difference" class="doc doc-heading">
+            <code>Difference</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One place at which a score is not the score of its cohort.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.improvement.Difference.code">code</span></code></td>
+            <td>
+                  <code><span title="probantia_experiments.improvement.DifferenceCode">DifferenceCode</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the difference means, one of a closed list.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.improvement.Difference.place">place</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Where it is, by the names of the members; empty for the whole document.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.improvement.differences" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">differences</span><span class="p">(</span><span class="n">record</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">cohort</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Difference</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Compare a recorded score with the score of its cohort, computed again.</p>
+<p>:class:<code>~probantia_experiments.refusal.DocumentError</code> refuses a record or a cohort that is not
+strict JSON, and a cohort that departs from its closed form.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>record</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The score as the command printed it, strict JSON.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>cohort</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The document of the cohort that it should be the score of.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Difference
+
+
+  
+      dataclass
+   (probantia_experiments.improvement.Difference)" href="#probantia_experiments.improvement.Difference">Difference</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every place at which the two differ, in the order of the record; empty when the recorded
+score is the score of the cohort. The environment in which the score was computed may be
+any.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.improvement.main" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="n">TextIO</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run the improvement command and print one JSON report.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>argv</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>score COHORT</code> or <code>verify SCORE COHORT</code>; the process arguments when omitted.
+<code>--help</code>, alone or after one of the two words, prints usage.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output</code>
+            </td>
+            <td>
+                  <code><span title="typing.TextIO">TextIO</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Report destination, defaulting to standard output.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Zero for a scored cohort, whatever its outcome is, and for a confirmed score; 5 for a
+score that differs from the one computed again. 2 when a document is refused, 3 for a file
+that cannot be read and 4 for an invalid invocation. A report that cannot be written turns
+a lower code into 3. Help exits zero.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">main</span><span class="p">([</span><span class="s2">"verify"</span><span class="p">,</span> <span class="s2">"score.json"</span><span class="p">])</span>
+<span class="go">{"code": "invalid_arguments", "status": "invalid_invocation"}</span>
+<span class="go">4</span>
+</code></pre></div>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.improvement.score" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">score</span><span class="p">(</span><span class="n">cohort</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Score a cohort document. The same document gives the same score on every platform.</p>
+<p>:class:<code>~probantia_experiments.refusal.DocumentError</code> refuses a document that is not strict
+JSON or departs from its closed form.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>cohort</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The document of the cohort, strict JSON.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="probantia_experiments._strict_json.JsonValue">JsonValue</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>primary</code>, the primary result with the outcome; <code>primary_sha256</code>, the digest of its
+canonical form; and <code>secondary</code>, three other estimates that name the primary result by
+its digests and cannot change it.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">epoch</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">by_arm</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"short"</span><span class="p">:</span> <span class="n">value</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">:</span> <span class="n">value</span><span class="p">}</span>
+<span class="gp">... </span>    <span class="n">block</span> <span class="o">=</span> <span class="p">{</span>
+<span class="gp">... </span>        <span class="s2">"block_id"</span><span class="p">:</span> <span class="s2">"block-1"</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"excluded_for"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"improvements"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"constant"</span><span class="p">:</span> <span class="n">by_arm</span><span class="p">,</span> <span class="s2">"trend"</span><span class="p">:</span> <span class="n">by_arm</span><span class="p">,</span> <span class="s2">"last_value"</span><span class="p">:</span> <span class="n">by_arm</span><span class="p">},</span>
+<span class="gp">... </span>        <span class="s2">"samples"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="p">}</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="p">{</span><span class="s2">"epoch_id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"epoch-</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"blocks"</span><span class="p">:</span> <span class="p">[</span><span class="n">block</span><span class="p">]}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cohort</span> <span class="o">=</span> <span class="p">{</span>
+<span class="gp">... </span>    <span class="s2">"schema_id"</span><span class="p">:</span> <span class="s2">"probantia_experiments.improvement_cohort.v1"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"registration_sha256"</span><span class="p">:</span> <span class="s2">"1"</span> <span class="o">*</span> <span class="mi">64</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"planning_sha256"</span><span class="p">:</span> <span class="s2">"2"</span> <span class="o">*</span> <span class="mi">64</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"enrolment_complete"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="s2">"rule"</span><span class="p">:</span> <span class="p">{</span>
+<span class="gp">... </span>        <span class="s2">"unit"</span><span class="p">:</span> <span class="s2">"bits_per_question"</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"margin"</span><span class="p">:</span> <span class="s2">"0.03"</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"alpha"</span><span class="p">:</span> <span class="s2">"0.05"</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"interval_level"</span><span class="p">:</span> <span class="s2">"0.95"</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"maximum_width"</span><span class="p">:</span> <span class="s2">"0.2"</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"minimum_epochs"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"minimum_eligible_blocks"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="s2">"alternatives"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"constant"</span><span class="p">,</span> <span class="s2">"trend"</span><span class="p">,</span> <span class="s2">"last_value"</span><span class="p">],</span>
+<span class="gp">... </span>        <span class="s2">"arms"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"short"</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="p">},</span>
+<span class="gp">... </span>    <span class="s2">"epochs"</span><span class="p">:</span> <span class="p">[</span><span class="n">epoch</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"0.10"</span><span class="p">),</span> <span class="n">epoch</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"0.12"</span><span class="p">),</span> <span class="n">epoch</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"0.14"</span><span class="p">)],</span>
+<span class="gp">... </span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">primary</span> <span class="o">=</span> <span class="n">score</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">cohort</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())[</span><span class="s2">"primary"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">primary</span><span class="p">[</span><span class="s2">"outcome"</span><span class="p">]</span>
+<span class="go">'practically_established'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">primary</span><span class="p">[</span><span class="s2">"components"</span><span class="p">][</span><span class="s2">"trend"</span><span class="p">][</span><span class="s2">"display"</span><span class="p">][</span><span class="s2">"lower_bound"</span><span class="p">]</span>
+<span class="go">'0.0862829107831'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cohort</span><span class="p">[</span><span class="s2">"enrolment_complete"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">score</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">cohort</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())[</span><span class="s2">"primary"</span><span class="p">][</span><span class="s2">"outcome"</span><span class="p">]</span>
+<span class="go">'incomplete_enrolment'</span>
+</code></pre></div>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="the-refusal-of-a-document">The refusal of a document</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_experiments.refusal"></a>
+    <div class="doc doc-contents first">
+
+        <p>Refuse a document or a file with one stable code.</p>
+<p>Every reader of the package raises :class:<code>DocumentError</code>. Its code is one of a closed list; its
+detail names the place in the document and never repeats what stands there.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_experiments.refusal.DocumentError" class="doc doc-heading">
+            <code>DocumentError</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="ValueError">ValueError</span></code></p>
+
+
+
+        <p>Refusal of a document or of a file, with a stable code.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>code</code>
+            </td>
+            <td>
+                  <code><span title="probantia_experiments.refusal.RefusalCode">RefusalCode</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Stable refusal code.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>detail</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bounded context that names the place, never the refused content.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">error</span> <span class="o">=</span> <span class="n">DocumentError</span><span class="p">(</span><span class="s2">"missing_field"</span><span class="p">,</span> <span class="s2">"rule lacks alpha"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">error</span><span class="o">.</span><span class="n">code</span>
+<span class="go">'missing_field'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+<span class="go">'missing_field: rule lacks alpha'</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_experiments.refusal.DocumentError.__str__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__str__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the code and the detail in one line.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

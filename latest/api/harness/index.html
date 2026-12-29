@@ -1,0 +1,4683 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A frozen-rule score of paired improvements, and the design of experiment adapters, inspectors and planted challenges">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia-experiments/0.0/api/harness/">
+      
+      
+        <link rel="prev" href="../describe/">
+      
+      
+        <link rel="next" href="../improvement/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Harness reference - Probantia Experiments</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#experiment-harness" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia Experiments" class="md-header__button md-logo" aria-label="Probantia Experiments" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia Experiments
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Harness reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia Experiments" class="md-nav__button md-logo" aria-label="Probantia Experiments" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia Experiments
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The frame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-isolation-of-a-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The isolation of a step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The isolation of a step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-not-isolated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not isolated
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where it runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-somebody-interferes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When somebody interferes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#under-a-launcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Under a launcher
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#randomness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Randomness
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Randomness">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        harness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.harness.Limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.harness.Limits.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.harness.StepReport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StepReport
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.harness.run_step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        launch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.launch.StartedStep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StartedStep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.launch.start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        frame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.frame.Commitment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commitment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.frame.SealedFrame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SealedFrame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.frame.read_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_frame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        custody
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.custody.commit_secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        commit_secret
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.custody.release_secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        release_secret
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        randomness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Randomness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Randomness
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Randomness">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Randomness.stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stream
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stream
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stream">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Stream.below" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        below
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Stream.block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        block
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Stream.fraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Stream.shuffled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shuffled
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.commitment_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        commitment_sha256
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.open_release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        open_release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        refusal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.refusal.HarnessRefusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HarnessRefusal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HarnessRefusal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.refusal.HarnessRefusal.__str__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __str__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../improvement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improvement reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The frame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-isolation-of-a-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The isolation of a step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The isolation of a step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-not-isolated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not isolated
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where it runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-somebody-interferes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When somebody interferes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#under-a-launcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Under a launcher
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#randomness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Randomness
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Randomness">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        harness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.harness.Limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.harness.Limits.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.harness.StepReport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StepReport
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.harness.run_step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        launch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.launch.StartedStep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StartedStep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.launch.start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        frame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.frame.Commitment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commitment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.frame.SealedFrame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SealedFrame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.frame.read_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_frame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        custody
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.custody.commit_secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        commit_secret
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.custody.release_secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        release_secret
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        randomness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Randomness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Randomness
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Randomness">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Randomness.stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stream
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stream
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stream">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Stream.below" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        below
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Stream.block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        block
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Stream.fraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.Stream.shuffled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shuffled
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.commitment_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        commitment_sha256
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.randomness.open_release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        open_release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        refusal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.common.refusal.HarnessRefusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HarnessRefusal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HarnessRefusal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.common.refusal.HarnessRefusal.__str__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __str__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA-EXPERIMENTS — harness reference
+-->
+
+<h1 id="experiment-harness">Experiment harness</h1>
+<p>An experiment is planned before it runs. The harness holds every step of it to that plan: it runs only under the frame that the experiment was written for, has no network unless the frame declares one, and takes its random numbers from a secret that was committed before the frame was sealed. The <a href="../../tutorials/first-step/">tutorial</a> runs a first step.</p>
+<p>The harness is a set of Python functions. It needs Linux on x86-64 or 64-bit ARM and has no command of its own yet. A program that launches runs can find and call it <a href="#under-a-launcher">by its name</a>.</p>
+<h2 id="the-frame">The frame</h2>
+<p>A frame is one strict JSON document of at most one MiB with exactly these members:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format</code></td>
+<td><code>sealed-frame-1</code></td>
+</tr>
+<tr>
+<td><code>experiment</code></td>
+<td>The name of the experiment</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td>Who wrote the frame</td>
+</tr>
+<tr>
+<td><code>documents</code></td>
+<td>1 to 256 documents of the plan, each with its <code>name</code> and <code>sha256</code>; they lie beside the frame</td>
+</tr>
+<tr>
+<td><code>network</code></td>
+<td><code>true</code> when the steps may use the network of the machine, otherwise <code>false</code></td>
+</tr>
+<tr>
+<td><code>randomness</code></td>
+<td><code>null</code>, or the <code>commitment_sha256</code> to a secret and its <code>custodian</code></td>
+</tr>
+</tbody>
+</table>
+<p>A name of an experiment or a person has 1 to 128 letters, digits and the characters <code>._/@:-</code>, and begins with a letter or a digit.</p>
+<p>The SHA-256 of the frame's bytes is its identity. An experiment records it as its pin. The harness computes it from the bytes it is about to read and refuses any other frame before it interprets anything. It then computes the digest of every listed document, so a plan that was edited after the seal is refused as well.</p>
+<p><code>network</code> is all or nothing. A step with a declared network has the network of the machine; the harness does not limit which addresses it uses.</p>
+<h2 id="the-isolation-of-a-step">The isolation of a step</h2>
+<p>A step is one program with its arguments, started without a shell.</p>
+<p><strong>The network.</strong> The kernel gives the step a network namespace of its own, whose only interface is down. Before the isolation, the harness opens a listener on the loopback address and connects to it. The same connection must fail afterwards for the one reason that no network is there. The step is then refused every new socket by a filter of system calls that neither it nor its descendants can remove. That closes the way to sockets in the file system, which a network namespace leaves open. When one of these measures cannot be taken or proved, the step does not start.</p>
+<p><strong>The processes.</strong> The step has a process namespace of its own. When it ends, reaches a bound, or its harness is interrupted or killed, the kernel ends every process that it started, also one that moved to another session.</p>
+<p><strong>The start.</strong> The step sees the variables that the caller names and no others, reads nothing from its standard input, inherits no open file and cannot gain privileges.</p>
+<p><strong>The bounds.</strong> The caller sets the time and the size of both outputs together. A step that reaches a bound is ended and reported as <code>time_limit</code> or <code>output_limit</code>.</p>
+<h3 id="what-is-not-isolated">What is not isolated</h3>
+<ul>
+<li><strong>Files.</strong> The step runs as the same user. It can read and change what this user can, and it can exchange data with a process outside through a file, a named pipe or a network file system that is mounted. The harness checks the frame and the plan before the step starts, not again while it runs.</li>
+<li><strong>Memory, processor time and disk space.</strong> Only the time that passes and the output are bounded.</li>
+<li><strong>Other randomness.</strong> The step can still read the clock and the random numbers of the operating system. The harness cannot tell whether it used them.</li>
+<li><strong>A declared network.</strong> With it, the filter and the network namespace are absent. A program outside that is reached through it can act for the step after its end.</li>
+</ul>
+<p>Without a declared network, a program that needs a socket for itself does not run. In Python these are the managers of <code>multiprocessing</code> and its start method <code>forkserver</code>, which is the usual one from Python 3.14; <code>spawn</code> and <code>fork</code> work. Inside the step the user appears as <code>nobody</code>, and files that it writes belong to the usual user.</p>
+<h3 id="where-it-runs">Where it runs</h3>
+<p>The harness needs no privileges. It needs a kernel that lets a user create namespaces. Ubuntu 24.04 restricts them, and the harness works within that restriction. The default settings of Docker refuse them, so inside such a container every step is refused with <code>isolation_not_available</code>, also a step whose frame declares a network.</p>
+<h3 id="when-somebody-interferes">When somebody interferes</h3>
+<p>The harness tells the isolating processes to end by closing a pipe and waits until every process of the step is gone. When they do not follow within five seconds, for example because they were stopped from outside, it kills them. Only then, and when they are killed from outside, the call can return a moment before the last process has ended.</p>
+<h2 id="under-a-launcher">Under a launcher</h2>
+<p>A launcher keeps the record of a run: what was planned, what was started and how it ended. It does not need to know this package. The package names its harness in its metadata, as the entry point <code>isolated-step</code> of the group <code>probantia.harnesses</code>. When Probantia launches a run whose order names that harness, it calls <code>probantia_experiments.common.launch.start</code> with plain values: the frame and its digest, the command, the working folder, both bounds, the variables and the release.</p>
+<p><code>start</code> runs the program with <code>run_step</code>, so everything on this page holds. It differs in one answer. When the isolating process was ended from outside, a program was already running and nobody saw its end. <code>run_step</code> refuses that with <code>isolation_lost</code>. <code>start</code> returns the ending <code>unobserved</code>, without the output, so that the launcher records an incomplete run. Every other refusal says that nothing was started, and the launcher keeps its code and its sentence.</p>
+<p>The launcher may allow a longer time or a larger output than this harness does. <code>start</code> then refuses with <code>limits_invalid</code>.</p>
+<h2 id="randomness">Randomness</h2>
+<ol>
+<li><strong>Commit.</strong> The custodian calls <code>commit_secret</code>. The secret comes from the operating system and stays in a folder that only this user can open. The commitment goes to the author.</li>
+<li><strong>Seal.</strong> The author writes the commitment and the name of the custodian into the frame. The author cannot be the custodian.</li>
+<li><strong>Release.</strong> When the frame is final, the custodian calls <code>release_secret</code> with its digest. This is possible once. A frame that was sealed without this commitment gets nothing.</li>
+<li><strong>Run.</strong> <code>run_step</code> refuses a frame with randomness until the release is given, and checks the release against the frame. <code>open_release</code> gives the streams of random numbers.</li>
+</ol>
+<p>A release appears complete, under its final name, and never replaces another. After a crash there is either no <code>release.json</code>, and the secret can still be released once, or a complete one, and it cannot.</p>
+<p><strong>What this does not show.</strong> The harness compares names; it cannot tell whether two names belong to two people. The custodian is trusted not to look at the secret, not to pass it on early and not to delete the record of a release. A release is not signed.</p>
+<h3 id="the-derivation">The derivation</h3>
+<p>Any program can repeat the derivation. <code>||</code> joins bytes, names are ASCII, and <code>\0</code> is a null byte.</p>
+<pre><code class="language-text">commitment = SHA-256(&quot;probantia-experiments commitment 1\0&quot;
+                     || experiment || &quot;\0&quot; || custodian || &quot;\0&quot; || secret)
+key(name)  = HMAC-SHA256(secret, &quot;probantia-experiments stream 1\0&quot;
+                     || the 32 bytes of the frame's digest || name)
+block(i)   = HMAC-SHA256(key(name), i as 8 bytes, most significant first)
+</code></pre>
+<p>A stream begins with block 0, and every number takes whole blocks:</p>
+<ul>
+<li><code>below(n)</code> reads a block as a number, most significant byte first. It passes over a block that is not below the largest multiple of <code>n</code> up to 2 to the power of 256. The answer is the remainder of the first other block.</li>
+<li><code>fraction()</code> is the first 53 bits of a block, divided by 2 to the power of 53.</li>
+<li><code>shuffled(items)</code> goes from the last place down to the second and exchanges the item there with the one at <code>below</code> of the number of places left, counted from 0.</li>
+</ul>
+<p>For the secret <code>000102…1f</code> (the bytes 0 to 31), the experiment <code>tones</code>, the custodian <code>a.keeper</code> and a frame whose digest is <code>ab</code> 32 times:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Hexadecimal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>commitment</td>
+<td><code>c3117a4aef7d10c7f7542cbd3df873e68c0efe9358a3036ec17eba9d2a327015</code></td>
+</tr>
+<tr>
+<td>key of the stream <code>order</code></td>
+<td><code>f04eefce66b8c725f6654be7f1da05c025ac8f964afeea64221f70d01f641d6d</code></td>
+</tr>
+<tr>
+<td>block 0</td>
+<td><code>71f774bf516bb3f6b294ee2c7166aca924e194ae5edc9bc83b4f2008b47b0a22</code></td>
+</tr>
+<tr>
+<td>block 1</td>
+<td><code>5dcf3caf0f65062efb37e5a9069608f560573d761d84611962f660af7418b30d</code></td>
+</tr>
+<tr>
+<td>block 2</td>
+<td><code>9c452077a175051873b5d7256e08d96df9d4958f5fb590134f2698e336638b8f</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>below(6)</code> gives 0, 3 and 3 for these three blocks. OpenSSL computes block 0 when the key of the table stands in the place of <code>KEY</code>:</p>
+<pre><code class="language-bash">printf '\0\0\0\0\0\0\0\0' | openssl dgst -sha256 -mac HMAC -macopt hexkey:KEY
+</code></pre>
+<h2 id="refusals">Refusals</h2>
+<p>Every refusal is a <code>HarnessRefusal</code> with one of these codes and a sentence that repeats nothing of what was received.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file_not_readable</code></td>
+<td>A frame, a document, a release or a record is missing, no regular file, or larger than 16 MiB</td>
+</tr>
+<tr>
+<td><code>document_not_strict</code></td>
+<td>A document is not strict JSON or is larger than one MiB</td>
+</tr>
+<tr>
+<td><code>document_malformed</code></td>
+<td>A member is missing, unknown or of another form</td>
+</tr>
+<tr>
+<td><code>pin_invalid</code></td>
+<td>The pin is not a SHA-256 in lowercase hexadecimal</td>
+</tr>
+<tr>
+<td><code>frame_not_pinned</code></td>
+<td>The frame has another digest than the pin</td>
+</tr>
+<tr>
+<td><code>plan_changed</code></td>
+<td>A document of the plan has another digest than the frame lists</td>
+</tr>
+<tr>
+<td><code>custodian_is_author</code></td>
+<td>One name stands for the author and the custodian, in any letter case</td>
+</tr>
+<tr>
+<td><code>limits_invalid</code></td>
+<td>A bound is outside its range</td>
+</tr>
+<tr>
+<td><code>command_invalid</code></td>
+<td>The program has no absolute path, or an argument or a variable cannot be passed to a program</td>
+</tr>
+<tr>
+<td><code>step_not_startable</code></td>
+<td>The program or the folder of the step cannot be used</td>
+</tr>
+<tr>
+<td><code>proof_not_possible</code></td>
+<td>No connection works even before the isolation, so its absence would prove nothing</td>
+</tr>
+<tr>
+<td><code>isolation_not_available</code></td>
+<td>The system does not grant the namespaces, or the machine is not supported</td>
+</tr>
+<tr>
+<td><code>network_not_isolated</code></td>
+<td>The connection still succeeded, or failed for another reason, after the isolation</td>
+</tr>
+<tr>
+<td><code>processes_not_isolated</code></td>
+<td>The step would not have had a process namespace of its own</td>
+</tr>
+<tr>
+<td><code>sockets_not_refused</code></td>
+<td>The step would have been able to make a socket</td>
+</tr>
+<tr>
+<td><code>isolation_lost</code></td>
+<td>The isolating process was ended from outside while the step ran; there is no result</td>
+</tr>
+<tr>
+<td><code>name_invalid</code></td>
+<td>A name has another form</td>
+</tr>
+<tr>
+<td><code>already_committed</code></td>
+<td>The folder for a new secret exists already</td>
+</tr>
+<tr>
+<td><code>custody_not_usable</code></td>
+<td>The folder of a secret is open to others, belongs to somebody else or cannot be written</td>
+</tr>
+<tr>
+<td><code>commitment_not_in_frame</code></td>
+<td>The frame was sealed without the commitment to this secret</td>
+</tr>
+<tr>
+<td><code>already_released</code></td>
+<td>The secret was released before</td>
+</tr>
+<tr>
+<td><code>randomness_not_declared</code></td>
+<td>The frame holds no commitment</td>
+</tr>
+<tr>
+<td><code>release_missing</code></td>
+<td>The frame declares randomness and no release is given</td>
+</tr>
+<tr>
+<td><code>release_for_another_frame</code></td>
+<td>The release names another frame</td>
+</tr>
+<tr>
+<td><code>secret_not_committed</code></td>
+<td>The secret does not match the commitment in the frame</td>
+</tr>
+<tr>
+<td><code>stream_already_taken</code></td>
+<td>A stream was asked for twice</td>
+</tr>
+<tr>
+<td><code>bound_invalid</code></td>
+<td>A random number was asked for below a bound outside 1 to 2 to the power of 256</td>
+</tr>
+</tbody>
+</table>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_experiments.common.harness"></a>
+    <div class="doc doc-contents first">
+
+        <p>Run one step of an experiment under its frozen frame.</p>
+<p>:func:<code>run_step</code> admits the frame first and starts nothing when it is another one, when the secret
+of its randomness is missing or when the isolation cannot be proved. The step is a program with a
+clean environment, no input, a bounded time and a bounded output. It has no network unless the frame
+declares it, and no process of it outlives the call.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_experiments.common.harness.Limits" class="doc doc-heading">
+            <code>Limits</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The bounds of one step.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.harness.Limits.seconds">seconds</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The time from the start of the isolation to the end of the step, 1 second to seven days.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.harness.Limits.output_bytes">output_bytes</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The bytes that the step may write to its two outputs together, up to 256 MiB.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HarnessRefusal (probantia_experiments.common.refusal.HarnessRefusal)" href="#probantia_experiments.common.refusal.HarnessRefusal">HarnessRefusal</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>limits_invalid</code> for a bound outside its range.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_experiments.common.harness.Limits.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Refuse a bound outside its range.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_experiments.common.harness.StepReport" class="doc doc-heading">
+            <code>StepReport</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>How one step ended.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.harness.StepReport.frame_sha256">frame_sha256</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The digest of the frame under which the step ran.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.harness.StepReport.network">network</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the frame declared a network; without it the isolation was proved.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.harness.StepReport.ending">ending</span></code></td>
+            <td>
+                  <code><span title="probantia_experiments.common.harness.Ending">Ending</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>exited</code> by itself, <code>signalled</code>, or <code>time_limit</code> or <code>output_limit</code> at a bound.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.harness.StepReport.code">code</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The exit status or the number of the signal; None when a bound ended the step.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.harness.StepReport.stdout">stdout</span></code></td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the step wrote to its standard output; the beginning when it reached the bound.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.harness.StepReport.stderr">stderr</span></code></td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What it wrote to its standard error, bounded together with the standard output.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.common.harness.run_step" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">run_step</span><span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">pin</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">command</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">limits</span><span class="p">:</span> <span class="n">Limits</span><span class="p">,</span> <span class="n">environment</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">release</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepReport</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run a program as a step of the experiment whose frame has the pinned digest.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>frame</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The sealed frame.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>pin</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The SHA-256 of the frame that the experiment was written for.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>command</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The program, by its absolute path, and its arguments. No shell takes part.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>folder</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The working directory of the step.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>limits</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Limits
+
+
+  
+      dataclass
+   (probantia_experiments.common.harness.Limits)" href="#probantia_experiments.common.harness.Limits">Limits</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The bounds of the step.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>environment</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every variable that the step sees; none by default.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>release</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The release of the secret, which a frame with randomness needs and any other refuses.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="StepReport
+
+
+  
+      dataclass
+   (probantia_experiments.common.harness.StepReport)" href="#probantia_experiments.common.harness.StepReport">StepReport</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How the step ended and what it wrote.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HarnessRefusal (probantia_experiments.common.refusal.HarnessRefusal)" href="#probantia_experiments.common.refusal.HarnessRefusal">HarnessRefusal</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The refusals of :func:<code>probantia_experiments.common.frame.read_frame</code> and of
+:func:<code>probantia_experiments.common.randomness.open_release</code>; <code>release_missing</code> when the
+frame declares randomness and no release is given; <code>command_invalid</code> and
+<code>step_not_startable</code> for a program that cannot run; <code>proof_not_possible</code>,
+<code>isolation_not_available</code>, <code>network_not_isolated</code>, <code>processes_not_isolated</code> or
+<code>sockets_not_refused</code> when the isolation cannot be established or proved; and
+<code>isolation_lost</code> when the isolating process ended before the step did.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>Nothing of the experiment is executed before a refusal other than <code>isolation_lost</code>. There is no
+way to run a step with less isolation than the frame asks for.</p>
+</details>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_experiments.common.launch"></a>
+    <div class="doc doc-contents first">
+
+        <p>Start one step for a launcher that keeps the record of a run.</p>
+<p>A launcher finds this harness in the metadata of the package, by the entry point <code>isolated-step</code>
+of the group <code>probantia.harnesses</code>, and hands over plain values. :func:<code>start</code> runs the program
+with :func:<code>probantia_experiments.common.harness.run_step</code>, under the same frame, the same isolation
+and the same bounds. This package does not import the launcher.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_experiments.common.launch.StartedStep" class="doc doc-heading">
+            <code>StartedStep</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>How a started step ended.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.launch.StartedStep.ending">ending</span></code></td>
+            <td>
+                  <code><span title="probantia_experiments.common.harness.Ending">Ending</span> | <span title="typing.Literal">Literal</span>[&#39;unobserved&#39;]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The ending of a :class:<code>probantia_experiments.common.harness.StepReport</code>, or <code>unobserved</code>
+when the isolating process was ended from outside before the step ended.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.launch.StartedStep.code">code</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The exit status or the number of the signal; None for every other ending.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.launch.StartedStep.stdout">stdout</span></code></td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the step wrote to its standard output; empty when its end was not observed.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.launch.StartedStep.stderr">stderr</span></code></td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What it wrote to its standard error; empty when its end was not observed.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.common.launch.start" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">start</span><span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">frame_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">command</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">output_bytes</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">environment</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">release</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StartedStep</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run a program as one isolated step and return how it ended.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>frame</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The sealed frame.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>frame_sha256</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The SHA-256 that the frame must have.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>command</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The program, by its absolute path, and its arguments.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>folder</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The working directory of the step.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>seconds</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The time that the step may take, 1 second to seven days.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_bytes</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The bytes that it may write to its two outputs together, up to 256 MiB.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>environment</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every variable that it sees.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>release</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The release of the secret, for a frame with randomness.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="StartedStep
+
+
+  
+      dataclass
+   (probantia_experiments.common.launch.StartedStep)" href="#probantia_experiments.common.launch.StartedStep">StartedStep</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How the step ended and what it wrote.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HarnessRefusal (probantia_experiments.common.refusal.HarnessRefusal)" href="#probantia_experiments.common.refusal.HarnessRefusal">HarnessRefusal</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Any refusal of :func:<code>probantia_experiments.common.harness.run_step</code> except
+<code>isolation_lost</code>. The step was not started then.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">plan</span><span class="p">,</span> <span class="n">frame</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s2">"plan.md"</span><span class="p">),</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s2">"frame.json"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">plan</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"Say hello."</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">listed</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">plan</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"sha256"</span><span class="p">:</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">plan</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()}</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
+<span class="gp">... </span>            <span class="p">{</span>
+<span class="gp">... </span>                <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"sealed-frame-1"</span><span class="p">,</span>
+<span class="gp">... </span>                <span class="s2">"experiment"</span><span class="p">:</span> <span class="s2">"greeting"</span><span class="p">,</span>
+<span class="gp">... </span>                <span class="s2">"author"</span><span class="p">:</span> <span class="s2">"jonas"</span><span class="p">,</span>
+<span class="gp">... </span>                <span class="s2">"documents"</span><span class="p">:</span> <span class="p">[</span><span class="n">listed</span><span class="p">],</span>
+<span class="gp">... </span>                <span class="s2">"network"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="gp">... </span>                <span class="s2">"randomness"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+<span class="gp">... </span>            <span class="p">}</span>
+<span class="gp">... </span>        <span class="p">)</span>
+<span class="gp">... </span>    <span class="p">)</span>
+<span class="gp">... </span>    <span class="n">step</span> <span class="o">=</span> <span class="n">start</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="n">frame</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">(),</span>
+<span class="gp">... </span>        <span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-c"</span><span class="p">,</span> <span class="s2">"print('hello')"</span><span class="p">),</span>
+<span class="gp">... </span>        <span class="n">folder</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">),</span>
+<span class="gp">... </span>        <span class="n">seconds</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="n">output_bytes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="n">environment</span><span class="o">=</span><span class="p">{},</span>
+<span class="gp">... </span>        <span class="n">release</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">step</span><span class="o">.</span><span class="n">ending</span><span class="p">,</span> <span class="n">step</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="n">step</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="go">('exited', 0, [b'hello'])</span>
+</code></pre></div>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_experiments.common.frame"></a>
+    <div class="doc doc-contents first">
+
+        <p>Read the sealed frame of an experiment and refuse every other one.</p>
+<p>A frame is one JSON document. It names the experiment and its author, lists the documents of the
+plan with their digests, says whether the steps have a network, and holds the commitment of the
+randomness or null. The digest of its bytes is the identity of the frame: whoever writes an
+experiment records that digest, its pin, and :func:<code>read_frame</code> accepts nothing else.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_experiments.common.frame.Commitment" class="doc doc-heading">
+            <code>Commitment</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The commitment to a secret, as the frame holds it.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.frame.Commitment.sha256">sha256</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The digest that binds the secret, the experiment and the custodian.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.frame.Commitment.custodian">custodian</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Who keeps the secret until the frame is final.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_experiments.common.frame.SealedFrame" class="doc doc-heading">
+            <code>SealedFrame</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A frame whose bytes have the digest that was asked for.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.frame.SealedFrame.sha256">sha256</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The digest of the frame's bytes.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.frame.SealedFrame.experiment">experiment</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The name of the experiment.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.frame.SealedFrame.author">author</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Who wrote the frame.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.frame.SealedFrame.documents">documents</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The names of the plan's documents, which lie beside the frame.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.frame.SealedFrame.network">network</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the frame declares a network for the steps.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia_experiments.common.frame.SealedFrame.commitment">commitment</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Commitment
+
+
+  
+      dataclass
+   (probantia_experiments.common.frame.Commitment)" href="#probantia_experiments.common.frame.Commitment">Commitment</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The commitment to the secret; None when the frame declares no randomness.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.common.frame.read_frame" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">read_frame</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">pin</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SealedFrame</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the frame at a path when it is the pinned one and its plan is unchanged.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>path</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The frame. The documents that it lists lie in the same folder.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>pin</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The SHA-256 of the frame that the experiment was written for, in lowercase hexadecimal.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SealedFrame
+
+
+  
+      dataclass
+   (probantia_experiments.common.frame.SealedFrame)" href="#probantia_experiments.common.frame.SealedFrame">SealedFrame</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the frame declares.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HarnessRefusal (probantia_experiments.common.refusal.HarnessRefusal)" href="#probantia_experiments.common.refusal.HarnessRefusal">HarnessRefusal</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>pin_invalid</code> for a pin of another form, <code>frame_not_pinned</code> for any other frame,
+<code>plan_changed</code> for a document with other bytes, <code>custodian_is_author</code> when one name
+stands for both, and <code>file_not_readable</code>, <code>document_not_strict</code> or
+<code>document_malformed</code> for a file that is no frame.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>The digest is computed from the bytes that are then read, before anything in them is
+interpreted.</p>
+</details>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_experiments.common.custody"></a>
+    <div class="doc doc-contents first">
+
+        <p>Keep the secret of an experiment's randomness and release it once.</p>
+<p>The custodian calls :func:<code>commit_secret</code> before the frame is sealed and gives the commitment to the
+author, who writes it into the frame. When the frame is final, the custodian calls
+:func:<code>release_secret</code> with its digest. The state is a folder that only the custodian can open:</p>
+<p><code>secret.json</code>
+    The secret, written before its commitment is known to anybody.
+<code>release.json</code>
+    The one release. It names the digest of the frame and holds the secret; experiments read it.</p>
+<p>The release comes into being under its final name in one step, complete, and never replaces another.
+Whatever ends the program, there is afterwards either no release or a whole one, and once there is
+one no other can be made.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.common.custody.commit_secret" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">commit_secret</span><span class="p">(</span><span class="n">folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">experiment</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">custodian</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Commitment</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Draw a secret from the operating system, keep it and return its commitment.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>folder</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A new folder for this one secret. Its parent folder exists.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>experiment</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The name of the experiment, as the frame will write it.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>custodian</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Who keeps the secret; anybody but the author of the frame.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Commitment
+
+
+  
+      dataclass
+   (probantia_experiments.common.frame.Commitment)" href="#probantia_experiments.common.frame.Commitment">Commitment</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the frame must hold. The secret is on the disk before this is returned.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HarnessRefusal (probantia_experiments.common.refusal.HarnessRefusal)" href="#probantia_experiments.common.refusal.HarnessRefusal">HarnessRefusal</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>name_invalid</code> for a name of another form, <code>already_committed</code> when the folder exists,
+and <code>custody_not_usable</code> when the secret cannot be kept there.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.common.custody.release_secret" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">release_secret</span><span class="p">(</span><span class="n">folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">frame</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">pin</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Release the secret for the final frame, once and for ever.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>folder</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The folder of the secret.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>frame</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The final frame.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>pin</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The digest under which the custodian received the final frame.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The release, <code>release.json</code> in the folder. It is on the disk before this is returned.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HarnessRefusal (probantia_experiments.common.refusal.HarnessRefusal)" href="#probantia_experiments.common.refusal.HarnessRefusal">HarnessRefusal</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The refusals of :func:<code>probantia_experiments.common.frame.read_frame</code>;
+<code>randomness_not_declared</code> for a frame without a commitment; <code>commitment_not_in_frame</code>
+for a frame that was sealed with any other commitment, or for another experiment or
+custodian; <code>already_released</code> for every call after the first release, whatever frame it
+names; and <code>custody_not_usable</code> when the folder is open to others or cannot be written.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>After a crash, look for <code>release.json</code>. When it is there, the release was made and this is it;
+a further call is refused. When it is missing, no release was made. A file whose name begins
+with <code>unfinished-</code> is what a crash left of an attempt, and no release.</p>
+</details>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_experiments.common.randomness"></a>
+    <div class="doc doc-contents first">
+
+        <p>Derive every random number of an experiment from one released secret.</p>
+<p>A frame that declares randomness holds a commitment to a secret that nobody but its custodian knows
+before the frame is final. :func:<code>open_release</code> accepts the secret only for that frame and only when
+it matches the commitment. Every use of randomness then takes a stream of its own, by name, so the
+numbers of one use never depend on how many another use has drawn.</p>
+<p>The derivation uses SHA-256 and HMAC-SHA256 only, and any other program can repeat it. <code>||</code> joins
+bytes, names are written in ASCII, and the two labels end with a null byte:</p>
+<p>.. code-block:: text</p>
+<pre><code>commitment = SHA-256("probantia-experiments commitment 1\0"
+                     || experiment || "\0" || custodian || "\0" || secret)
+key(name)  = HMAC-SHA256(secret, "probantia-experiments stream 1\0"
+                     || the 32 bytes of the frame's digest || name)
+block(i)   = HMAC-SHA256(key(name), i as 8 bytes, most significant first)     i = 0, 1, 2, ...
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_experiments.common.randomness.Randomness" class="doc doc-heading">
+            <code>Randomness</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The streams of one released secret.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>frame_sha256</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The digest of the frame for which the secret was released.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>secret</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The secret.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_experiments.common.randomness.Randomness.stream" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">stream</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Stream</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the stream of a name, once.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>name</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the numbers are for: 1 to 128 letters, digits and the characters <code>._/@:-</code>,
+beginning with a letter or a digit.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Stream (probantia_experiments.common.randomness.Stream)" href="#probantia_experiments.common.randomness.Stream">Stream</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The stream, from its beginning.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HarnessRefusal (probantia_experiments.common.refusal.HarnessRefusal)" href="#probantia_experiments.common.refusal.HarnessRefusal">HarnessRefusal</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>name_invalid</code> for a name of another form, and <code>stream_already_taken</code> for a second
+request, which would repeat the numbers of the first.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_experiments.common.randomness.Stream" class="doc doc-heading">
+            <code>Stream</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Random numbers of one named use, in a fixed order.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The key of the stream, as :class:<code>Randomness</code> derives it.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">stream</span> <span class="o">=</span> <span class="n">Stream</span><span class="p">(</span><span class="nb">bytes</span><span class="p">(</span><span class="mi">32</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">stream</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)]</span>
+<span class="go">[2, 3, 5, 3, 3, 2, 4, 2]</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_experiments.common.randomness.Stream.below" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">below</span><span class="p">(</span><span class="n">bound</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return a whole number from 0 up to, and without, a bound; each is equally likely.</p>
+<p>A block is read as a number, most significant byte first. A block at or above the largest
+multiple of the bound is passed over, and the remainder of the first other one is the
+answer.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>bound</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>From 1 to 2 to the power of 256.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The number drawn.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HarnessRefusal (probantia_experiments.common.refusal.HarnessRefusal)" href="#probantia_experiments.common.refusal.HarnessRefusal">HarnessRefusal</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>bound_invalid</code> for a bound outside its range.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_experiments.common.randomness.Stream.block" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">block</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bytes</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the next 32 bytes of the stream.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The next block. Every other method takes whole blocks as well.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_experiments.common.randomness.Stream.fraction" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">fraction</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">float</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return a number from 0 up to, and without, 1.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The first 53 bits of the next block, divided by 2 to the power of 53.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_experiments.common.randomness.Stream.shuffled" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">shuffled</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Item</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Item</span><span class="p">]</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the items in a random order; every order is equally likely.</p>
+<p>From the last place down to the second, the item there changes places with the one at
+:meth:<code>below</code> of the number of places that are left.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>items</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Iterable">Iterable</span>[<span title="probantia_experiments.common.randomness.Stream.shuffled[Item]">Item</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The items, whose order matters for the result.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<span title="probantia_experiments.common.randomness.Stream.shuffled[Item]">Item</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A new list.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.common.randomness.commitment_sha256" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">commitment_sha256</span><span class="p">(</span><span class="n">experiment</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">custodian</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">secret</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the commitment that binds a secret to an experiment and to its custodian.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>experiment</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The name of the experiment.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>custodian</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Who keeps the secret.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>secret</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The 32 bytes of the secret.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The SHA-256 in lowercase hexadecimal, as the frame holds it.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.common.randomness.open_release" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">open_release</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">frame</span><span class="p">:</span> <span class="n">SealedFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Randomness</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the randomness of a frame from the release of its secret.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>path</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The release that :func:<code>probantia_experiments.common.custody.release_secret</code> wrote.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>frame</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SealedFrame
+
+
+  
+      dataclass
+   (probantia_experiments.common.frame.SealedFrame)" href="#probantia_experiments.common.frame.SealedFrame">SealedFrame</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The frame that the experiment runs under.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Randomness (probantia_experiments.common.randomness.Randomness)" href="#probantia_experiments.common.randomness.Randomness">Randomness</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The streams of the secret.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HarnessRefusal (probantia_experiments.common.refusal.HarnessRefusal)" href="#probantia_experiments.common.refusal.HarnessRefusal">HarnessRefusal</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>randomness_not_declared</code> when the frame holds no commitment,
+<code>release_for_another_frame</code> when the release names another digest,
+<code>secret_not_committed</code> when the secret does not match the commitment, and the refusals of
+a file that is no release.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_experiments.common.refusal"></a>
+    <div class="doc doc-contents first">
+
+        <p>Refuse with one of a closed list of codes and an authored sentence.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_experiments.common.refusal.HarnessRefusal" class="doc doc-heading">
+            <code>HarnessRefusal</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>Refusal of the harness, with a stable code.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>code</code>
+            </td>
+            <td>
+                  <code><span title="probantia_experiments.common.refusal.RefusalCode">RefusalCode</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One of the closed list of reasons.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>detail</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>An authored sentence that names the place and repeats nothing of what was received.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">refusal</span> <span class="o">=</span> <span class="n">HarnessRefusal</span><span class="p">(</span><span class="s2">"release_missing"</span><span class="p">,</span> <span class="s2">"the frame declares randomness"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">refusal</span><span class="o">.</span><span class="n">code</span>
+<span class="go">'release_missing'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">refusal</span><span class="p">)</span>
+<span class="go">'release_missing: the frame declares randomness'</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_experiments.common.refusal.HarnessRefusal.__str__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__str__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the code and the detail in one line.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Architecture and repository foundation for experiment adapters, inspectors, planted challenges and forecast scorers">
+        <meta name="description" content="A frozen-rule score of paired improvements, and the design of experiment adapters, inspectors and planted challenges">
       
       
       
@@ -341,6 +341,60 @@
   
   
     <li class="md-nav__item">
+      <a href="api/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api/improvement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improvement reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="tutorials/first-report/" class="md-nav__link">
         
   
@@ -349,6 +403,60 @@
     
   
     Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tutorials/first-step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tutorials/first-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first score
   
 
     
@@ -457,10 +565,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
             
   
   
@@ -478,8 +586,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -766,10 +874,11 @@ PROBANTIA-EXPERIMENTS — repository foundation
 -->
 
 <h1 id="probantia-experiments">Probantia Experiments</h1>
-<p>Probantia Experiments is being built to hold the Discovery side of each experiment: adapters behind a protocol, inspectors that never recompute domain decisions, planted challenges and forecast scorers. Its current executable surface is the package <code>probantia-experiments</code>, whose command prints the declared design, and repository validation tooling. It has no inspect, challenge or score command, no registered record format and no experiment adapter.</p>
+<p>Probantia Experiments holds an experiment to the plan that was frozen before it ran. Its executable surface is the package <code>probantia-experiments</code>, a prototype with the <a href="api/harness/">experiment harness</a> and with a command that <a href="api/improvement/">scores a paired improvement</a> over three alternatives, checks such a score and prints the declared state, and repository validation tooling. It has no inspect or challenge command, no experiment adapter and no scorer that writes the benchmark format.</p>
+<p>When finished, it will hold the Discovery side of each experiment: adapters behind a protocol, inspectors that never recompute domain decisions, planted challenges and forecast scorers.</p>
 <p>No domain model or oracle lives here, and an oracle rule is never restated as a literal.</p>
 <p>Probantia Experiments is part of the <strong>Scientific Discovery and Experimentation</strong> group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The <a href="https://github.com/anulum/probantia/blob/main/docs/ecosystem.md">group and project map</a> shows the group's seven repositories, their dependencies and where this repository sits.</p>
-<p>Read the <a href="tutorials/first-report/">tutorial</a>, <a href="ARCHITECTURE/">Architecture</a>, <a href="validation-tooling/">validation tooling</a>, <a href="THREAT_MODEL/">data boundaries</a> and the <a href="adr/0001-repository-boundary/">repository boundary decision</a>.</p>
+<p>Read the tutorials on <a href="tutorials/first-report/">the declared state</a>, on <a href="tutorials/first-step/">a first step</a> and on <a href="tutorials/first-score/">a first score</a>, <a href="ARCHITECTURE/">Architecture</a>, <a href="validation-tooling/">validation tooling</a>, <a href="THREAT_MODEL/">data boundaries</a> and the <a href="adr/0001-repository-boundary/">repository boundary decision</a>.</p>
 
 
 
