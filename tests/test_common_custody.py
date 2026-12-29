@@ -28,7 +28,7 @@ from harness_process import answer, measure_children, start
 from probantia_experiments.common.custody import commit_secret, release_secret
 from probantia_experiments.common.frame import Commitment, read_frame
 from probantia_experiments.common.harness import Limits, run_step
-from probantia_experiments.common.randomness import open_release
+from probantia_experiments.common.randomness import commitment_sha256, open_release
 from probantia_experiments.common.refusal import HarnessRefusal
 
 # Hypothesis keeps its character tables in a directory; the ignored tool cache holds it, not the public tree.
@@ -231,9 +231,10 @@ def test_custodians_at_the_same_time_commit_once(tmp_path: Path) -> None:
     custody = tmp_path / "custody"
     processes = [start("usual", "commit", custody, "tones", "a.keeper") for _ in range(6)]
     printed = [process.communicate(timeout=600)[0].strip() for process in processes]
-    assert printed.count("already_committed") == 5
-    [sha256] = set(printed) - {"already_committed"}
-    frame = seal(tmp_path, randomness=bound(Commitment(sha256, "a.keeper")))
+    assert sorted(printed) == ["already_committed"] * 5 + ["committed"]
+    secret = bytes.fromhex(json.loads((custody / "secret.json").read_text())["secret"])
+    commitment = Commitment(commitment_sha256("tones", "a.keeper", secret), "a.keeper")
+    frame = seal(tmp_path, randomness=bound(commitment))
     assert open_release(release_secret(custody, *frame), read_frame(*frame))
 
 
@@ -247,8 +248,8 @@ def test_custodians_at_the_same_time_release_once(tmp_path: Path) -> None:
     ]
     processes = [start("usual", "release", custody, *frame) for frame in documents]
     printed = [process.communicate(timeout=600)[0].strip() for process in processes]
-    assert sorted(printed) == sorted(["already_released"] * 5 + [str(custody / "release.json")])
-    winner = documents[printed.index(str(custody / "release.json"))]
+    assert sorted(printed) == ["already_released"] * 5 + ["released"]
+    winner = documents[printed.index("released")]
     assert open_release(custody / "release.json", read_frame(*winner))
 
 

@@ -71,13 +71,18 @@ def install(call: str, first: int | None, answer: int) -> None:
 
 
 def perform(action: str, *arguments: str) -> str:
-    """Do what the command line asks for and return what a test compares."""
+    """Do what the command line asks for and return what a test compares.
+
+    What a function of the custody returns is not printed: a test finds it in the folder.
+    """
     if action == "commit":
         folder, experiment, custodian = arguments
-        return commit_secret(Path(folder), experiment, custodian).sha256
+        commit_secret(Path(folder), experiment, custodian)
+        return "committed"
     if action == "release":
         folder, frame, pin = arguments
-        return str(release_secret(Path(folder), Path(frame), pin))
+        release_secret(Path(folder), Path(frame), pin)
+        return "released"
     frame, pin, folder, *command = arguments
     report = run_step(Path(frame), pin, command, folder=Path(folder), limits=Limits(120, 1 << 20))
     return f"{report.ending} {report.code}"
