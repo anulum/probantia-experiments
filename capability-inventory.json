@@ -7,6 +7,7 @@
         "test_modules": [
           "tests/test_common_custody.py",
           "tests/test_common_frame.py",
+          "tests/test_common_launch.py",
           "tests/test_common_randomness.py",
           "tests/test_common_step.py"
         ],
@@ -29,6 +30,6 @@
   "repository_name": "PROBANTIA-EXPERIMENTS",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "91fce706e130c071621df9680da75b20bbe1d19c9f9d5cf945e8c5a5f0ea95f2"
+    "sha256": "b1d1c0cc4067505718268cd718b0a0a14ab51f2ab15ca35b238863c1710d83f1"
   }
 }

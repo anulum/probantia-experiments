@@ -36,6 +36,9 @@ Changelog = "https://github.com/anulum/probantia-experiments/blob/main/CHANGELOG
 [project.scripts]
 probantia-experiments = "probantia_experiments.command:run"
 
+[project.entry-points."probantia.harnesses"]
+isolated-step = "probantia_experiments.common.launch:start"
+
 [dependency-groups]
 dev = [
     "bandit==1.9.4",
@@ -142,6 +145,7 @@ type = "layers"
 containers = ["probantia_experiments.common"]
 exhaustive = true
 layers = [
+    "launch",
     "_launcher | custody | harness",
     "randomness",
     "frame",

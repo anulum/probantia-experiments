@@ -12,7 +12,7 @@ PROBANTIA-EXPERIMENTS — harness reference
 
 An experiment is planned before it runs. The harness holds every step of it to that plan: it runs only under the frame that the experiment was written for, has no network unless the frame declares one, and takes its random numbers from a secret that was committed before the frame was sealed. The [tutorial](../tutorials/first-step.md) runs a first step.
 
-The harness is a set of Python functions. It needs Linux on x86-64 or 64-bit ARM and has no command of its own yet.
+The harness is a set of Python functions. It needs Linux on x86-64 or 64-bit ARM and has no command of its own yet. A program that launches runs can find and call it [by its name](#under-a-launcher).
 
 ## The frame
 
@@ -61,6 +61,14 @@ The harness needs no privileges. It needs a kernel that lets a user create names
 ### When somebody interferes
 
 The harness tells the isolating processes to end by closing a pipe and waits until every process of the step is gone. When they do not follow within five seconds, for example because they were stopped from outside, it kills them. Only then, and when they are killed from outside, the call can return a moment before the last process has ended.
+
+## Under a launcher
+
+A launcher keeps the record of a run: what was planned, what was started and how it ended. It does not need to know this package. The package names its harness in its metadata, as the entry point `isolated-step` of the group `probantia.harnesses`. When Probantia launches a run whose order names that harness, it calls `probantia_experiments.common.launch.start` with plain values: the frame and its digest, the command, the working folder, both bounds, the variables and the release.
+
+`start` runs the program with `run_step`, so everything on this page holds. It differs in one answer. When the isolating process was ended from outside, a program was already running and nobody saw its end. `run_step` refuses that with `isolation_lost`. `start` returns the ending `unobserved`, without the output, so that the launcher records an incomplete run. Every other refusal says that nothing was started, and the launcher keeps its code and its sentence.
+
+The launcher may allow a longer time or a larger output than this harness does. `start` then refuses with `limits_invalid`.
 
 ## Randomness
 
@@ -142,6 +150,8 @@ Every refusal is a `HarnessRefusal` with one of these codes and a sentence that 
 | `bound_invalid` | A random number was asked for below a bound outside 1 to 2 to the power of 256 |
 
 ::: probantia_experiments.common.harness
+
+::: probantia_experiments.common.launch
 
 ::: probantia_experiments.common.frame
 

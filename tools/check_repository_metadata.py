@@ -63,6 +63,7 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
             "test_modules": [
                 "tests/test_common_custody.py",
                 "tests/test_common_frame.py",
+                "tests/test_common_launch.py",
                 "tests/test_common_randomness.py",
                 "tests/test_common_step.py",
             ],

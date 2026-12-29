@@ -23,13 +23,14 @@ This checkout's repository foundation is under qualification. Another repository
 
 The implemented capability is the harness that every experiment runs in, `probantia_experiments.common.harness`, with the frame, the custody of a secret and the random numbers derived from it in the modules beside it.
 
-**What its tests establish** (`tests/test_common_frame.py`, `tests/test_common_step.py`, `tests/test_common_custody.py`, `tests/test_common_randomness.py`):
+**What its tests establish** (`tests/test_common_frame.py`, `tests/test_common_step.py`, `tests/test_common_launch.py`, `tests/test_common_custody.py`, `tests/test_common_randomness.py`):
 
 - a frame with one other byte, a changed document of the plan and a pin of another form are refused before anything is interpreted or started;
 - without a declared network, a step, its child and its grandchild reach neither a numeric address nor a local socket by name or by path, while the same program reaches all of them once the frame declares a network;
 - the calls that could stand in for a socket are refused, also in the conventions of an older machine;
 - where the kernel refuses the isolation, or reports a success that never happened, no step runs;
 - a step sees its declared variables only, and no process of it outlives a normal end, a bound, an interrupted or a killed harness;
+- a launcher is told each ending, both outputs and every refusal, and it is told that nobody saw the end of a step whose isolating process was killed;
 - a secret is released once, whatever the order of the calls, with six requests at the same time, and when the process is ended at each step of a release;
 - the random numbers equal vectors that another program computed, and a second derivation from the definition alone.
 

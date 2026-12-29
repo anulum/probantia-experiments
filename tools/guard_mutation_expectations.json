@@ -71,25 +71,6 @@
       ]
     },
     {
-      "decisions": 15,
-      "guards": [
-        {
-          "count": 2,
-          "function": "describe",
-          "kind": "raise"
-        },
-        {
-          "count": 2,
-          "function": "main",
-          "kind": "return"
-        }
-      ],
-      "path": "src/probantia_experiments/describe.py",
-      "tests": [
-        "tests/test_describe.py"
-      ]
-    },
-    {
       "decisions": 0,
       "guards": [
         {
@@ -214,6 +195,20 @@
       ]
     },
     {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "start",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/common/launch.py",
+      "tests": [
+        "tests/test_common_launch.py"
+      ]
+    },
+    {
       "decisions": 1,
       "guards": [
         {
@@ -235,6 +230,25 @@
       "path": "src/probantia_experiments/common/randomness.py",
       "tests": [
         "tests/test_common_randomness.py"
+      ]
+    },
+    {
+      "decisions": 15,
+      "guards": [
+        {
+          "count": 2,
+          "function": "describe",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "main",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_experiments/describe.py",
+      "tests": [
+        "tests/test_describe.py"
       ]
     }
   ]

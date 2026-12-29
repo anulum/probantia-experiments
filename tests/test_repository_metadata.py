@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tomllib
+from importlib.metadata import EntryPoint
 from pathlib import Path
 from typing import get_args
 
@@ -34,6 +35,7 @@ from check_repository_metadata import (
 )
 from documentation_policy import CONCEPT_DOI as DOCUMENTED_DOI
 from probantia_experiments import __version__, describe
+from probantia_experiments.common.launch import start
 from probantia_experiments.common.refusal import RefusalCode
 from probantia_experiments.describe import CONCEPT_DOI, DISTRIBUTION, REPOSITORY
 
@@ -525,3 +527,13 @@ def test_the_harness_reference_names_every_refusal() -> None:
     assert tuple(re.findall(r"^\| `(\w+)` \|", table, re.MULTILINE)) == get_args(
         RefusalCode.__value__
     )
+
+
+def test_a_launcher_finds_the_harness_that_the_reference_names() -> None:
+    """Declare one harness for launchers, which exists and which the reference documents."""
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    [(group, declared)] = project["entry-points"].items()
+    [(name, target)] = declared.items()
+    assert EntryPoint(name, target, group).load() is start
+    page = (ROOT / "docs/api/harness.md").read_text(encoding="utf-8")
+    assert f"`{name}` of the group `{group}`" in page

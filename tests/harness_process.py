@@ -14,6 +14,7 @@ a crash at an exact place, without replacing anything in the package.
 
 from __future__ import annotations
 
+import contextlib
 import ctypes
 import errno
 import os
@@ -21,6 +22,8 @@ import signal
 import struct
 import subprocess
 import sys
+import time
+from collections.abc import Callable
 from pathlib import Path
 
 import probantia_experiments
@@ -97,6 +100,33 @@ def answer(kernel: str, *arguments: object) -> tuple[int, str]:
         stdout, stderr = process.communicate(timeout=600)
     assert stderr == ""
     return process.returncode, stdout.strip()
+
+
+def wait_until(condition: Callable[[], bool]) -> None:
+    """Wait for something that another process does, for minutes at most."""
+    end = time.monotonic() + 300
+    while not condition():
+        assert time.monotonic() < end
+        time.sleep(0.02)
+
+
+def children(parent: int) -> list[int]:
+    """Return the children of a process."""
+    found = []
+    for entry in Path("/proc").glob("[0-9]*/stat"):
+        with contextlib.suppress(OSError):  # it ended in the meantime
+            if int(entry.read_text().rpartition(")")[2].split()[1]) == parent:
+                found.append(int(entry.parent.name))
+    return found
+
+
+def isolating_process() -> int:
+    """Return the process that isolates the step of this one, which leads a session of its own.
+
+    Another test may have left a child here too, such as the helper of a pool of processes.
+    """
+    [launcher] = [child for child in children(os.getpid()) if os.getsid(child) == child]
+    return launcher
 
 
 def measure_children(folder: Path) -> dict[str, str]:

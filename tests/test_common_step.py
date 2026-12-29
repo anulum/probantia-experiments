@@ -17,8 +17,7 @@ import pkgutil
 import signal
 import socket
 import sys
-import time
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -28,7 +27,14 @@ import pytest
 import harness_process
 import probantia_experiments
 from frame_documents import seal
-from harness_process import answer, measure_children, start
+from harness_process import (
+    answer,
+    children,
+    isolating_process,
+    measure_children,
+    start,
+    wait_until,
+)
 from probantia_experiments import common
 from probantia_experiments.common.harness import Limits, StepReport, run_step
 from probantia_experiments.common.refusal import HarnessRefusal
@@ -106,27 +112,6 @@ def is_free(lock: Path) -> bool:
         except BlockingIOError:
             return False
     return True
-
-
-def wait_until(condition: Callable[[], bool]) -> None:
-    """Wait for something that another process does, for minutes at most."""
-    end = time.monotonic() + 300
-    while not condition():
-        assert time.monotonic() < end
-        time.sleep(0.02)
-
-
-def children(parent: int) -> list[int]:
-    """Return the children of a process."""
-    found = []
-    for entry in Path("/proc").glob("[0-9]*/stat"):
-        try:
-            fields = entry.read_text().rpartition(")")[2].split()
-        except OSError:  # it ended in the meantime
-            continue
-        if int(fields[1]) == parent:
-            found.append(int(entry.parent.name))
-    return found
 
 
 @pytest.fixture
@@ -450,14 +435,9 @@ def test_a_step_ends_with_its_harness(tmp_path: Path, number: signal.Signals) ->
 
 
 def _launcher(lock: Path) -> int:
-    """Wait until the step of this process holds the lock and return the process that isolates it.
-
-    It leads a session of its own. Another test may have left a child here too, such as the helper of
-    a pool of processes.
-    """
+    """Wait until the step of this process holds the lock and return the process that isolates it."""
     wait_until(lambda: not is_free(lock))
-    [launcher] = [child for child in children(os.getpid()) if os.getsid(child) == child]
-    return launcher
+    return isolating_process()
 
 
 def test_a_step_whose_first_process_is_killed_is_refused(tmp_path: Path) -> None:

@@ -103,6 +103,7 @@ API_MODULES = frozenset(
         "probantia_experiments.common.custody",
         "probantia_experiments.common.frame",
         "probantia_experiments.common.harness",
+        "probantia_experiments.common.launch",
         "probantia_experiments.common.randomness",
         "probantia_experiments.common.refusal",
     }

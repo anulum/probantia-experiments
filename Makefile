@@ -186,7 +186,7 @@ PACKAGE_PYTHON ?= $(PROJECT_ENVIRONMENT)/bin/python
 PACKAGE_OPTIONS_locked := --constraints requirements-dev.txt
 PACKAGE_OPTIONS_lowest := --resolution lowest-direct --constraints requirements-dev.txt
 PACKAGE_OPTIONS_newest := --resolution highest --refresh
-PACKAGE_TESTS := frame_documents.py harness_process.py test_command.py test_common_custody.py test_common_frame.py test_common_randomness.py test_common_step.py test_describe.py test_properties.py test_report_snapshots.py test_strict_json.py
+PACKAGE_TESTS := frame_documents.py harness_process.py test_command.py test_common_custody.py test_common_frame.py test_common_launch.py test_common_randomness.py test_common_step.py test_describe.py test_properties.py test_report_snapshots.py test_strict_json.py
 PACKAGE_ROOT := .tool-cache/package-tests
 
 package-lane:

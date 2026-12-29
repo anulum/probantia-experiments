@@ -26,13 +26,14 @@ The package has one capability, the [experiment harness](api/harness.md):
 
 | Module | Responsibility |
 | --- | --- |
+| `probantia_experiments.common.launch` | Starts one step for a launcher that keeps the record of a run |
 | `probantia_experiments.common.harness` | Runs one step and reports how it ended |
 | `probantia_experiments.common.custody` | Keeps a secret and releases it once |
 | `probantia_experiments.common.randomness` | Derives random numbers from a released secret |
 | `probantia_experiments.common.frame` | Admits the sealed frame and its documents |
 | `probantia_experiments.common.refusal` | The refusal with a closed code |
 
-The step and the custody do not import each other; both read the frame through the modules below them. `make discipline` refuses an import against this direction. The program that isolates a step imports the standard library only.
+The step and the custody do not import each other; both read the frame through the modules below them. `make discipline` refuses an import against this direction. The program that isolates a step imports the standard library only. A launcher finds the harness by an entry point; neither side imports the other.
 
 ## Intended domain boundaries
 
