@@ -21,7 +21,13 @@ import pytest
 from hypothesis import settings
 from hypothesis import strategies as st
 from hypothesis.configuration import set_hypothesis_home_dir
-from hypothesis.stateful import RuleBasedStateMachine, initialize, invariant, rule
+from hypothesis.stateful import (
+    RuleBasedStateMachine,
+    initialize,
+    invariant,
+    rule,
+    run_state_machine_as_test,
+)
 
 from frame_documents import seal
 from harness_process import answer, measure_children, start
@@ -305,12 +311,10 @@ class Custody(RuleBasedStateMachine):
         if sealed_with == custody and custody not in self.released:
             assert open_release(release_secret(folder, path, pin), read_frame(path, pin))
             self.released[custody] = pin
-        elif sealed_with is None:
-            assert refused_release(folder, path, pin) == "randomness_not_declared"
-        elif sealed_with != custody:
-            assert refused_release(folder, path, pin) == "commitment_not_in_frame"
         else:
-            assert refused_release(folder, path, pin) == "already_released"
+            reasons = {None: "randomness_not_declared", custody: "already_released"}
+            reason = reasons.get(sealed_with, "commitment_not_in_frame")
+            assert refused_release(folder, path, pin) == reason
 
     @invariant()
     def one_release_each(self) -> None:
@@ -322,7 +326,16 @@ class Custody(RuleBasedStateMachine):
         assert {number: entry["frame_sha256"] for number, entry in found.items()} == self.released
 
 
-TestCustody = Custody.TestCase
-TestCustody.settings = settings(
-    database=None, deadline=None, max_examples=10, stateful_step_count=15
-)
+def test_custodians_in_any_order() -> None:
+    """Follow one order that meets every answer, then orders drawn at random."""
+    known = Custody()
+    known.begin()
+    known.commit()
+    known.seal(which=3, network=False)
+    for custody, frame in ((0, 0), (0, 0), (1, 0), (0, 1)):
+        known.release(custody=custody, frame=frame)
+        known.one_release_each()
+    known.teardown()
+    # The class that the library makes for this names the library's file, not this one, as the place of the test.
+    drawn = settings(database=None, deadline=None, max_examples=10, stateful_step_count=15)
+    run_state_machine_as_test(Custody, settings=drawn)
