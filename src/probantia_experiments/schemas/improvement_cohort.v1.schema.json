@@ -1,0 +1,278 @@
+{
+  "$defs": {
+    "block": {
+      "additionalProperties": false,
+      "else": {
+        "properties": {
+          "improvements": {
+            "type": "null"
+          },
+          "samples": {
+            "type": "null"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "excluded_for": {
+            "type": "null"
+          }
+        }
+      },
+      "properties": {
+        "block_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "excluded_for": {
+          "description": "Why the block does not count, or null for an eligible block.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/word"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "improvements": {
+          "description": "By alternative and arm, by how much the scored model was better; negative where it was worse.",
+          "oneOf": [
+            {
+              "additionalProperties": {
+                "additionalProperties": {
+                  "not": {
+                    "pattern": "\\n"
+                  },
+                  "pattern": "^-?(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{1,40})?$",
+                  "type": "string"
+                },
+                "maxProperties": 64,
+                "minProperties": 1,
+                "propertyNames": {
+                  "$ref": "#/$defs/word"
+                },
+                "type": "object"
+              },
+              "maxProperties": 3,
+              "minProperties": 3,
+              "propertyNames": {
+                "$ref": "#/$defs/word"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "samples": {
+          "description": "The number of single measurements behind the value of each arm, where it is known.",
+          "oneOf": [
+            {
+              "additionalProperties": {
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxProperties": 64,
+              "minProperties": 1,
+              "propertyNames": {
+                "$ref": "#/$defs/word"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "block_id",
+        "excluded_for",
+        "improvements",
+        "samples"
+      ],
+      "then": {
+        "properties": {
+          "improvements": {
+            "type": "object"
+          }
+        }
+      },
+      "type": "object"
+    },
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "epoch": {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "maxItems": 1000,
+          "type": "array"
+        },
+        "epoch_id": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "blocks",
+        "epoch_id"
+      ],
+      "type": "object"
+    },
+    "identifier": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "type": "string"
+    },
+    "rule": {
+      "additionalProperties": false,
+      "description": "The rule of the decision, frozen before the epochs were measured.",
+      "properties": {
+        "alpha": {
+          "description": "The error of each one-sided bound, below one half.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^0\\.(?!0*$)[0-4][0-9]{0,11}$",
+          "type": "string"
+        },
+        "alternatives": {
+          "description": "The three models that the scored model has to improve on.",
+          "items": {
+            "$ref": "#/$defs/word"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "arms": {
+          "description": "The parts of every block, which count equally.",
+          "items": {
+            "$ref": "#/$defs/word"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "interval_level": {
+          "description": "The level of the two-sided interval whose width is judged.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^0\\.(?!0*$)[0-9]{1,12}$",
+          "type": "string"
+        },
+        "margin": {
+          "description": "The smallest improvement that matters in practice.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^(?!0(?:\\.0*)?$)(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{1,40})?$",
+          "type": "string"
+        },
+        "maximum_width": {
+          "description": "The largest interval width that counts as precise.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^(?!0(?:\\.0*)?$)(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{1,40})?$",
+          "type": "string"
+        },
+        "minimum_eligible_blocks": {
+          "description": "The fewest eligible blocks that make an epoch eligible.",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "minimum_epochs": {
+          "description": "The fewest eligible epochs that support a decision.",
+          "maximum": 9007199254740991,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "unit": {
+          "description": "The unit of every value, of the margin and of the width.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alpha",
+        "alternatives",
+        "arms",
+        "interval_level",
+        "margin",
+        "maximum_width",
+        "minimum_eligible_blocks",
+        "minimum_epochs",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "word": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "type": "string"
+    }
+  },
+  "$id": "probantia_experiments.improvement_cohort.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The frozen rule and every enrolled epoch with its blocks. Decimal numbers travel as text. Rules beyond this schema, enforced by probantia_experiments.improvement: the file has at most 16777216 bytes and is strict JSON, in which a number has one form and a member one occurrence; no two epochs have one name, and no two blocks of an epoch; every eligible block has the alternatives and the arms of the rule and no others.",
+  "properties": {
+    "enrolment_complete": {
+      "description": "Whether every epoch that was enrolled is listed.",
+      "type": "boolean"
+    },
+    "epochs": {
+      "items": {
+        "$ref": "#/$defs/epoch"
+      },
+      "maxItems": 1000,
+      "type": "array"
+    },
+    "planning_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The planning record of the study, as stated by the author of the document."
+    },
+    "registration_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The registration of the study, as stated by the author of the document."
+    },
+    "rule": {
+      "$ref": "#/$defs/rule"
+    },
+    "schema_id": {
+      "const": "probantia_experiments.improvement_cohort.v1"
+    }
+  },
+  "required": [
+    "enrolment_complete",
+    "epochs",
+    "planning_sha256",
+    "registration_sha256",
+    "rule",
+    "schema_id"
+  ],
+  "title": "Cohort of paired improvements",
+  "type": "object"
+}

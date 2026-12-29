@@ -8,9 +8,9 @@ Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA-EXPERIMENTS — tutorial
 -->
 
-# Read the declared design from Python
+# Read the declared state from Python
 
-This page takes a few minutes. It prints the repository's declared design, reads one field of it and shows how the package refuses. The checks run every example on this page and compare its output.
+This page takes a few minutes. It prints the repository's declared state, reads one field of it and shows how the package refuses. The checks run every example on this page and compare its output.
 
 ## Install the package
 
@@ -40,11 +40,11 @@ The second command prints one JSON report.
 
 ```
 
-The report states what the package does: it is a prototype, names its one capability and makes no claim.
+The report states what the package does: it is a prototype, names its two capabilities and makes no claim.
 
 ```pycon
 >>> report["evidence_maturity"], report["capabilities"], report["claims"]
-('computational_prototype', ['experiment-harness'], [])
+('computational_prototype', ['experiment-harness', 'improvement-score'], [])
 
 ```
 
@@ -71,4 +71,4 @@ descriptor_not_selected 2
 
 ```
 
-The [command reference](../api/command.md) and the [describe reference](../api/describe.md) list every code.
+The [command reference](../api/command.md) and the [describe reference](../api/describe.md) list every code. The next tutorial [scores a first cohort](first-score.md).

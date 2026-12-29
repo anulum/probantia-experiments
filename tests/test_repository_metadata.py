@@ -19,7 +19,7 @@ import sys
 import tomllib
 from importlib.metadata import EntryPoint
 from pathlib import Path
-from typing import get_args
+from typing import Any, get_args
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -36,8 +36,10 @@ from check_repository_metadata import (
 from documentation_policy import CONCEPT_DOI as DOCUMENTED_DOI
 from probantia_experiments import __version__, describe
 from probantia_experiments.common.launch import start
-from probantia_experiments.common.refusal import RefusalCode
+from probantia_experiments.common.refusal import RefusalCode as HarnessCode
 from probantia_experiments.describe import CONCEPT_DOI, DISTRIBUTION, REPOSITORY
+from probantia_experiments.improvement import DifferenceCode
+from probantia_experiments.refusal import RefusalCode as DocumentCode
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tools" / "check_repository_metadata.py"
@@ -160,7 +162,11 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
             "qualified",
             ["maturity_capability_mismatch", "capability_maturity_exceeds_repository"],
         ),
-        ("capabilities", ["run"], ["maturity_capability_mismatch"]),
+        (
+            "capabilities",
+            ["run"],
+            ["maturity_capability_mismatch", "qualified_schema_ids_not_union"],
+        ),
         ("claims", ["equivalent"], []),
         (
             "qualified_owned_schema_ids",
@@ -184,7 +190,7 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
         ("tooling_python.development_lock_sha256", "0" * 64, []),
         ("schema_id", "unselected-evidence-format", []),
         ("claims", None, []),
-        ("capabilities", False, ["maturity_capability_mismatch"]),
+        ("capabilities", False, ["maturity_capability_mismatch", "qualified_schema_ids_not_union"]),
         (
             "evidence_maturity",
             "architecture_only",
@@ -474,6 +480,9 @@ def test_a_capability_within_the_repository_maturity_is_admitted() -> None:
         "qualified_owned_schema_ids": [],
     }
     assert capability_invariant_issues(value) == ()
+    value["qualified_owned_schema_ids"] = ["probantia_experiments.improvement_score.v1"]
+    [issue] = capability_invariant_issues(value)
+    assert issue.code == "qualified_schema_ids_not_union"
 
 
 def test_codemeta_must_be_the_selection_from_its_inputs(candidate: Path) -> None:
@@ -525,7 +534,7 @@ def test_the_harness_reference_names_every_refusal() -> None:
     page = (ROOT / "docs" / "api" / "harness.md").read_text(encoding="utf-8")
     _, table = page.split("| Code | Meaning |\n", 1)
     assert tuple(re.findall(r"^\| `(\w+)` \|", table, re.MULTILINE)) == get_args(
-        RefusalCode.__value__
+        HarnessCode.__value__
     )
 
 
@@ -537,3 +546,32 @@ def test_a_launcher_finds_the_harness_that_the_reference_names() -> None:
     assert EntryPoint(name, target, group).load() is start
     page = (ROOT / "docs/api/harness.md").read_text(encoding="utf-8")
     assert f"`{name}` of the group `{group}`" in page
+
+
+def test_the_improvement_reference_names_every_outcome_difference_and_refusal() -> None:
+    """Keep the tables of the improvement reference equal to the words of the package, in order."""
+    page = (ROOT / "docs" / "api" / "improvement.md").read_text(encoding="utf-8")
+    name = "probantia_experiments.improvement_score.v1.schema.json"
+    primary = json.loads((ROOT / "schemas" / name).read_bytes())["properties"]["primary"]
+    assert _first_column(page, "Outcome") == primary["properties"]["precedence"]["const"]
+    assert _first_column(page, "Code") == list(_words(DifferenceCode))
+    refusals = {code for part in get_args(DocumentCode.__value__) for code in _words(part)}
+    # Only a value that is no JSON has this code, and every value here comes out of a document.
+    refusals.remove("unsupported_value")
+    command = {"file_unavailable", "invalid_arguments"}
+    assert _first_column(page, "Code in the report") == sorted(refusals | command)
+
+
+def _first_column(page: str, title: str) -> list[str]:
+    """Return the words in the first column of the one table whose first heading is the title."""
+    [rows] = re.findall(
+        rf"^\| {title} \|.*\n\|[ :|-]+\|\n((?:\| `\w+` \|.*\n)+)", page, re.MULTILINE
+    )
+    words: list[str] = re.findall(r"^\| `(\w+)` \|", rows, re.MULTILINE)
+    return words
+
+
+def _words(part: Any) -> tuple[str, ...]:
+    """Return the words of one literal type, also through its name."""
+    words: tuple[str, ...] = get_args(getattr(part, "__value__", part))
+    return words

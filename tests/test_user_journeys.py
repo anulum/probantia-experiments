@@ -5,7 +5,7 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-EXPERIMENTS — journeys of a user, a peer system, a visitor and a contributor
-"""Follow four people from their first step to their last, with real commands, files, processes and HTTP.
+"""Follow five people from first to last step, with real commands, files, processes and HTTP.
 
 A journey takes its commands from the page the person reads, so the page and the behaviour cannot drift apart. Every step
 uses what the step before it left behind. Nothing comes from the network: files that the locked environment and the
@@ -14,6 +14,7 @@ checkout already hold take the place of the package index and of the tool downlo
 
 from __future__ import annotations
 
+import doctest
 import json
 import os
 import re
@@ -50,6 +51,7 @@ report, design = (json.load(open(name, encoding="utf-8")) for name in sys.argv[1
 design["capabilities"] = [entry["capability_id"] for entry in design["capabilities"]]
 pairs = {"repository": "repository_name", "public_remote": "public_remote", "lifecycle": "lifecycle",
          "evidence_maturity": "evidence_maturity", "capabilities": "capabilities", "claims": "claims",
+         "qualified_owned_schema_ids": "qualified_owned_schema_ids",
          "planned_owned_schema_ids": "planned_owned_schema_ids"}
 differing = sorted(name for name, source in pairs.items() if report[name] != design[source])
 print(json.dumps(differing))
@@ -161,6 +163,38 @@ def test_a_peer_system_checks_the_report_it_is_handed(
     report["planned_owned_schema_ids"].append("one.more/1")
     (receiver / "report.json").write_text(json.dumps(report), encoding="utf-8")
     assert json.loads(_run(peer, receiver, {}, expected=1).stdout) == ["planned_owned_schema_ids"]
+
+
+def test_an_analyst_hands_over_a_score_that_a_reviewer_checks(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Score the tutorial's cohort with the README's commands, and name what was changed later."""
+    checkout, variables, _ = installed
+    analyst, reviewer = tmp_path / "analyst", tmp_path / "reviewer"
+    analyst.mkdir()
+    page = (checkout / "docs/tutorials/first-score.md").read_text(encoding="utf-8")
+    sources = [example.source for example in doctest.DocTestParser().get_examples(page)]
+    [last] = [at for at, source in enumerate(sources) if source.startswith("cohort = {")]
+    program = "".join(sources[: last + 1]) + "import json\nprint(json.dumps(cohort))\n"
+    written = _run(["python", "-I", "-c", program], analyst, variables).stdout
+    (analyst / "cohort.json").write_text(written, encoding="utf-8")
+    score, verify = _printed_commands("README.md", "Score a paired improvement")
+    _run(["/bin/bash", "-c", score], analyst, variables)
+    shutil.copytree(analyst, reviewer)
+    confirmed = json.loads(_run(["/bin/bash", "-c", verify], reviewer, variables).stdout)
+    record = json.loads((reviewer / "score.json").read_bytes())
+    assert record["primary"]["outcome"] == "practically_established"
+    assert confirmed == {
+        "status": "confirmed",
+        "primary_sha256": record["primary_sha256"],
+        "differences": [],
+    }
+    record["primary"]["excluded"]["blocks"] = []
+    (reviewer / "score.json").write_text(json.dumps(record), encoding="utf-8")
+    differs = _run(["/bin/bash", "-c", verify], reviewer, variables, expected=5).stdout
+    assert json.loads(differs)["differences"] == [
+        {"code": "exclusions_inconsistent", "place": "primary.excluded.blocks"}
+    ]
 
 
 class _Page(HTMLParser):

@@ -21,6 +21,7 @@ from typing import Any
 import pytest
 
 import probantia_experiments
+from improvement_documents import SOUND, encode
 from probantia_experiments import command
 from probantia_experiments.command import main, run
 
@@ -41,7 +42,8 @@ def test_help_lists_the_groups() -> None:
         assert main([flag], output=stream) == 0
         usage = stream.getvalue()
         assert usage.startswith("usage: probantia-experiments GROUP ARGUMENTS\n")
-        assert "  describe  print the declared design\n" in usage
+        assert "  describe     print the declared state of the project\n" in usage
+        assert "  improvement  score a paired improvement over three alternatives\n" in usage
 
 
 def test_a_missing_or_unknown_group_is_an_invalid_invocation() -> None:
@@ -51,6 +53,7 @@ def test_a_missing_or_unknown_group_is_an_invalid_invocation() -> None:
         ["admit"],
         ["Describe"],
         ["describes"],
+        ["improvement-score"],
         ["--version"],
         ["--help", "describe"],
     ):
@@ -66,6 +69,15 @@ def test_the_describe_group_receives_the_remaining_arguments() -> None:
         "PROBANTIA-EXPERIMENTS",
     )
     assert _run(["describe", "now"]) == (4, INVALID)
+
+
+def test_the_improvement_group_receives_the_remaining_arguments(tmp_path: Path) -> None:
+    """Pass everything after ``improvement`` to the improvement command unchanged."""
+    path = tmp_path / "cohort.json"
+    path.write_bytes(encode(SOUND))
+    code, record = _run(["improvement", "score", str(path)])
+    assert (code, record["status"]) == (0, "scored")
+    assert _run(["improvement"]) == (4, INVALID)
 
 
 def test_a_failing_destination_is_unavailable() -> None:

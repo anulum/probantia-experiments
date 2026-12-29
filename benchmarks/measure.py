@@ -4,15 +4,16 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA-EXPERIMENTS — time the strict JSON functions and the harness beside the standard library
-"""Time the strict JSON reader, the canonical writer, the check of a frame and the start of a step beside the standard library.
+# PROBANTIA-EXPERIMENTS — time the strict JSON functions, the harness and the score beside the standard library
+"""Time the strict JSON functions, the check of a frame, the start of a step and the score beside the standard library.
 
 Every row is one operation with one implementation on one fixed document. The two implementations are not equivalent:
 the strict reader also refuses duplicate names, fractions, unpaired surrogates and deep nesting, and the canonical writer orders
 names by UTF-16 code unit. The check of a frame compares its digest with the pin before it reads it and holds every field to the
 rules of a frame, where the standard library only reads the same files and takes their digests. The start of a step checks the
-frame, isolates three processes and proves the isolation, where the standard library only starts the same program. The pair
-shows what those checks cost; it is no comparison of products.
+frame, isolates three processes and proves the isolation, where the standard library only starts the same program. The score
+decides on a cohort; beside it stand the mean improvements from the standard library, without a check, a bound, a secondary
+estimate or a digest. The pair shows what that work costs; it is no comparison of products.
 
 The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
 versions. It states ``isolated: false``: neither a hosted runner nor a shared workstation keeps other work away. A
@@ -33,18 +34,23 @@ import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from fractions import Fraction
 from pathlib import Path
+from typing import Any
 
 from command_runner import ChildUnavailableError, run_child
 from probantia_experiments import __version__
 from probantia_experiments._strict_json import JsonValue, canonical_bytes, parse_strict
 from probantia_experiments.common.frame import read_frame
 from probantia_experiments.common.harness import Limits, run_step
+from probantia_experiments.improvement import score
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "json-timing-report.v1"
 #: The number of records in each document, and of documents in each frame.
 RECORDS = (1, 16, 256)
+#: The number of epochs in each cohort; an experiment has tens of them and not hundreds.
+EPOCHS = (3, 12, 48)
 MAX_BYTES = 1 << 20
 #: The program of a step: it does nothing.
 PROGRAM = ("/usr/bin/true",)
@@ -59,7 +65,7 @@ class Operation:
     Parameters
     ----------
     name : str
-        What the call does: ``read``, ``write``, ``check`` or ``start``.
+        What the call does: ``read``, ``write``, ``check``, ``score`` or ``start``.
     implementation : str
         ``package`` or ``standard library``.
     document_bytes : int
@@ -100,6 +106,95 @@ def document(records: int) -> JsonValue:
             for index in range(records)
         ]
     }
+
+
+def cohort(epochs: int) -> JsonValue:
+    """Return a fixed cohort with two blocks in every epoch, the same on every machine.
+
+    Parameters
+    ----------
+    epochs : int
+        The number of epochs.
+
+    Returns
+    -------
+    JsonValue
+        A sound cohort document whose values differ between epochs and blocks.
+    """
+    alternatives = ("constant", "trend", "last_value")
+
+    def block(epoch: int, number: int) -> JsonValue:
+        by_arm: JsonValue = {
+            "short": f"0.{10 + epoch % 3}{number}",
+            "long": f"0.{8 + epoch % 5:02d}7",
+        }
+        return {
+            "block_id": f"block-{number}",
+            "excluded_for": None,
+            "improvements": dict.fromkeys(alternatives, by_arm),
+            "samples": {"short": 240, "long": 80},
+        }
+
+    return {
+        "schema_id": "probantia_experiments.improvement_cohort.v1",
+        "registration_sha256": "1" * 64,
+        "planning_sha256": "2" * 64,
+        "enrolment_complete": True,
+        "rule": {
+            "unit": "bits_per_question",
+            "margin": "0.03",
+            "alpha": "0.05",
+            "interval_level": "0.95",
+            "maximum_width": "0.2",
+            "minimum_epochs": 3,
+            "minimum_eligible_blocks": 1,
+            "alternatives": [*alternatives],
+            "arms": ["short", "long"],
+        },
+        "epochs": [
+            {"epoch_id": f"epoch-{index}", "blocks": [block(index, number) for number in (1, 2)]}
+            for index in range(epochs)
+        ],
+    }
+
+
+def package_means(data: bytes) -> dict[str, float]:
+    """Return the mean improvement over each alternative from the package's complete score.
+
+    Parameters
+    ----------
+    data : bytes
+        A cohort document.
+
+    Returns
+    -------
+    dict
+        The mean by the name of the alternative.
+    """
+    primary: Any = score(data)["primary"]
+    return {name: float(one["mean"]) for name, one in primary["components"].items()}
+
+
+def standard_means(data: bytes) -> dict[str, float]:
+    """Return the same means with the standard library alone.
+
+    Parameters
+    ----------
+    data : bytes
+        A cohort document in which every epoch has the same number of blocks and arms.
+
+    Returns
+    -------
+    dict
+        The mean by the name of the alternative.
+    """
+    document = json.loads(data)
+    values: dict[str, list[Fraction]] = {name: [] for name in document["rule"]["alternatives"]}
+    for epoch in document["epochs"]:
+        for one in epoch["blocks"]:
+            for name, by_arm in one["improvements"].items():
+                values[name] += [Fraction(value) for value in by_arm.values()]
+    return {name: float(statistics.mean(numbers)) for name, numbers in values.items()}
 
 
 def frame(folder: Path, documents: int) -> tuple[Path, str]:
@@ -151,7 +246,7 @@ def operations(folder: Path) -> list[Operation]:
         The calls in their fixed order.
     """
     rows: list[Operation] = []
-    for records in RECORDS:
+    for records, epochs in zip(RECORDS, EPOCHS, strict=True):
         value = document(records)
         data = canonical_bytes(value)
         place = folder / str(records)
@@ -184,6 +279,14 @@ def operations(folder: Path) -> list[Operation]:
                 name for name, digest, data in found if hashlib.sha256(data).hexdigest() == digest
             )
 
+        scored = canonical_bytes(cohort(epochs))
+
+        def means(data: bytes = scored) -> object:
+            return package_means(data)
+
+        def means_standard(data: bytes = scored) -> object:
+            return standard_means(data)
+
         rows += [
             Operation("read", "package", len(data), read),
             Operation("read", "standard library", len(data), read_standard),
@@ -191,6 +294,8 @@ def operations(folder: Path) -> list[Operation]:
             Operation("write", "standard library", len(data), write_standard),
             Operation("check", "package", frame_bytes, check),
             Operation("check", "standard library", frame_bytes, check_standard),
+            Operation("score", "package", len(scored), means),
+            Operation("score", "standard library", len(scored), means_standard),
         ]
     alone = folder / "step"
     alone.mkdir()
@@ -402,7 +507,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         Zero once the report is written. The process ends with 2 for arguments that are refused and
         with 3 for a report that cannot be written.
     """
-    parser = argparse.ArgumentParser(description="Time the strict JSON functions and the harness.")
+    parser = argparse.ArgumentParser(
+        description="Time the strict JSON functions, the harness and the score."
+    )
     parser.add_argument("--output", type=Path, required=True, help="the report to write")
     parser.add_argument("--warm-up", type=int, default=50, help="calls not kept per round")
     parser.add_argument("--samples", type=int, default=400, help="calls kept per round")

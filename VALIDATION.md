@@ -15,13 +15,13 @@ This checkout's repository foundation is under qualification. Another repository
 **Not qualified here:**
 
 - any adapter schema;
-- any inspector, challenge or scorer;
-- the experiment harness, beyond what its section states;
+- any inspector or challenge;
+- the experiment harness and the improvement score, beyond what their sections state;
 - any experiment.
 
 ## Experiment harness
 
-The implemented capability is the harness that every experiment runs in, `probantia_experiments.common.harness`, with the frame, the custody of a secret and the random numbers derived from it in the modules beside it.
+The first implemented capability is the harness that every experiment runs in, `probantia_experiments.common.harness`, with the frame, the custody of a secret and the random numbers derived from it in the modules beside it.
 
 **What its tests establish** (`tests/test_common_frame.py`, `tests/test_common_step.py`, `tests/test_common_launch.py`, `tests/test_common_custody.py`, `tests/test_common_randomness.py`):
 
@@ -35,6 +35,25 @@ The implemented capability is the harness that every experiment runs in, `proban
 - the random numbers equal vectors that another program computed, and a second derivation from the definition alone.
 
 **Limits.** The tests ran on Linux with the restriction of unprivileged user namespaces that Ubuntu 24.04 sets. The harness isolates the network and the processes of a step, not its files, its memory or its processor time. It cannot tell whether two names belong to two people. No experiment has run in it.
+
+## Improvement score
+
+The second implemented capability is the score of a paired improvement over three alternatives, `probantia_experiments.improvement`, run as `probantia-experiments improvement score|verify` through the command module `probantia_experiments.command`.
+
+**What its tests establish** (`tests/test_improvement.py`, `tests/test_improvement_command.py`, `tests/test_improvement_form.py`, `tests/test_improvement_properties.py`, `tests/test_improvement_score_schema.py`, `tests/test_student_quantiles.py`, `tests/test_strict_json.py`):
+
+- the quantiles of Student's t round to every value taken from a published table, agree with their closed forms for one, two and four degrees of freedom and with an integration of the density that shares no formula with the package, and the stated error encloses the root at the edges of the permitted range;
+- each of the six outcomes is reached, the first condition that holds decides, and the conditions behind it stay visible;
+- the edges of the band around a threshold belong to the band;
+- one alternative that does not pass is enough to prevent the outcome, whichever of the three it is;
+- an epoch counts once, whatever its number of blocks, and every epoch and block that is left out is named and counted;
+- the bootstrap equals a second program that draws the same resamples, and the variances equal an analysis of variance that was worked out by hand, also for epochs of different size;
+- over generated cohorts, means and spreads agree with the standard library's statistics, and the order of epochs and blocks decides nothing;
+- the reader and the hosted JSON Schema give one answer to each listed fault, except for the rules that the schema's description leaves to the reader;
+- the schema of a score refuses a wrong value at every place of one, an incomplete set of alternatives and a secondary estimate that neither is complete nor says why not;
+- every altered place of a recorded score is named with its meaning.
+
+**Limits.** All cohorts of the tests are synthetic; no real experiment has been scored. The scorer reads values that were already averaged per arm. A confirmed score is the right computation from its document. Averaged values establish neither the pairing of the measurements nor the independence of the epochs; both are taken as stated. A score also does not show that the values, the exclusions or the time of the registration are as stated, or that the means of the epochs are close enough to a normal distribution for the bound to hold at its level. The reference page, `docs/api/improvement.md`, lists what a score does not show.
 
 ## Maintained scope
 

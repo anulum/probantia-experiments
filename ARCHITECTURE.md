@@ -14,13 +14,13 @@ PROBANTIA-EXPERIMENTS — repository foundation
 
 The checkout contains:
 
-- the package `probantia-experiments`, with the experiment harness and a command that prints the declared design;
+- the package `probantia-experiments`, with the experiment harness and a command that scores a paired improvement, checks such a score and prints the declared state;
 - repository validation tooling;
 - dedicated tests;
 - workflow definitions;
 - native documentation.
 
-One capability of Probantia Experiments is implemented as a prototype: the experiment harness. Adapters, inspectors, planted challenges and scorers do not exist yet, and the metadata keeps claims and qualified record formats empty.
+Two capabilities of Probantia Experiments are implemented as prototypes: the experiment harness, and the improvement score with its two record formats. Adapters, inspectors and planted challenges do not exist yet, and the metadata keeps the claims empty.
 
 ## The experiment harness
 
@@ -31,7 +31,20 @@ One capability of Probantia Experiments is implemented as a prototype: the exper
 3. **Isolation.** A launcher enters new namespaces, proves that a connection which worked before now fails, refuses itself sockets and only then becomes the step.
 4. **End.** Every process of the step has ended when the report is returned.
 
+## The improvement score
+
+`probantia_experiments.improvement` is a pure function over one document, with a command around it.
+
+1. **Reading.** The document is strict JSON in a closed form. Decimal text becomes an exact number.
+2. **Primary result.** Arms, blocks and epochs are averaged in this order. The epochs give a one-sided bound and an interval width for each of the three alternatives, and the frozen rule gives the outcome.
+3. **Secondary estimates.** Three other estimates name the primary result by its digests. They are computed after it and cannot change it.
+4. **Verification.** A score is checked by computing it again; every place that differs is reported with a closed code.
+
+The registration and the enrolment stand in the document as digests. A record of the enrolment will be a separate part, and a cohort that it writes needs no change of this function.
+
 ## Intended data flow
+
+When finished, the parts will work together in this order:
 
 1. **Declaration.** An adapter declares its experiment and the pinned domain distribution it reads.
 2. **Inspection.** Inspectors check retained files and reported facts against bound parameters.
@@ -40,7 +53,7 @@ One capability of Probantia Experiments is implemented as a prototype: the exper
 
 ## Ownership
 
-**This project owns** the planned Probantia Experiments records and their boundary rules.
+**This project owns** the implemented and the planned Probantia Experiments records and their boundary rules.
 
 **Owned elsewhere:**
 

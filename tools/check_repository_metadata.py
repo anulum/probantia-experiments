@@ -43,9 +43,11 @@ def _as_list(value: object) -> list[object]:
     return value if isinstance(value, list) else []
 
 
-#: The four record schemas this repository plans to own and byte-host, in contract order.
+#: The six record schemas this repository plans to own and byte-host, in contract order.
 PLANNED_OWNED_SCHEMA_IDS = (
     "probantia_experiments.adapter_declaration.v1",
+    "probantia_experiments.improvement_cohort.v1",
+    "probantia_experiments.improvement_score.v1",
     "probantia_experiments.inspection_report.v1",
     "probantia_experiments.planted_challenge_set.v1",
     "probantia_experiments.scorer_projection.v1",
@@ -73,6 +75,30 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "module": "probantia_experiments.common.harness",
         "public_entry_points": ["Limits", "StepReport", "run_step"],
         "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "improvement-score",
+        "evidence": {
+            "coverage_scope": "src/probantia_experiments",
+            "test_modules": [
+                "tests/test_command.py",
+                "tests/test_improvement.py",
+                "tests/test_improvement_command.py",
+                "tests/test_improvement_form.py",
+                "tests/test_improvement_properties.py",
+                "tests/test_improvement_score_schema.py",
+                "tests/test_strict_json.py",
+                "tests/test_student_quantiles.py",
+            ],
+            "validation_anchor": "improvement-score",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_experiments.improvement",
+        "public_entry_points": ["Difference", "differences", "main", "score"],
+        "schema_ids_qualified": [
+            "probantia_experiments.improvement_cohort.v1",
+            "probantia_experiments.improvement_score.v1",
+        ],
     },
 )
 #: Repository maturity follows from the capability inventory, never the reverse.

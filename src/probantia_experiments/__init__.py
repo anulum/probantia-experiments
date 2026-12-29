@@ -5,11 +5,12 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-EXPERIMENTS — package identity
-"""Probantia Experiments: the repository's declared design, described by its package.
+"""Probantia Experiments: score a forecast experiment by a rule that was frozen before it ran.
 
-The package is a prototype with one capability, the harness that every experiment runs in, in
-:mod:`probantia_experiments.common`. Its one command, :mod:`probantia_experiments.describe`, prints
-the declared design. The package holds no experiment and makes no claim.
+The package is a prototype with two capabilities: the harness that every experiment runs in, in
+:mod:`probantia_experiments.common`, and the score of a paired improvement over three alternatives,
+in :mod:`probantia_experiments.improvement`. :mod:`probantia_experiments.describe` prints the
+declared state of the repository. The package holds no experiment and makes no claim.
 """
 
 __all__ = ["__version__"]

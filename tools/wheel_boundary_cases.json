@@ -10,7 +10,8 @@
       "name": "describe",
       "report": {
         "capabilities": [
-          "experiment-harness"
+          "experiment-harness",
+          "improvement-score"
         ],
         "claims": [],
         "evidence_maturity": "computational_prototype",
@@ -52,6 +53,132 @@
       "exit": 4,
       "files": {},
       "name": "no-group",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "improvement",
+        "score",
+        "cohort.json"
+      ],
+      "exit": 0,
+      "files": {
+        "cohort.json": "{\"schema_id\": \"probantia_experiments.improvement_cohort.v1\", \"registration_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"planning_sha256\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"enrolment_complete\": true, \"rule\": {\"unit\": \"bits_per_question\", \"margin\": \"0.03\", \"alpha\": \"0.05\", \"interval_level\": \"0.95\", \"maximum_width\": \"0.2\", \"minimum_epochs\": 3, \"minimum_eligible_blocks\": 1, \"alternatives\": [\"constant\", \"trend\", \"last_value\"], \"arms\": [\"short\", \"long\"]}, \"epochs\": [{\"epoch_id\": \"epoch-1\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.08\", \"long\": \"0.12\"}, \"trend\": {\"short\": \"0.08\", \"long\": \"0.12\"}, \"last_value\": {\"short\": \"0.08\", \"long\": \"0.12\"}}, \"samples\": {\"short\": 100, \"long\": 300}}, {\"block_id\": \"block-2\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.14\", \"long\": \"0.10\"}, \"trend\": {\"short\": \"0.14\", \"long\": \"0.10\"}, \"last_value\": {\"short\": \"0.082\", \"long\": \"0.082\"}}, \"samples\": {\"short\": 100, \"long\": 100}}, {\"block_id\": \"block-3\", \"excluded_for\": \"reading_failed\", \"improvements\": null, \"samples\": null}]}, {\"epoch_id\": \"epoch-2\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.140\", \"long\": \"-0.02\"}, \"trend\": {\"short\": \"0.140\", \"long\": \"-0.02\"}, \"last_value\": {\"short\": \"0.140\", \"long\": \"-0.02\"}}, \"samples\": {\"short\": 240, \"long\": 80}}]}, {\"epoch_id\": \"epoch-3\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.104\", \"long\": \"0.116\"}, \"trend\": {\"short\": \"0.2\", \"long\": \"0.2\"}, \"last_value\": {\"short\": \"0.104\", \"long\": \"0.116\"}}, \"samples\": {\"short\": 1, \"long\": 1}}]}, {\"epoch_id\": \"epoch-4\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": \"lost\", \"improvements\": null, \"samples\": null}, {\"block_id\": \"block-2\", \"excluded_for\": \"reading_failed\", \"improvements\": null, \"samples\": null}]}]}"
+      },
+      "name": "improvement-score",
+      "report": {
+        "primary_sha256": "68673e7534045ca6ffb4bd3a5cb19aeecf6062e1907d1d1775c4c49fd2505ff7",
+        "schema_id": "probantia_experiments.improvement_score.v1",
+        "status": "scored"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "improvement",
+        "score",
+        "cohort.json"
+      ],
+      "exit": 0,
+      "files": {
+        "cohort.json": "{\"schema_id\": \"probantia_experiments.improvement_cohort.v1\", \"registration_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"planning_sha256\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"enrolment_complete\": false, \"rule\": {\"unit\": \"bits_per_question\", \"margin\": \"0.03\", \"alpha\": \"0.05\", \"interval_level\": \"0.95\", \"maximum_width\": \"0.2\", \"minimum_epochs\": 3, \"minimum_eligible_blocks\": 1, \"alternatives\": [\"constant\", \"trend\", \"last_value\"], \"arms\": [\"short\", \"long\"]}, \"epochs\": [{\"epoch_id\": \"epoch-1\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.10\", \"long\": \"0.10\"}, \"trend\": {\"short\": \"0.10\", \"long\": \"0.10\"}, \"last_value\": {\"short\": \"0.10\", \"long\": \"0.10\"}}, \"samples\": null}]}, {\"epoch_id\": \"epoch-2\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.12\", \"long\": \"0.12\"}, \"trend\": {\"short\": \"0.12\", \"long\": \"0.12\"}, \"last_value\": {\"short\": \"0.12\", \"long\": \"0.12\"}}, \"samples\": null}]}, {\"epoch_id\": \"epoch-3\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.14\", \"long\": \"0.14\"}, \"trend\": {\"short\": \"0.14\", \"long\": \"0.14\"}, \"last_value\": {\"short\": \"0.14\", \"long\": \"0.14\"}}, \"samples\": null}]}]}"
+      },
+      "name": "improvement-score-incomplete",
+      "report": {
+        "primary_sha256": "0d9961416e52434801eee19d6f88ea4d1ad5f24183df059f2230ace08346181f",
+        "status": "scored"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "improvement",
+        "verify",
+        "score.json",
+        "cohort.json"
+      ],
+      "exit": 0,
+      "files": {
+        "cohort.json": "{\"schema_id\": \"probantia_experiments.improvement_cohort.v1\", \"registration_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"planning_sha256\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"enrolment_complete\": true, \"rule\": {\"unit\": \"bits_per_question\", \"margin\": \"0.03\", \"alpha\": \"0.05\", \"interval_level\": \"0.95\", \"maximum_width\": \"0.2\", \"minimum_epochs\": 3, \"minimum_eligible_blocks\": 1, \"alternatives\": [\"constant\", \"trend\", \"last_value\"], \"arms\": [\"short\", \"long\"]}, \"epochs\": [{\"epoch_id\": \"epoch-1\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.10\", \"long\": \"0.10\"}, \"trend\": {\"short\": \"0.10\", \"long\": \"0.10\"}, \"last_value\": {\"short\": \"0.10\", \"long\": \"0.10\"}}, \"samples\": null}]}, {\"epoch_id\": \"epoch-2\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.12\", \"long\": \"0.12\"}, \"trend\": {\"short\": \"0.12\", \"long\": \"0.12\"}, \"last_value\": {\"short\": \"0.12\", \"long\": \"0.12\"}}, \"samples\": null}]}, {\"epoch_id\": \"epoch-3\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.14\", \"long\": \"0.14\"}, \"trend\": {\"short\": \"0.14\", \"long\": \"0.14\"}, \"last_value\": {\"short\": \"0.14\", \"long\": \"0.14\"}}, \"samples\": null}]}]}",
+        "score.json": "{\"schema_id\": \"probantia_experiments.improvement_score.v1\", \"status\": \"scored\", \"primary\": {\"estimand\": \"equal_mean_of_arms_blocks_and_epochs\", \"inference\": {\"unit\": \"epoch\", \"k\": 3, \"degrees_of_freedom\": 2}, \"registration_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"planning_sha256\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"cohort_sha256\": \"7b5d871e93499d31c32595de5abaebd13a70dacc1725d6b990d8ef5a74a1f487\", \"rule\": {\"unit\": \"bits_per_question\", \"margin\": \"0.03\", \"alpha\": \"0.05\", \"interval_level\": \"0.95\", \"maximum_width\": \"0.2\", \"minimum_epochs\": 3, \"minimum_eligible_blocks\": 1, \"alternatives\": [\"constant\", \"trend\", \"last_value\"], \"arms\": [\"short\", \"long\"]}, \"counts\": {\"epochs_enrolled\": 3, \"epochs_eligible\": 3, \"blocks_enrolled\": 3, \"blocks_eligible\": 3, \"blocks_included\": 3}, \"excluded\": {\"epochs\": [], \"blocks\": []}, \"component_rule\": \"every_alternative\", \"conditions\": {\"enrolment_incomplete\": false, \"support_below_minimum\": false, \"every_lower_bound_above_margin\": true, \"failed_precision\": false, \"every_lower_bound_above_zero\": true}, \"precedence\": [\"incomplete_enrolment\", \"insufficient_support\", \"practically_established\", \"insufficient_precision\", \"detected_below_margin\", \"not_detected\"], \"outcome\": \"practically_established\", \"components\": {\"constant\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.08628291078305901\", \"width\": \"0.09936550847001324\", \"display\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.0862829107831\", \"width\": \"0.09936550847\"}, \"relations\": {\"lower_bound_to_margin\": \"above\", \"lower_bound_to_zero\": \"above\", \"width_to_maximum\": \"below\"}}, \"trend\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.08628291078305901\", \"width\": \"0.09936550847001324\", \"display\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.0862829107831\", \"width\": \"0.09936550847\"}, \"relations\": {\"lower_bound_to_margin\": \"above\", \"lower_bound_to_zero\": \"above\", \"width_to_maximum\": \"below\"}}, \"last_value\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.08628291078305901\", \"width\": \"0.09936550847001324\", \"display\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.0862829107831\", \"width\": \"0.09936550847\"}, \"relations\": {\"lower_bound_to_margin\": \"above\", \"lower_bound_to_zero\": \"above\", \"width_to_maximum\": \"below\"}}}, \"projection_sha256\": \"d12dedac18972a0b7537fe70c968297d7dcfdc7497d0fb02e3418e32a3af52f6\"}, \"primary_sha256\": \"b57fb3552800875bb334ad4734cabc8afe2ca0bfc127e8e5246b39e6bd246aec\", \"secondary\": {\"epoch_bootstrap\": {\"epochs\": 3, \"blocks\": 3, \"status\": \"completed\", \"failure\": null, \"estimates\": {\"constant\": {\"estimate\": \"0.12\", \"lower\": \"0.1\", \"upper\": \"0.14\"}, \"trend\": {\"estimate\": \"0.12\", \"lower\": \"0.1\", \"upper\": \"0.14\"}, \"last_value\": {\"estimate\": \"0.12\", \"lower\": \"0.1\", \"upper\": \"0.14\"}}, \"resamples\": 4000, \"seed\": 8128, \"primary_sha256\": \"b57fb3552800875bb334ad4734cabc8afe2ca0bfc127e8e5246b39e6bd246aec\", \"projection_sha256\": \"d12dedac18972a0b7537fe70c968297d7dcfdc7497d0fb02e3418e32a3af52f6\"}, \"epoch_random_effects\": {\"epochs\": 3, \"blocks\": 3, \"status\": \"failed\", \"failure\": \"one_block_per_epoch\", \"estimates\": null, \"primary_sha256\": \"b57fb3552800875bb334ad4734cabc8afe2ca0bfc127e8e5246b39e6bd246aec\", \"projection_sha256\": \"d12dedac18972a0b7537fe70c968297d7dcfdc7497d0fb02e3418e32a3af52f6\"}, \"pooled_samples\": {\"epochs\": 3, \"blocks\": 3, \"status\": \"failed\", \"failure\": \"sample_counts_not_supplied\", \"estimates\": null, \"primary_sha256\": \"b57fb3552800875bb334ad4734cabc8afe2ca0bfc127e8e5246b39e6bd246aec\", \"projection_sha256\": \"d12dedac18972a0b7537fe70c968297d7dcfdc7497d0fb02e3418e32a3af52f6\"}}, \"numeric_environment\": {\"implementation\": \"CPython\", \"machine\": \"x86_64\", \"python\": \"3.13.18\"}}"
+      },
+      "name": "improvement-verify",
+      "report": {
+        "differences": [],
+        "status": "confirmed"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "improvement",
+        "verify",
+        "score.json",
+        "cohort.json"
+      ],
+      "exit": 5,
+      "files": {
+        "cohort.json": "{\"schema_id\": \"probantia_experiments.improvement_cohort.v1\", \"registration_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"planning_sha256\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"enrolment_complete\": true, \"rule\": {\"unit\": \"bits_per_question\", \"margin\": \"0.03\", \"alpha\": \"0.05\", \"interval_level\": \"0.95\", \"maximum_width\": \"0.2\", \"minimum_epochs\": 3, \"minimum_eligible_blocks\": 1, \"alternatives\": [\"constant\", \"trend\", \"last_value\"], \"arms\": [\"short\", \"long\"]}, \"epochs\": [{\"epoch_id\": \"epoch-1\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.10\", \"long\": \"0.10\"}, \"trend\": {\"short\": \"0.10\", \"long\": \"0.10\"}, \"last_value\": {\"short\": \"0.10\", \"long\": \"0.10\"}}, \"samples\": null}]}, {\"epoch_id\": \"epoch-2\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.12\", \"long\": \"0.12\"}, \"trend\": {\"short\": \"0.12\", \"long\": \"0.12\"}, \"last_value\": {\"short\": \"0.12\", \"long\": \"0.12\"}}, \"samples\": null}]}, {\"epoch_id\": \"epoch-3\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.14\", \"long\": \"0.14\"}, \"trend\": {\"short\": \"0.14\", \"long\": \"0.14\"}, \"last_value\": {\"short\": \"0.14\", \"long\": \"0.14\"}}, \"samples\": null}]}]}",
+        "score.json": "{\"schema_id\": \"probantia_experiments.improvement_score.v1\", \"status\": \"scored\", \"primary\": {\"estimand\": \"equal_mean_of_arms_blocks_and_epochs\", \"inference\": {\"unit\": \"epoch\", \"k\": 3, \"degrees_of_freedom\": 2}, \"registration_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"planning_sha256\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"cohort_sha256\": \"7b5d871e93499d31c32595de5abaebd13a70dacc1725d6b990d8ef5a74a1f487\", \"rule\": {\"unit\": \"bits_per_question\", \"margin\": \"0.03\", \"alpha\": \"0.05\", \"interval_level\": \"0.95\", \"maximum_width\": \"0.2\", \"minimum_epochs\": 3, \"minimum_eligible_blocks\": 1, \"alternatives\": [\"constant\", \"trend\", \"last_value\"], \"arms\": [\"short\", \"long\"]}, \"counts\": {\"epochs_enrolled\": 3, \"epochs_eligible\": 3, \"blocks_enrolled\": 3, \"blocks_eligible\": 3, \"blocks_included\": 3}, \"excluded\": {\"epochs\": [], \"blocks\": []}, \"component_rule\": \"every_alternative\", \"conditions\": {\"enrolment_incomplete\": false, \"support_below_minimum\": false, \"every_lower_bound_above_margin\": true, \"failed_precision\": false, \"every_lower_bound_above_zero\": true}, \"precedence\": [\"incomplete_enrolment\", \"insufficient_support\", \"practically_established\", \"insufficient_precision\", \"detected_below_margin\", \"not_detected\"], \"outcome\": \"not_detected\", \"components\": {\"constant\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.08628291078305901\", \"width\": \"0.09936550847001324\", \"display\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.0862829107831\", \"width\": \"0.09936550847\"}, \"relations\": {\"lower_bound_to_margin\": \"above\", \"lower_bound_to_zero\": \"above\", \"width_to_maximum\": \"below\"}}, \"trend\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.08628291078305901\", \"width\": \"0.09936550847001324\", \"display\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.0862829107831\", \"width\": \"0.09936550847\"}, \"relations\": {\"lower_bound_to_margin\": \"above\", \"lower_bound_to_zero\": \"above\", \"width_to_maximum\": \"below\"}}, \"last_value\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.08628291078305901\", \"width\": \"0.09936550847001324\", \"display\": {\"mean\": \"0.12\", \"sd\": \"0.02\", \"lower_bound\": \"0.0862829107831\", \"width\": \"0.09936550847\"}, \"relations\": {\"lower_bound_to_margin\": \"above\", \"lower_bound_to_zero\": \"above\", \"width_to_maximum\": \"below\"}}}, \"projection_sha256\": \"d12dedac18972a0b7537fe70c968297d7dcfdc7497d0fb02e3418e32a3af52f6\"}, \"primary_sha256\": \"b57fb3552800875bb334ad4734cabc8afe2ca0bfc127e8e5246b39e6bd246aec\", \"secondary\": {\"epoch_bootstrap\": {\"epochs\": 3, \"blocks\": 3, \"status\": \"completed\", \"failure\": null, \"estimates\": {\"constant\": {\"estimate\": \"0.12\", \"lower\": \"0.1\", \"upper\": \"0.14\"}, \"trend\": {\"estimate\": \"0.12\", \"lower\": \"0.1\", \"upper\": \"0.14\"}, \"last_value\": {\"estimate\": \"0.12\", \"lower\": \"0.1\", \"upper\": \"0.14\"}}, \"resamples\": 4000, \"seed\": 8128, \"primary_sha256\": \"b57fb3552800875bb334ad4734cabc8afe2ca0bfc127e8e5246b39e6bd246aec\", \"projection_sha256\": \"d12dedac18972a0b7537fe70c968297d7dcfdc7497d0fb02e3418e32a3af52f6\"}, \"epoch_random_effects\": {\"epochs\": 3, \"blocks\": 3, \"status\": \"failed\", \"failure\": \"one_block_per_epoch\", \"estimates\": null, \"primary_sha256\": \"b57fb3552800875bb334ad4734cabc8afe2ca0bfc127e8e5246b39e6bd246aec\", \"projection_sha256\": \"d12dedac18972a0b7537fe70c968297d7dcfdc7497d0fb02e3418e32a3af52f6\"}, \"pooled_samples\": {\"epochs\": 3, \"blocks\": 3, \"status\": \"failed\", \"failure\": \"sample_counts_not_supplied\", \"estimates\": null, \"primary_sha256\": \"b57fb3552800875bb334ad4734cabc8afe2ca0bfc127e8e5246b39e6bd246aec\", \"projection_sha256\": \"d12dedac18972a0b7537fe70c968297d7dcfdc7497d0fb02e3418e32a3af52f6\"}}, \"numeric_environment\": {\"implementation\": \"CPython\", \"machine\": \"x86_64\", \"python\": \"3.13.18\"}}"
+      },
+      "name": "improvement-verify-altered",
+      "report": {
+        "differences": [
+          {
+            "code": "outcome_inconsistent",
+            "place": "primary.outcome"
+          }
+        ],
+        "status": "differs"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "improvement",
+        "score",
+        "cohort.json"
+      ],
+      "exit": 2,
+      "files": {
+        "cohort.json": "{\"schema_id\": \"probantia_experiments.improvement_cohort.v1\", \"registration_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"planning_sha256\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"enrolment_complete\": true, \"rule\": {\"unit\": \"bits_per_question\", \"margin\": 0.03, \"alpha\": \"0.05\", \"interval_level\": \"0.95\", \"maximum_width\": \"0.2\", \"minimum_epochs\": 3, \"minimum_eligible_blocks\": 1, \"alternatives\": [\"constant\", \"trend\", \"last_value\"], \"arms\": [\"short\", \"long\"]}, \"epochs\": [{\"epoch_id\": \"epoch-1\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.10\", \"long\": \"0.10\"}, \"trend\": {\"short\": \"0.10\", \"long\": \"0.10\"}, \"last_value\": {\"short\": \"0.10\", \"long\": \"0.10\"}}, \"samples\": null}]}, {\"epoch_id\": \"epoch-2\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.12\", \"long\": \"0.12\"}, \"trend\": {\"short\": \"0.12\", \"long\": \"0.12\"}, \"last_value\": {\"short\": \"0.12\", \"long\": \"0.12\"}}, \"samples\": null}]}, {\"epoch_id\": \"epoch-3\", \"blocks\": [{\"block_id\": \"block-1\", \"excluded_for\": null, \"improvements\": {\"constant\": {\"short\": \"0.14\", \"long\": \"0.14\"}, \"trend\": {\"short\": \"0.14\", \"long\": \"0.14\"}, \"last_value\": {\"short\": \"0.14\", \"long\": \"0.14\"}}, \"samples\": null}]}]}"
+      },
+      "name": "improvement-refused",
+      "report": {
+        "code": "float_not_allowed",
+        "file": "COHORT",
+        "status": "refused"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "improvement",
+        "score",
+        "cohort.json"
+      ],
+      "exit": 3,
+      "files": {},
+      "name": "improvement-missing-file",
+      "report": {
+        "code": "file_unavailable",
+        "file": "COHORT",
+        "status": "unavailable"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "improvement",
+        "score"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "improvement-arguments",
       "report": {
         "code": "invalid_arguments",
         "status": "invalid_invocation"

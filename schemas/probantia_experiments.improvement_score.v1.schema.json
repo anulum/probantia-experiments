@@ -1,0 +1,875 @@
+{
+  "$defs": {
+    "component": {
+      "additionalProperties": false,
+      "properties": {
+        "display": {
+          "additionalProperties": false,
+          "properties": {
+            "lower_bound": {
+              "$ref": "#/$defs/display"
+            },
+            "mean": {
+              "$ref": "#/$defs/display"
+            },
+            "sd": {
+              "$ref": "#/$defs/display"
+            },
+            "width": {
+              "$ref": "#/$defs/display"
+            }
+          },
+          "required": [
+            "lower_bound",
+            "mean",
+            "sd",
+            "width"
+          ],
+          "type": "object"
+        },
+        "lower_bound": {
+          "$ref": "#/$defs/number"
+        },
+        "mean": {
+          "$ref": "#/$defs/number"
+        },
+        "relations": {
+          "additionalProperties": false,
+          "properties": {
+            "lower_bound_to_margin": {
+              "$ref": "#/$defs/relation"
+            },
+            "lower_bound_to_zero": {
+              "$ref": "#/$defs/relation"
+            },
+            "width_to_maximum": {
+              "$ref": "#/$defs/relation"
+            }
+          },
+          "required": [
+            "lower_bound_to_margin",
+            "lower_bound_to_zero",
+            "width_to_maximum"
+          ],
+          "type": "object"
+        },
+        "sd": {
+          "$ref": "#/$defs/number"
+        },
+        "width": {
+          "$ref": "#/$defs/number"
+        }
+      },
+      "required": [
+        "display",
+        "lower_bound",
+        "mean",
+        "relations",
+        "sd",
+        "width"
+      ],
+      "type": "object"
+    },
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "display": {
+      "description": "Twelve significant digits for a reader; nothing is decided from it.",
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$",
+      "type": "string"
+    },
+    "identifier": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "type": "string"
+    },
+    "number": {
+      "description": "The shortest text that reads back as the binary64 number.",
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:e[+-][0-9]{2,3})?$",
+      "type": "string"
+    },
+    "relation": {
+      "enum": [
+        "above",
+        "below",
+        "within"
+      ]
+    },
+    "rule": {
+      "additionalProperties": false,
+      "description": "The rule of the decision, frozen before the epochs were measured.",
+      "properties": {
+        "alpha": {
+          "description": "The error of each one-sided bound, below one half.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^0\\.(?!0*$)[0-4][0-9]{0,11}$",
+          "type": "string"
+        },
+        "alternatives": {
+          "description": "The three models that the scored model has to improve on.",
+          "items": {
+            "$ref": "#/$defs/word"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "arms": {
+          "description": "The parts of every block, which count equally.",
+          "items": {
+            "$ref": "#/$defs/word"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "interval_level": {
+          "description": "The level of the two-sided interval whose width is judged.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^0\\.(?!0*$)[0-9]{1,12}$",
+          "type": "string"
+        },
+        "margin": {
+          "description": "The smallest improvement that matters in practice.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^(?!0(?:\\.0*)?$)(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{1,40})?$",
+          "type": "string"
+        },
+        "maximum_width": {
+          "description": "The largest interval width that counts as precise.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^(?!0(?:\\.0*)?$)(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{1,40})?$",
+          "type": "string"
+        },
+        "minimum_eligible_blocks": {
+          "description": "The fewest eligible blocks that make an epoch eligible.",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "minimum_epochs": {
+          "description": "The fewest eligible epochs that support a decision.",
+          "maximum": 9007199254740991,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "unit": {
+          "description": "The unit of every value, of the margin and of the width.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alpha",
+        "alternatives",
+        "arms",
+        "interval_level",
+        "margin",
+        "maximum_width",
+        "minimum_eligible_blocks",
+        "minimum_epochs",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "word": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "type": "string"
+    }
+  },
+  "$id": "probantia_experiments.improvement_score.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The primary result with its outcome and three secondary estimates that cannot change it. Whether a score is the score of its cohort shows only when it is computed again from the cohort, as probantia_experiments.improvement does; this schema describes the form alone.",
+  "properties": {
+    "numeric_environment": {
+      "additionalProperties": false,
+      "description": "Where the score was computed; the numbers do not depend on it.",
+      "properties": {
+        "implementation": {
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[ -~]{0,64}$",
+          "type": "string"
+        },
+        "machine": {
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[ -~]{0,64}$",
+          "type": "string"
+        },
+        "python": {
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[ -~]{0,64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "implementation",
+        "machine",
+        "python"
+      ],
+      "type": "object"
+    },
+    "primary": {
+      "additionalProperties": false,
+      "properties": {
+        "cohort_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "component_rule": {
+          "const": "every_alternative"
+        },
+        "components": {
+          "description": "By alternative; null with fewer than two eligible epochs.",
+          "oneOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/component"
+              },
+              "maxProperties": 3,
+              "minProperties": 3,
+              "propertyNames": {
+                "$ref": "#/$defs/word"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conditions": {
+          "additionalProperties": false,
+          "description": "Every condition of the rule, also those that the outcome does not show; null where there is no bound.",
+          "properties": {
+            "enrolment_incomplete": {
+              "type": "boolean"
+            },
+            "every_lower_bound_above_margin": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "every_lower_bound_above_zero": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "failed_precision": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "support_below_minimum": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enrolment_incomplete",
+            "every_lower_bound_above_margin",
+            "every_lower_bound_above_zero",
+            "failed_precision",
+            "support_below_minimum"
+          ],
+          "type": "object"
+        },
+        "counts": {
+          "additionalProperties": false,
+          "properties": {
+            "blocks_eligible": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "blocks_enrolled": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "blocks_included": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "epochs_eligible": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "epochs_enrolled": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "blocks_eligible",
+            "blocks_enrolled",
+            "blocks_included",
+            "epochs_eligible",
+            "epochs_enrolled"
+          ],
+          "type": "object"
+        },
+        "estimand": {
+          "const": "equal_mean_of_arms_blocks_and_epochs"
+        },
+        "excluded": {
+          "additionalProperties": false,
+          "properties": {
+            "blocks": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "block_id": {
+                    "$ref": "#/$defs/identifier"
+                  },
+                  "epoch_id": {
+                    "$ref": "#/$defs/identifier"
+                  },
+                  "reason": {
+                    "$ref": "#/$defs/word"
+                  }
+                },
+                "required": [
+                  "block_id",
+                  "epoch_id",
+                  "reason"
+                ],
+                "type": "object"
+              },
+              "maxItems": 1000000,
+              "type": "array"
+            },
+            "epochs": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "eligible_blocks": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "epoch_id": {
+                    "$ref": "#/$defs/identifier"
+                  }
+                },
+                "required": [
+                  "eligible_blocks",
+                  "epoch_id"
+                ],
+                "type": "object"
+              },
+              "maxItems": 1000,
+              "type": "array"
+            }
+          },
+          "required": [
+            "blocks",
+            "epochs"
+          ],
+          "type": "object"
+        },
+        "inference": {
+          "additionalProperties": false,
+          "properties": {
+            "degrees_of_freedom": {
+              "oneOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "k": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "unit": {
+              "const": "epoch"
+            }
+          },
+          "required": [
+            "degrees_of_freedom",
+            "k",
+            "unit"
+          ],
+          "type": "object"
+        },
+        "outcome": {
+          "enum": [
+            "incomplete_enrolment",
+            "insufficient_support",
+            "practically_established",
+            "insufficient_precision",
+            "detected_below_margin",
+            "not_detected"
+          ]
+        },
+        "planning_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "precedence": {
+          "const": [
+            "incomplete_enrolment",
+            "insufficient_support",
+            "practically_established",
+            "insufficient_precision",
+            "detected_below_margin",
+            "not_detected"
+          ]
+        },
+        "projection_sha256": {
+          "$ref": "#/$defs/digest",
+          "description": "The digest of this object without this member and with every component reduced to its relations."
+        },
+        "registration_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "rule": {
+          "$ref": "#/$defs/rule"
+        }
+      },
+      "required": [
+        "cohort_sha256",
+        "component_rule",
+        "components",
+        "conditions",
+        "counts",
+        "estimand",
+        "excluded",
+        "inference",
+        "outcome",
+        "planning_sha256",
+        "precedence",
+        "projection_sha256",
+        "registration_sha256",
+        "rule"
+      ],
+      "type": "object"
+    },
+    "primary_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The digest of the canonical form of the primary result."
+    },
+    "schema_id": {
+      "const": "probantia_experiments.improvement_score.v1"
+    },
+    "secondary": {
+      "additionalProperties": false,
+      "properties": {
+        "epoch_bootstrap": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "estimates": {
+                "type": "null"
+              },
+              "failure": {
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              }
+            }
+          },
+          "properties": {
+            "blocks": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "epochs": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "estimates": {
+              "oneOf": [
+                {
+                  "additionalProperties": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "estimate": {
+                        "$ref": "#/$defs/number"
+                      },
+                      "lower": {
+                        "$ref": "#/$defs/number"
+                      },
+                      "upper": {
+                        "$ref": "#/$defs/number"
+                      }
+                    },
+                    "required": [
+                      "estimate",
+                      "lower",
+                      "upper"
+                    ],
+                    "type": "object"
+                  },
+                  "maxProperties": 3,
+                  "minProperties": 3,
+                  "propertyNames": {
+                    "$ref": "#/$defs/word"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "failure": {
+              "oneOf": [
+                {
+                  "enum": [
+                    "insufficient_support"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "primary_sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "projection_sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "resamples": {
+              "const": 4000
+            },
+            "seed": {
+              "const": 8128
+            },
+            "status": {
+              "enum": [
+                "completed",
+                "failed"
+              ]
+            }
+          },
+          "required": [
+            "blocks",
+            "epochs",
+            "estimates",
+            "failure",
+            "primary_sha256",
+            "projection_sha256",
+            "resamples",
+            "seed",
+            "status"
+          ],
+          "then": {
+            "properties": {
+              "estimates": {
+                "type": "object"
+              },
+              "failure": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "epoch_random_effects": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "estimates": {
+                "type": "null"
+              },
+              "failure": {
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              }
+            }
+          },
+          "properties": {
+            "blocks": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "epochs": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "estimates": {
+              "oneOf": [
+                {
+                  "additionalProperties": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "estimate": {
+                        "$ref": "#/$defs/number"
+                      },
+                      "negative_variance_cut_to_zero": {
+                        "type": "boolean"
+                      },
+                      "variance_between_epochs": {
+                        "$ref": "#/$defs/number"
+                      },
+                      "variance_within_epochs": {
+                        "$ref": "#/$defs/number"
+                      }
+                    },
+                    "required": [
+                      "estimate",
+                      "negative_variance_cut_to_zero",
+                      "variance_between_epochs",
+                      "variance_within_epochs"
+                    ],
+                    "type": "object"
+                  },
+                  "maxProperties": 3,
+                  "minProperties": 3,
+                  "propertyNames": {
+                    "$ref": "#/$defs/word"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "failure": {
+              "oneOf": [
+                {
+                  "enum": [
+                    "insufficient_support",
+                    "one_block_per_epoch"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "primary_sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "projection_sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "status": {
+              "enum": [
+                "completed",
+                "failed"
+              ]
+            }
+          },
+          "required": [
+            "blocks",
+            "epochs",
+            "estimates",
+            "failure",
+            "primary_sha256",
+            "projection_sha256",
+            "status"
+          ],
+          "then": {
+            "properties": {
+              "estimates": {
+                "type": "object"
+              },
+              "failure": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        },
+        "pooled_samples": {
+          "additionalProperties": false,
+          "else": {
+            "properties": {
+              "estimates": {
+                "type": "null"
+              },
+              "failure": {
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              }
+            }
+          },
+          "properties": {
+            "blocks": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "epochs": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "estimates": {
+              "oneOf": [
+                {
+                  "additionalProperties": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "estimate": {
+                        "$ref": "#/$defs/number"
+                      }
+                    },
+                    "required": [
+                      "estimate"
+                    ],
+                    "type": "object"
+                  },
+                  "maxProperties": 3,
+                  "minProperties": 3,
+                  "propertyNames": {
+                    "$ref": "#/$defs/word"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "failure": {
+              "oneOf": [
+                {
+                  "enum": [
+                    "no_eligible_block",
+                    "sample_counts_not_supplied"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "primary_sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "projection_sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "status": {
+              "enum": [
+                "completed",
+                "failed"
+              ]
+            }
+          },
+          "required": [
+            "blocks",
+            "epochs",
+            "estimates",
+            "failure",
+            "primary_sha256",
+            "projection_sha256",
+            "status"
+          ],
+          "then": {
+            "properties": {
+              "estimates": {
+                "type": "object"
+              },
+              "failure": {
+                "type": "null"
+              }
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "epoch_bootstrap",
+        "epoch_random_effects",
+        "pooled_samples"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "const": "scored"
+    }
+  },
+  "required": [
+    "numeric_environment",
+    "primary",
+    "primary_sha256",
+    "schema_id",
+    "secondary",
+    "status"
+  ],
+  "title": "Score of a cohort of paired improvements",
+  "type": "object"
+}

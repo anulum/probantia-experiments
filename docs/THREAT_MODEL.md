@@ -28,6 +28,16 @@ The experiment harness starts programs that the experiment names.
 - **What it does not hold back.** The program runs as the same user and can read and change every file of that user, the folder of a custodian included. The [reference](api/harness.md) lists every limit.
 - **Who is trusted.** The people named in a frame are taken by their names. The custodian is trusted to keep the secret and the record of its release.
 
+## Received documents
+
+The improvement score reads documents that another party may have written.
+
+- **Bounded reading.** A document is a regular file with one name and at most 16 MiB. A link, a pipe, a socket, a device and a file with a second name are refused. A cohort has at most 1000 epochs with at most 1000 blocks each and 64 arms.
+- **Closed form.** A member that is missing, unknown or of another form is refused with a closed code. The detail names the place and never repeats the content.
+- **No silent rounding.** Decimal numbers travel as text and are taken exactly. A binary fraction, `NaN` and an infinity are refused.
+- **Nothing is written.** The command reads the named files and prints one report. It opens no connection and runs nothing that a document names.
+- **What a document says about itself is not trusted.** A recorded score is confirmed only when it is computed again from its cohort. The digests of a registration and of a planning record are carried along; nothing here looks them up.
+
 ## Future domain inputs
 
 **Supplied data, with no authority.** The following inputs are treated strictly as supplied data:

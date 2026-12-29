@@ -19,13 +19,14 @@ PROBANTIA-EXPERIMENTS — repository foundation
 - native documentation;
 - dedicated validation tools.
 
-**Implemented as a prototype:** the harness that every experiment runs in. **Claims:** none.
+**Implemented as prototypes:** the harness that every experiment runs in, and the score of a paired improvement over three alternatives. **Claims:** none.
 
 ## Capability milestones
 
-1. **The first adapter** behind the protocol, carrying the existing checks with their behavioural tests.
-2. **Planted challenge sets** for each adapter.
-3. **Forecast scorers** projected into the benchmark format.
+1. **The record of an enrolment**, from which a cohort takes its rule and its epochs.
+2. **The first adapter** behind the protocol, carrying the existing checks with their behavioural tests.
+3. **Planted challenge sets** for each adapter.
+4. **Forecast scores** projected into the benchmark format.
 
 **Enrolled with every implementation change:**
 

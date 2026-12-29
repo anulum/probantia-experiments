@@ -2,6 +2,151 @@
   "description": "Hand-written decisions per module, from reading the source; independent of the tool's own enumeration. A guard is an if whose body leaves; decisions counts everything else that the tool weakens.",
   "modules": [
     {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 2,
+          "function": "_rule",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_block",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_block",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/_cohort_form.py",
+      "tests": [
+        "tests/test_improvement_form.py",
+        "tests/test_improvement.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "fault",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_experiments/_command_report.py",
+      "tests": [
+        "tests/test_improvement_command.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 4,
+          "function": "read_document_file",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/_document_files.py",
+      "tests": [
+        "tests/test_improvement_command.py"
+      ]
+    },
+    {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 1,
+          "function": "Members.__init__",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "Members.take",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "Members.close",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "Members.flag",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "Members.count",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "Members.array",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "matching",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "once",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/_document_form.py",
+      "tests": [
+        "tests/test_improvement_form.py"
+      ]
+    },
+    {
+      "decisions": 16,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_relation",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_components",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_experiments/_primary_result.py",
+      "tests": [
+        "tests/test_improvement.py"
+      ]
+    },
+    {
+      "decisions": 4,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_bootstrap",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_random_effects",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_pooled_samples",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/_secondary_estimates.py",
+      "tests": [
+        "tests/test_improvement.py"
+      ]
+    },
+    {
       "decisions": 14,
       "guards": [
         {
@@ -249,6 +394,25 @@
       "path": "src/probantia_experiments/describe.py",
       "tests": [
         "tests/test_describe.py"
+      ]
+    },
+    {
+      "decisions": 19,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_compared",
+          "kind": "return"
+        },
+        {
+          "count": 3,
+          "function": "main",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_experiments/improvement.py",
+      "tests": [
+        "tests/test_improvement_command.py"
       ]
     }
   ]

@@ -5,18 +5,17 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-EXPERIMENTS — declared design
-"""Describe the repository's declared design, as the package ships it, and claim nothing more.
+"""Describe the repository's declared state, as the package ships it, and claim nothing more.
 
 The package carries the repository descriptor ``repository-domain.json`` as the data file
 ``descriptor.json``. :func:`describe` reads it strictly and checks the fields that bound what the
-package may say: this repository, the prototype maturity, the implemented capability, no qualified
-schema and no claim. The description adds the planned record schemas, the public remote and the
-concept DOI, and says what the package does.
+package may say: this repository, the prototype maturity, the implemented capabilities with the
+schemas they own, and no claim. The description adds the planned record schemas, the public remote
+and the concept DOI, and says what the package does.
 """
 
 from __future__ import annotations
 
-import json
 import sys
 from collections.abc import Sequence
 from importlib import resources
@@ -25,27 +24,32 @@ from pathlib import Path
 from typing import TextIO
 
 from probantia_experiments import __version__
+from probantia_experiments._command_report import emit, invalid_invocation, report
 from probantia_experiments._strict_json import JsonValue, StrictJsonError, parse_strict
 
 __all__ = ["CONCEPT_DOI", "DISTRIBUTION", "REPOSITORY", "DescriptorError", "describe", "main"]
 
-#: The repository whose design the package describes.
+#: The repository whose state the package describes.
 REPOSITORY = "PROBANTIA-EXPERIMENTS"
 #: The distribution and command name.
 DISTRIBUTION = "probantia-experiments"
 #: The concept DOI of the repository's Zenodo archive; it resolves to the newest archived release.
 CONCEPT_DOI = "10.5281/zenodo.24905898"
-#: The implemented capabilities; a descriptor that names others is refused.
-CAPABILITIES = ("experiment-harness",)
+#: The implemented capabilities and the schemas they own; a descriptor that names others is refused.
+CAPABILITIES = ("experiment-harness", "improvement-score")
+QUALIFIED_SCHEMA_IDS = (
+    "probantia_experiments.improvement_cohort.v1",
+    "probantia_experiments.improvement_score.v1",
+)
 MATURITY = "computational_prototype"
 MAX_DESCRIPTOR_BYTES = 65_536
 STATEMENT = (
-    "Prototype: this package runs the steps of an experiment under one frozen frame, without an "
-    "undeclared network and with committed randomness. It holds no experiment and makes no claim."
+    "Prototype: this package runs the steps of an experiment under one frozen frame and scores "
+    "paired improvements by a frozen rule. It holds no experiment and makes no claim."
 )
 _USAGE = (
     "usage: probantia-experiments describe\n"
-    "Print the declared design as one JSON report; it takes no arguments.\n"
+    "Print the declared state as one JSON report; it takes no arguments.\n"
     "Exit 0 described, 2 refused, 3 unavailable input, 4 invalid invocation.\n"
 )
 
@@ -77,7 +81,7 @@ def _capability_ids(value: JsonValue | None) -> list[JsonValue]:
     return [entry.get("capability_id") if isinstance(entry, dict) else None for entry in entries]
 
 
-def describe(data: bytes) -> dict[str, object]:
+def describe(data: bytes) -> dict[str, JsonValue]:
     """Check one descriptor document and return the description the command prints.
 
     Parameters
@@ -87,10 +91,10 @@ def describe(data: bytes) -> dict[str, object]:
 
     Returns
     -------
-    dict[str, object]
+    dict[str, JsonValue]
         The repository, distribution, version, lifecycle, evidence maturity, the identifiers of
-        the capabilities, the claims, the planned record schemas, the public remote, the concept
-        DOI and a statement of what the package does.
+        the capabilities, the claims, the qualified and the planned record schemas, the public
+        remote, the concept DOI and a statement of what the package does.
 
     Raises
     ------
@@ -102,7 +106,7 @@ def describe(data: bytes) -> dict[str, object]:
     >>> from importlib import resources
     >>> packaged = resources.files("probantia_experiments").joinpath("descriptor.json").read_bytes()
     >>> describe(packaged)["capabilities"]
-    ['experiment-harness']
+    ['experiment-harness', 'improvement-score']
     >>> describe(b"[]")
     Traceback (most recent call last):
     ...
@@ -121,7 +125,7 @@ def describe(data: bytes) -> dict[str, object]:
         value.get("repository_name") == REPOSITORY
         and value.get("evidence_maturity") == MATURITY
         and _capability_ids(value.get("capabilities")) == list(CAPABILITIES)
-        and value.get("qualified_owned_schema_ids") == []
+        and value.get("qualified_owned_schema_ids") == list(QUALIFIED_SCHEMA_IDS)
         and value.get("claims") == []
     )
     typed = (
@@ -140,6 +144,7 @@ def describe(data: bytes) -> dict[str, object]:
         "evidence_maturity": MATURITY,
         "capabilities": list(CAPABILITIES),
         "claims": [],
+        "qualified_owned_schema_ids": list(QUALIFIED_SCHEMA_IDS),
         "planned_owned_schema_ids": planned,
         "public_remote": remote,
         "concept_doi": CONCEPT_DOI,
@@ -154,22 +159,13 @@ def _packaged(package: Traversable | Path) -> bytes:
         raise DescriptorError("descriptor_unavailable", 3) from error
 
 
-def _emit(output: TextIO, text: str, code: int) -> int:
-    try:
-        output.write(text)
-        output.flush()
-    except (OSError, ValueError):
-        return max(3, code)
-    return code
-
-
 def main(
     argv: Sequence[str] | None = None,
     *,
     output: TextIO | None = None,
     package: Traversable | Path | None = None,
 ) -> int:
-    """Print the declared design and return the exit code.
+    """Print the declared state and return the exit code.
 
     Parameters
     ----------
@@ -189,15 +185,13 @@ def main(
     stream = sys.stdout if output is None else output
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments in (["--help"], ["-h"]):
-        return _emit(stream, _USAGE, 0)
+        return emit(stream, _USAGE, 0)
     if arguments:
-        report: dict[str, object] = {"code": "invalid_arguments", "status": "invalid_invocation"}
-        return _emit(stream, json.dumps(report, sort_keys=True, ensure_ascii=False) + "\n", 4)
+        return invalid_invocation(stream)
     try:
         source = resources.files("probantia_experiments") if package is None else package
-        report = {"status": "described", **describe(_packaged(source))}
-        code = 0
+        described = describe(_packaged(source))
     except DescriptorError as error:
-        report = {"code": error.code, "status": {2: "refused", 3: "unavailable"}[error.exit_code]}
-        code = error.exit_code
-    return _emit(stream, json.dumps(report, sort_keys=True, ensure_ascii=False) + "\n", code)
+        status = {2: "refused", 3: "unavailable"}[error.exit_code]
+        return report(stream, {"code": error.code, "status": status}, error.exit_code)
+    return report(stream, {"status": "described", **described}, 0)

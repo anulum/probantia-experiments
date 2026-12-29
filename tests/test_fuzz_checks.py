@@ -5,18 +5,32 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA-EXPERIMENTS — fuzzing tests
-"""Run the fuzzer's check on the documents worth keeping and hold its image to the selected releases."""
+"""Run the fuzzers' checks on the documents worth keeping and hold their image to its releases."""
 
 from __future__ import annotations
 
 import cProfile
 import json
 import re
+import subprocess
+import sys
+import zipfile
+from collections.abc import Callable
 from pathlib import Path
+from types import CodeType
 
 import pytest
 
-from fuzz_checks import MAX_DOCUMENT_BYTES, check_strict_json, require_canonical_form
+from fuzz_checks import (
+    MAX_DOCUMENT_BYTES,
+    check_cohort,
+    check_strict_json,
+    require_canonical_form,
+    require_same_score,
+    write_seeds,
+)
+from improvement_documents import ACCEPTED, BROKEN, SOUND, changed, encode
+from probantia_experiments.improvement import score
 from scheduled_workflow_rules import FUZZ_IMAGES
 from workflow_rules import SETUP_UV_INPUTS
 
@@ -25,11 +39,16 @@ DOCKERFILE = (ROOT / ".clusterfuzzlite/Dockerfile").read_text(encoding="utf-8")
 BUILD = (ROOT / ".clusterfuzzlite/build.sh").read_text(encoding="utf-8")
 
 
+def _reached(check: Callable[[bytes], None], data: bytes, comparison: CodeType) -> bool:
+    """Run a check and return whether it came to a comparison."""
+    profile = cProfile.Profile()
+    profile.runcall(check, data)
+    return any(entry.code is comparison for entry in profile.getstats())
+
+
 def _compared(data: bytes) -> bool:
     """Run the check and return whether it came to the comparison of the canonical form."""
-    profile = cProfile.Profile()
-    profile.runcall(check_strict_json, data)
-    return any(entry.code is require_canonical_form.__code__ for entry in profile.getstats())
+    return _reached(check_strict_json, data, require_canonical_form.__code__)
 
 
 @pytest.mark.parametrize(
@@ -93,8 +112,52 @@ def test_the_image_builds_with_the_selected_releases() -> None:
     ]
 
 
-def test_the_launcher_hands_over_the_tested_check() -> None:
-    """Let the image's launcher name the check the tests run, and hold no other statement of the package."""
-    launcher = BUILD.split("<<'LAUNCHER'\n")[1].split("LAUNCHER\n")[0]
-    assert "from fuzz_checks import check_strict_json\n" in launcher
-    assert launcher.endswith("atheris.Setup(sys.argv, check_strict_json)\natheris.Fuzz()\n")
+def test_a_sound_cohort_is_scored_in_both_layouts() -> None:
+    """Come to the comparison for every sound document, and end before it for a refused one."""
+    for change in ACCEPTED:
+        data = encode(changed(SOUND, change))
+        assert _reached(check_cohort, data, require_same_score.__code__), change
+    for data in (b"", b"[]", encode(changed(SOUND, BROKEN[0][0]))):
+        assert not _reached(check_cohort, data, require_same_score.__code__)
+
+
+def test_another_score_is_a_finding() -> None:
+    """Report two scores that differ in one member."""
+    scored = score(encode(SOUND))
+    with pytest.raises(AssertionError, match="another score"):
+        require_same_score(scored, {**scored, "primary_sha256": "0" * 64})
+
+
+@pytest.mark.parametrize("check", ["strict_json", "cohort"])
+def test_the_launchers_hand_over_the_tested_checks(check: str) -> None:
+    """Let the image's launchers name the checks that the tests run, and nothing else."""
+    loop, _, rest = BUILD.partition("<<LAUNCHER\n")
+    assert "\nfor check in strict_json cohort; do\n" in loop
+    launcher = rest.partition("LAUNCHER\n")[0].replace("$check", check)
+    assert f"from fuzz_checks import check_{check}\n" in launcher
+    assert launcher.endswith(f"atheris.Setup(sys.argv, check_{check})\natheris.Fuzz()\n")
+
+
+def test_the_engine_starts_from_sound_cohorts(tmp_path: Path) -> None:
+    """Write every JSON file of the wheel cases once, with a cohort among them that is scored."""
+    cases = ROOT / "tools/wheel_boundary_cases.json"
+    archive = tmp_path / "seeds.zip"
+    count = write_seeds(cases, archive)
+    with zipfile.ZipFile(archive) as stored:
+        documents = [stored.read(name) for name in stored.namelist()]
+    assert len(set(documents)) == len(documents) == count
+    comparison = require_same_score.__code__
+    assert any(_reached(check_cohort, document, comparison) for document in documents)
+
+
+def test_the_image_writes_the_starting_documents(tmp_path: Path) -> None:
+    """Run the last command of the build and find the archive under the name the engine expects."""
+    command = BUILD[BUILD.index("PYTHONPATH=src:tools python") :]
+    environment = {
+        "OUT": str(tmp_path),
+        "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+    }
+    subprocess.run(["/bin/bash", "-euc", command], cwd=ROOT, env=environment, check=True)
+    with zipfile.ZipFile(tmp_path / "fuzz_cohort_seed_corpus.zip") as stored:
+        assert "0.json" in stored.namelist()

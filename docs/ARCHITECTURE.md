@@ -20,9 +20,11 @@ PROBANTIA-EXPERIMENTS — repository foundation
 
 Foundation qualification is in progress.
 
-## Implemented capability
+## Implemented capabilities
 
-The package has one capability, the [experiment harness](api/harness.md):
+The package has two capabilities, the [experiment harness](api/harness.md) and the [improvement score](api/improvement.md). Neither imports the other.
+
+### The harness
 
 | Module | Responsibility |
 | --- | --- |
@@ -34,6 +36,16 @@ The package has one capability, the [experiment harness](api/harness.md):
 | `probantia_experiments.common.refusal` | The refusal with a closed code |
 
 The step and the custody do not import each other; both read the frame through the modules below them. `make discipline` refuses an import against this direction. The program that isolates a step imports the standard library only. A launcher finds the harness by an entry point; neither side imports the other.
+
+### The score
+
+| Module | Responsibility |
+| --- | --- |
+| `probantia_experiments.command` | One entry point that hands the arguments to a group |
+| `probantia_experiments.improvement` | The score, its comparison with a recorded one and their command |
+| `probantia_experiments.refusal` | The refusal of a document with a closed code |
+
+Below them lie modules without a public interface: the secondary estimates above the primary result, the reader of the cohort document and the quantiles of Student's t below it, and strict JSON at the bottom. `make discipline` refuses an import against this direction.
 
 ## Intended domain boundaries
 
@@ -50,13 +62,20 @@ The step and the custody do not import each other; both read the frame through t
 - **One-way imports.** Adapters import Probantia Admission and Congruentia Benchmark only.
 - **Dependencies.** A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
 
-## Planned record schemas
+## Record schemas
+
+Implemented as prototypes, each hosted in `schemas/` and shipped with the package:
+
+- `probantia_experiments.improvement_cohort.v1`
+- `probantia_experiments.improvement_score.v1`
+
+Planned:
 
 - `probantia_experiments.adapter_declaration.v1`
 - `probantia_experiments.inspection_report.v1`
 - `probantia_experiments.planted_challenge_set.v1`
 - `probantia_experiments.scorer_projection.v1`
 
-These are planned identifiers. None of them is registered or qualified here.
+The planned identifiers are declarations. None of these four is registered or qualified here.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

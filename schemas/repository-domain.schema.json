@@ -74,6 +74,8 @@
             "items": {
               "enum": [
                 "probantia_experiments.adapter_declaration.v1",
+                "probantia_experiments.improvement_cohort.v1",
+                "probantia_experiments.improvement_score.v1",
                 "probantia_experiments.inspection_report.v1",
                 "probantia_experiments.planted_challenge_set.v1",
                 "probantia_experiments.scorer_projection.v1"
@@ -122,6 +124,8 @@
     "planned_owned_schema_ids": {
       "const": [
         "probantia_experiments.adapter_declaration.v1",
+        "probantia_experiments.improvement_cohort.v1",
+        "probantia_experiments.improvement_score.v1",
         "probantia_experiments.inspection_report.v1",
         "probantia_experiments.planted_challenge_set.v1",
         "probantia_experiments.scorer_projection.v1"
@@ -131,7 +135,10 @@
       "const": "https://github.com/anulum/probantia-experiments"
     },
     "qualified_owned_schema_ids": {
-      "const": []
+      "const": [
+        "probantia_experiments.improvement_cohort.v1",
+        "probantia_experiments.improvement_score.v1"
+      ]
     },
     "repository_name": {
       "const": "PROBANTIA-EXPERIMENTS"

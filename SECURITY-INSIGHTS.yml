@@ -22,7 +22,7 @@ project:
   repositories:
   - name: PROBANTIA-EXPERIMENTS
     url: https://github.com/anulum/probantia-experiments
-    comment: The harness that runs the steps of an experiment, as a Python package before a stable release.
+    comment: The harness that runs the steps of an experiment and the score of a paired improvement, as a Python package before a stable release.
   vulnerability-reporting:
     reports-accepted: true
     bug-bounty-available: false

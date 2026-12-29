@@ -10,10 +10,12 @@ PROBANTIA-EXPERIMENTS — repository foundation
 
 # Probantia Experiments
 
-Probantia Experiments is being built to hold the Discovery side of each experiment: adapters behind a protocol, inspectors that never recompute domain decisions, planted challenges and forecast scorers. Its current executable surface is the package `probantia-experiments`, a prototype with the [experiment harness](api/harness.md) and a command that prints the declared design, and repository validation tooling. It has no inspect, challenge or score command, no registered record format and no experiment adapter.
+Probantia Experiments holds an experiment to the plan that was frozen before it ran. Its executable surface is the package `probantia-experiments`, a prototype with the [experiment harness](api/harness.md) and with a command that [scores a paired improvement](api/improvement.md) over three alternatives, checks such a score and prints the declared state, and repository validation tooling. It has no inspect or challenge command, no experiment adapter and no scorer that writes the benchmark format.
+
+When finished, it will hold the Discovery side of each experiment: adapters behind a protocol, inspectors that never recompute domain decisions, planted challenges and forecast scorers.
 
 No domain model or oracle lives here, and an oracle rule is never restated as a literal.
 
 Probantia Experiments is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-Read the tutorials on [the declared design](tutorials/first-report.md) and on [a first step](tutorials/first-step.md), [Architecture](ARCHITECTURE.md), [validation tooling](validation-tooling.md), [data boundaries](THREAT_MODEL.md) and the [repository boundary decision](adr/0001-repository-boundary.md).
+Read the tutorials on [the declared state](tutorials/first-report.md), on [a first step](tutorials/first-step.md) and on [a first score](tutorials/first-score.md), [Architecture](ARCHITECTURE.md), [validation tooling](validation-tooling.md), [data boundaries](THREAT_MODEL.md) and the [repository boundary decision](adr/0001-repository-boundary.md).

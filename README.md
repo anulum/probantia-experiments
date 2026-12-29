@@ -25,25 +25,27 @@ PROBANTIA-EXPERIMENTS — repository foundation
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/probantia-experiments/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/probantia-experiments)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24905898.svg)](https://doi.org/10.5281/zenodo.24905898)
 
-Probantia Experiments is being built to hold the Discovery side of each experiment: the adapters through which the discovery cycle inspects an experiment's inputs and outputs, without ever owning the domain model or its oracle. It covers:
+Probantia Experiments holds an experiment to the plan that was frozen before it ran. Today it has two parts. The harness runs the steps of an experiment under one frozen frame. The first scorer decides whether one model improves on three alternatives, with whole epochs as the unit of inference, and states every number that the decision rests on.
+
+When finished, Probantia Experiments will hold the Discovery side of each experiment: the adapters through which the discovery cycle inspects an experiment's inputs and outputs, without ever owning the domain model or its oracle. It will cover:
 
 - one adapter per experiment, implementing the adapter protocol from Probantia Admission;
 - inspectors that check retained files, arrays and reported facts without recomputing domain decisions;
 - planted challenges that test whether a check can be fooled;
-- forecast scorers that project outcomes into the benchmark format.
+- further forecast scorers, and the projection of their scores into the benchmark format.
 
 Probantia Experiments is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the package `probantia-experiments`, a prototype of the harness that every experiment will run in, with a command that prints the declared design, the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the package `probantia-experiments`, a prototype of the harness that every experiment will run in and of a first scorer, with a command that scores a paired improvement over three alternatives, checks such a score and prints the declared state of the project, and the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-There is no inspect, challenge or score command, no registered record format, and no experiment adapter, planted challenge or score.
+There is no inspect or challenge command, no experiment adapter, no planted challenge set and no scorer that writes the benchmark format.
 
 **What does not exist yet:**
 
 - an experiment adapter or inspector;
 - a planted challenge set;
-- a forecast scorer;
-- a registered record schema.
+- a record of an enrolment; a cohort can only name one by its digest;
+- a scorer that writes the benchmark format.
 
 ## Run a step under a frozen frame
 
@@ -55,12 +57,27 @@ An experiment is planned before it runs. The harness holds it to that plan:
 
 The harness needs Linux on x86-64 or 64-bit ARM. It does not separate the step from the file system. The [reference](docs/api/harness.md) says what is and what is not isolated, and the [tutorial](docs/tutorials/first-step.md) runs a first step.
 
+## Score a paired improvement
+
+A cohort document holds the frozen rule and, for every epoch, the blocks with their improvements over each of the three alternatives. One command scores it, and another one checks a score that somebody hands over by computing it again:
+
+```text
+probantia-experiments improvement score cohort.json > score.json
+probantia-experiments improvement verify score.json cohort.json
+```
+
+The score has one of six outcomes, in a fixed order: `incomplete_enrolment`, `insufficient_support`, `practically_established`, `insufficient_precision`, `detected_below_margin` and `not_detected`. Beside the outcome it states every condition of the rule, the denominators, and each epoch and block that was left out. The numbers are the same on every platform.
+
+The scorer reads values that were already averaged per arm. A confirmed score is the right computation from them; it does not prove that the paired measurements really were paired, or that the epochs are independent. The cohorts in the tests and on the pages are synthetic. The [reference](docs/api/improvement.md) defines every number and lists what a score does not show; the [tutorial](docs/tutorials/first-score.md) scores a small cohort step by step.
+
 ## Boundary
 
-**What this project owns:**
+**What this project owns.** The first two records exist; the other four are planned.
 
 | Record | Scope |
 |---|---|
+| Improvement cohort | The frozen rule of a paired comparison and its epochs, blocks and values |
+| Improvement score | The outcome of a cohort with its bounds, conditions, denominators and secondary estimates |
 | Adapter declaration | Which experiment an adapter serves, the protocol version and the pinned domain distribution it reads |
 | Inspection report | What an inspector checked, against which bound parameters, and every refusal |
 | Planted challenge set | Challenges committed before a cycle, realised only by a separate actor |
@@ -92,7 +109,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with one implemented capability, the experiment harness, and an empty claim inventory.
+Metadata declares computational-prototype maturity with two implemented capabilities, the experiment harness and the improvement score, and an empty claim inventory.
 
 - Use the exact environment in [Contributing](CONTRIBUTING.md).
 - Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.
@@ -100,18 +117,18 @@ Metadata declares computational-prototype maturity with one implemented capabili
 
 ## Intended evidence
 
-Every inspection will bind the oracle edition's parameters by digest, and every score will carry its numeric environment so that a replay on another platform can reproduce it.
+Every score names the environment that computed it, and its numbers do not depend on that environment, so a replay on another platform gives the same score. When finished, every inspection will bind the oracle edition's parameters by digest.
 
-None of the planned record schemas is registered or qualified by this foundation.
+The schemas `probantia_experiments.improvement_cohort.v1` and `probantia_experiments.improvement_score.v1` are implemented as prototypes. None of the other four record schemas is registered or qualified here.
 
 ## Documentation and support
 
-The [documentation](https://anulum.github.io/probantia-experiments/) has a tutorial, the command reference and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
+The [documentation](https://anulum.github.io/probantia-experiments/) has three tutorials, the command reference and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
 
 - a hosted service or a package on PyPI;
-- an inspected experiment, a challenge result or a score.
+- an inspected experiment, a challenge result or the result of any experiment.
 
 ## Licence
 

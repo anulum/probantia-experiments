@@ -35,19 +35,23 @@ The author writes the plan and the frame. The frame lists the plan with its dige
 >>> plan = folder / "plan.md"
 >>> _ = plan.write_text("Play the tones a, b and c in a random order.\n")
 >>> frame = folder / "frame.json"
->>> _ = frame.write_text(json.dumps({
-...     "format": "sealed-frame-1",
-...     "experiment": "tones",
-...     "author": "jonas",
-...     "documents": [
-...         {"name": "plan.md", "sha256": hashlib.sha256(plan.read_bytes()).hexdigest()},
-...     ],
-...     "network": False,
-...     "randomness": {
-...         "commitment_sha256": commitment.sha256,
-...         "custodian": commitment.custodian,
-...     },
-... }))
+>>> _ = frame.write_text(
+...     json.dumps(
+...         {
+...             "format": "sealed-frame-1",
+...             "experiment": "tones",
+...             "author": "jonas",
+...             "documents": [
+...                 {"name": "plan.md", "sha256": hashlib.sha256(plan.read_bytes()).hexdigest()},
+...             ],
+...             "network": False,
+...             "randomness": {
+...                 "commitment_sha256": commitment.sha256,
+...                 "custodian": commitment.custodian,
+...             },
+...         }
+...     )
+... )
 >>> pin = hashlib.sha256(frame.read_bytes()).hexdigest()
 
 ```
@@ -70,14 +74,14 @@ The step is a program with bounds for its time and its output. This one prints t
 
 ```pycon
 >>> from probantia_experiments.common.harness import Limits, run_step
->>> program = '''
+>>> program = """
 ... import socket, sys
 ... print("played", len(sys.argv[1:]))
 ... try:
 ...     socket.create_connection(("127.0.0.1", 80))
 ... except PermissionError:
 ...     print("no network")
-... '''
+... """
 >>> def play():
 ...     return run_step(
 ...         frame,

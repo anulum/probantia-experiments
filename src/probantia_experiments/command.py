@@ -7,27 +7,29 @@
 # PROBANTIA-EXPERIMENTS — command line
 """Run the ``probantia-experiments`` command: one entry point, one subcommand group per part.
 
-The command carries the project's name. Its one group is ``describe``:
+The command carries the project's name and has two groups:
 
 .. code-block:: text
 
     probantia-experiments describe
+    probantia-experiments improvement score COHORT
+    probantia-experiments improvement verify SCORE COHORT
 
-Everything after the group name goes unchanged to the group's own entry point, here
-:func:`probantia_experiments.describe.main`. That entry point writes the report and chooses the
-exit code.
+Everything after the group name goes unchanged to the group's own entry point,
+:func:`probantia_experiments.describe.main` or :func:`probantia_experiments.improvement.main`. That
+entry point writes the report and chooses the exit code.
 """
 
 from __future__ import annotations
 
 import io
-import json
 import os
 import sys
 from collections.abc import Sequence
 from typing import Protocol, TextIO
 
-from probantia_experiments import describe
+from probantia_experiments import describe, improvement
+from probantia_experiments._command_report import emit, invalid_invocation
 
 __all__ = ["main", "run"]
 
@@ -40,25 +42,16 @@ class _Group(Protocol):
         ...
 
 
-_GROUPS: dict[str, _Group] = {"describe": describe.main}
-
-
-def _emit(output: TextIO, text: str, code: int) -> int:
-    """Write and flush the usage or the invocation report; a failing destination gives 3 or higher."""
-    try:
-        output.write(text)
-        output.flush()
-    except (OSError, ValueError):
-        return max(3, code)
-    return code
+_GROUPS: dict[str, _Group] = {"describe": describe.main, "improvement": improvement.main}
 
 
 _USAGE = (
     "usage: probantia-experiments GROUP ARGUMENTS\n"
     "groups:\n"
-    "  describe  print the declared design\n"
+    "  describe     print the declared state of the project\n"
+    "  improvement  score a paired improvement over three alternatives\n"
     "Run 'probantia-experiments GROUP --help' for a group's usage.\n"
-    "Exit 0 described, 2 refused, 3 unavailable input, 4 invalid invocation.\n"
+    "Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation, 5 a score that differs.\n"
 )
 
 
@@ -88,11 +81,10 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     stream = sys.stdout if output is None else output
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments in (["--help"], ["-h"]):
-        return _emit(stream, _USAGE, 0)
+        return emit(stream, _USAGE, 0)
     group = _GROUPS.get(arguments[0]) if arguments else None
     if group is None:
-        report = {"code": "invalid_arguments", "status": "invalid_invocation"}
-        return _emit(stream, json.dumps(report, sort_keys=True, ensure_ascii=False) + "\n", 4)
+        return invalid_invocation(stream)
     return group(arguments[1:], output=stream)
 
 

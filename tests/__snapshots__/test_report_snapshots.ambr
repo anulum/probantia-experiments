@@ -4,9 +4,10 @@
   exit 0
   usage: probantia-experiments GROUP ARGUMENTS
   groups:
-    describe  print the declared design
+    describe     print the declared state of the project
+    improvement  score a paired improvement over three alternatives
   Run 'probantia-experiments GROUP --help' for a group's usage.
-  Exit 0 described, 2 refused, 3 unavailable input, 4 invalid invocation.
+  Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation, 5 a score that differs.
   
   '''
 # ---
@@ -14,7 +15,7 @@
   '''
   exit 0
   usage: probantia-experiments describe
-  Print the declared design as one JSON report; it takes no arguments.
+  Print the declared state as one JSON report; it takes no arguments.
   Exit 0 described, 2 refused, 3 unavailable input, 4 invalid invocation.
   
   '''
@@ -29,7 +30,25 @@
 # name: test_the_report_is_the_recorded_one[describe]
   '''
   exit 0
-  {"capabilities": ["experiment-harness"], "claims": [], "concept_doi": "10.5281/zenodo.24905898", "distribution": "probantia-experiments", "evidence_maturity": "computational_prototype", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia_experiments.adapter_declaration.v1", "probantia_experiments.inspection_report.v1", "probantia_experiments.planted_challenge_set.v1", "probantia_experiments.scorer_projection.v1"], "public_remote": "https://github.com/anulum/probantia-experiments", "repository": "PROBANTIA-EXPERIMENTS", "statement": "Prototype: this package runs the steps of an experiment under one frozen frame, without an undeclared network and with committed randomness. It holds no experiment and makes no claim.", "status": "described", "version": "VERSION"}
+  {"capabilities": ["experiment-harness", "improvement-score"], "claims": [], "concept_doi": "10.5281/zenodo.24905898", "distribution": "probantia-experiments", "evidence_maturity": "computational_prototype", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia_experiments.adapter_declaration.v1", "probantia_experiments.improvement_cohort.v1", "probantia_experiments.improvement_score.v1", "probantia_experiments.inspection_report.v1", "probantia_experiments.planted_challenge_set.v1", "probantia_experiments.scorer_projection.v1"], "public_remote": "https://github.com/anulum/probantia-experiments", "qualified_owned_schema_ids": ["probantia_experiments.improvement_cohort.v1", "probantia_experiments.improvement_score.v1"], "repository": "PROBANTIA-EXPERIMENTS", "statement": "Prototype: this package runs the steps of an experiment under one frozen frame and scores paired improvements by a frozen rule. It holds no experiment and makes no claim.", "status": "described", "version": "VERSION"}
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[improvement --help]
+  '''
+  exit 0
+  usage: probantia-experiments improvement score COHORT
+         probantia-experiments improvement verify SCORE COHORT
+  score prints the score of a cohort document; verify computes it again and compares.
+  Exit 0 scored or confirmed, whatever the outcome is, 5 the score differs, 2 refused,
+  3 unavailable file, 4 invalid invocation.
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[improvement score]
+  '''
+  exit 4
+  {"code": "invalid_arguments", "status": "invalid_invocation"}
   
   '''
 # ---
@@ -37,6 +56,27 @@
   '''
   exit 4
   {"code": "invalid_arguments", "status": "invalid_invocation"}
+  
+  '''
+# ---
+# name: test_the_score_is_the_recorded_one[empty]
+  '''
+  exit 0
+  {"numeric_environment": "ANY", "primary": {"cohort_sha256": "826fc4ef66e60e691efcf253efecb9c543aa4f51ee77a872fe6cb18a21bf87b5", "component_rule": "every_alternative", "components": null, "conditions": {"enrolment_incomplete": false, "every_lower_bound_above_margin": null, "every_lower_bound_above_zero": null, "failed_precision": null, "support_below_minimum": true}, "counts": {"blocks_eligible": 0, "blocks_enrolled": 0, "blocks_included": 0, "epochs_eligible": 0, "epochs_enrolled": 0}, "estimand": "equal_mean_of_arms_blocks_and_epochs", "excluded": {"blocks": [], "epochs": []}, "inference": {"degrees_of_freedom": null, "k": 0, "unit": "epoch"}, "outcome": "insufficient_support", "planning_sha256": "2222222222222222222222222222222222222222222222222222222222222222", "precedence": ["incomplete_enrolment", "insufficient_support", "practically_established", "insufficient_precision", "detected_below_margin", "not_detected"], "projection_sha256": "be1a5f3ca7c9dc21f1652cb27af510b75aa82747293a9201ac5597984833b203", "registration_sha256": "1111111111111111111111111111111111111111111111111111111111111111", "rule": {"alpha": "0.05", "alternatives": ["constant", "trend", "last_value"], "arms": ["short", "long"], "interval_level": "0.95", "margin": "0.03", "maximum_width": "0.2", "minimum_eligible_blocks": 1, "minimum_epochs": 3, "unit": "bits_per_question"}}, "primary_sha256": "bf5a97bef9d64dc1c82e4e3628e4388fd6f15e0d3aa01bfb15a90cb615ddcb5e", "schema_id": "probantia_experiments.improvement_score.v1", "secondary": {"epoch_bootstrap": {"blocks": 0, "epochs": 0, "estimates": null, "failure": "insufficient_support", "primary_sha256": "bf5a97bef9d64dc1c82e4e3628e4388fd6f15e0d3aa01bfb15a90cb615ddcb5e", "projection_sha256": "be1a5f3ca7c9dc21f1652cb27af510b75aa82747293a9201ac5597984833b203", "resamples": 4000, "seed": 8128, "status": "failed"}, "epoch_random_effects": {"blocks": 0, "epochs": 0, "estimates": null, "failure": "insufficient_support", "primary_sha256": "bf5a97bef9d64dc1c82e4e3628e4388fd6f15e0d3aa01bfb15a90cb615ddcb5e", "projection_sha256": "be1a5f3ca7c9dc21f1652cb27af510b75aa82747293a9201ac5597984833b203", "status": "failed"}, "pooled_samples": {"blocks": 0, "epochs": 0, "estimates": null, "failure": "no_eligible_block", "primary_sha256": "bf5a97bef9d64dc1c82e4e3628e4388fd6f15e0d3aa01bfb15a90cb615ddcb5e", "projection_sha256": "be1a5f3ca7c9dc21f1652cb27af510b75aa82747293a9201ac5597984833b203", "status": "failed"}}, "status": "scored"}
+  
+  '''
+# ---
+# name: test_the_score_is_the_recorded_one[refused]
+  '''
+  exit 2
+  {"code": "invalid_value", "detail": "the cohort.schema_id has an invalid form", "file": "COHORT", "status": "refused"}
+  
+  '''
+# ---
+# name: test_the_score_is_the_recorded_one[sound]
+  '''
+  exit 0
+  {"numeric_environment": "ANY", "primary": {"cohort_sha256": "4cef07711a94d1d2a2ad74b6a6d74e224c2ab3a72035f8d4b1f2f1e71d547493", "component_rule": "every_alternative", "components": {"constant": {"display": {"lower_bound": "0.0446669069941", "mean": "0.0933333333333", "sd": "0.0288675134595", "width": "0.143421757658"}, "lower_bound": "0.04466690699410457", "mean": "0.09333333333333334", "relations": {"lower_bound_to_margin": "above", "lower_bound_to_zero": "above", "width_to_maximum": "below"}, "sd": "0.028867513459481287", "width": "0.14342175765831547"}, "last_value": {"display": {"lower_bound": "0.0444509570891", "mean": "0.087", "sd": "0.0252388589282", "width": "0.12539360253"}, "lower_bound": "0.04445095708912386", "mean": "0.087", "relations": {"lower_bound_to_margin": "above", "lower_bound_to_zero": "above", "width_to_maximum": "below"}, "sd": "0.025238858928247926", "width": "0.12539360253041443"}, "trend": {"display": {"lower_bound": "0.00372872155814", "mean": "0.123333333333", "sd": "0.070945988846", "width": "0.352479212779"}, "lower_bound": "0.003728721558139912", "mean": "0.12333333333333334", "relations": {"lower_bound_to_margin": "below", "lower_bound_to_zero": "above", "width_to_maximum": "above"}, "sd": "0.07094598884597587", "width": "0.352479212779414"}}, "conditions": {"enrolment_incomplete": false, "every_lower_bound_above_margin": false, "every_lower_bound_above_zero": true, "failed_precision": true, "support_below_minimum": false}, "counts": {"blocks_eligible": 4, "blocks_enrolled": 7, "blocks_included": 4, "epochs_eligible": 3, "epochs_enrolled": 4}, "estimand": "equal_mean_of_arms_blocks_and_epochs", "excluded": {"blocks": [{"block_id": "block-3", "epoch_id": "epoch-1", "reason": "reading_failed"}, {"block_id": "block-1", "epoch_id": "epoch-4", "reason": "lost"}, {"block_id": "block-2", "epoch_id": "epoch-4", "reason": "reading_failed"}], "epochs": [{"eligible_blocks": 0, "epoch_id": "epoch-4"}]}, "inference": {"degrees_of_freedom": 2, "k": 3, "unit": "epoch"}, "outcome": "insufficient_precision", "planning_sha256": "2222222222222222222222222222222222222222222222222222222222222222", "precedence": ["incomplete_enrolment", "insufficient_support", "practically_established", "insufficient_precision", "detected_below_margin", "not_detected"], "projection_sha256": "6527fc7d0781503f40513de1b4883248c85cb7478e768162de686410b2ec769e", "registration_sha256": "1111111111111111111111111111111111111111111111111111111111111111", "rule": {"alpha": "0.05", "alternatives": ["constant", "trend", "last_value"], "arms": ["short", "long"], "interval_level": "0.95", "margin": "0.03", "maximum_width": "0.2", "minimum_eligible_blocks": 1, "minimum_epochs": 3, "unit": "bits_per_question"}}, "primary_sha256": "68673e7534045ca6ffb4bd3a5cb19aeecf6062e1907d1d1775c4c49fd2505ff7", "schema_id": "probantia_experiments.improvement_score.v1", "secondary": {"epoch_bootstrap": {"blocks": 4, "epochs": 3, "estimates": {"constant": {"estimate": "0.09333333333333334", "lower": "0.06", "upper": "0.11"}, "last_value": {"estimate": "0.087", "lower": "0.06", "upper": "0.11"}, "trend": {"estimate": "0.12333333333333334", "lower": "0.06", "upper": "0.2"}}, "failure": null, "primary_sha256": "68673e7534045ca6ffb4bd3a5cb19aeecf6062e1907d1d1775c4c49fd2505ff7", "projection_sha256": "6527fc7d0781503f40513de1b4883248c85cb7478e768162de686410b2ec769e", "resamples": 4000, "seed": 8128, "status": "completed"}, "epoch_random_effects": {"blocks": 4, "epochs": 3, "estimates": {"constant": {"estimate": "0.09333333333333334", "negative_variance_cut_to_zero": false, "variance_between_epochs": "0.00059", "variance_within_epochs": "0.0002"}, "last_value": {"estimate": "0.087", "negative_variance_cut_to_zero": false, "variance_between_epochs": "0.0003848", "variance_within_epochs": "0.000162"}, "trend": {"estimate": "0.12333333333333334", "negative_variance_cut_to_zero": false, "variance_between_epochs": "0.00392", "variance_within_epochs": "0.0002"}}, "failure": null, "primary_sha256": "68673e7534045ca6ffb4bd3a5cb19aeecf6062e1907d1d1775c4c49fd2505ff7", "projection_sha256": "6527fc7d0781503f40513de1b4883248c85cb7478e768162de686410b2ec769e", "status": "completed"}, "pooled_samples": {"blocks": 4, "epochs": 3, "estimates": {"constant": {"estimate": "0.10869848156182213"}, "last_value": {"estimate": "0.10045553145336225"}, "trend": {"estimate": "0.10889370932754881"}}, "failure": null, "primary_sha256": "68673e7534045ca6ffb4bd3a5cb19aeecf6062e1907d1d1775c4c49fd2505ff7", "projection_sha256": "6527fc7d0781503f40513de1b4883248c85cb7478e768162de686410b2ec769e", "status": "completed"}}, "status": "scored"}
   
   '''
 # ---

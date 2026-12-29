@@ -13,7 +13,7 @@ build-backend = "poetry.core.masonry.api"
 [project]
 name = "probantia-experiments"
 version = "0.0.2"
-description = "The common harness of scientific experiments: one frozen frame, no undeclared network and committed randomness."
+description = "The common harness of scientific experiments and the score of paired improvements, both held to a plan frozen beforehand."
 readme = "docs/package.md"
 requires-python = ">=3.13.16,<3.16"
 license = "AGPL-3.0-or-later"
@@ -129,13 +129,18 @@ known_first_party = ["probantia_experiments"]
 root_package = "probantia_experiments"
 
 [[tool.importlinter.contracts]]
-name = "Probantia Experiments: the command above the description, the harness above strict JSON"
+name = "Probantia Experiments: the command above the harness and the score, the score above its parts, strict JSON below them all"
 type = "layers"
 containers = ["probantia_experiments"]
 exhaustive = true
 layers = [
     "command",
-    "describe | common",
+    "common | describe | improvement",
+    "_secondary_estimates",
+    "_primary_result",
+    "_cohort_form | _student_t",
+    "_command_report | _document_files | _document_form",
+    "refusal",
     "_strict_json",
 ]
 

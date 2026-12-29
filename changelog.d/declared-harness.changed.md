@@ -8,4 +8,5 @@ Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA-EXPERIMENTS — changelog entry
 -->
 
-`probantia-experiments describe` reports the maturity `computational_prototype` and the capability `experiment-harness`.
+`probantia-experiments describe` reports the maturity `computational_prototype` and the capabilities
+`experiment-harness` and `improvement-score`.
