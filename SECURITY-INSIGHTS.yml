@@ -7,8 +7,8 @@
 # PROBANTIA-EXPERIMENTS — security insights
 header:
   schema-version: 2.2.0
-  last-updated: '2026-12-22'
-  last-reviewed: '2026-12-22'
+  last-updated: '2026-12-27'
+  last-reviewed: '2026-12-27'
   url: https://github.com/anulum/probantia-experiments/blob/main/SECURITY-INSIGHTS.yml
 project:
   name: Probantia Experiments
@@ -22,7 +22,7 @@ project:
   repositories:
   - name: PROBANTIA-EXPERIMENTS
     url: https://github.com/anulum/probantia-experiments
-    comment: The declared design with a describe command; it has no executable research runtime.
+    comment: The harness that runs the steps of an experiment, as a Python package before a stable release.
   vulnerability-reporting:
     reports-accepted: true
     bug-bounty-available: false
@@ -37,7 +37,7 @@ project:
     support-policy: https://github.com/anulum/probantia-experiments/blob/main/SUPPORT.md
 repository:
   url: https://github.com/anulum/probantia-experiments
-  status: concept
+  status: WIP
   accepts-change-request: true
   accepts-automated-change-request: true
   core-team:

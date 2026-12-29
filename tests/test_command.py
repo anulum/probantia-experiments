@@ -41,7 +41,7 @@ def test_help_lists_the_groups() -> None:
         assert main([flag], output=stream) == 0
         usage = stream.getvalue()
         assert usage.startswith("usage: probantia-experiments GROUP ARGUMENTS\n")
-        assert "  describe  print the declared design (architecture only)\n" in usage
+        assert "  describe  print the declared design\n" in usage
 
 
 def test_a_missing_or_unknown_group_is_an_invalid_invocation() -> None:

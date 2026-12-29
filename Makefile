@@ -186,7 +186,7 @@ PACKAGE_PYTHON ?= $(PROJECT_ENVIRONMENT)/bin/python
 PACKAGE_OPTIONS_locked := --constraints requirements-dev.txt
 PACKAGE_OPTIONS_lowest := --resolution lowest-direct --constraints requirements-dev.txt
 PACKAGE_OPTIONS_newest := --resolution highest --refresh
-PACKAGE_TESTS := test_command.py test_describe.py test_properties.py test_report_snapshots.py test_strict_json.py
+PACKAGE_TESTS := frame_documents.py harness_process.py test_command.py test_common_custody.py test_common_frame.py test_common_randomness.py test_common_step.py test_describe.py test_properties.py test_report_snapshots.py test_strict_json.py
 PACKAGE_ROOT := .tool-cache/package-tests
 
 package-lane:
@@ -205,7 +205,7 @@ package-tests: package-lane packaging
 	cd $(PACKAGE_ROOT) && TMPDIR=$(CURDIR)/$(PACKAGE_ROOT)/tmp environment/bin/python -I -c 'import pathlib, sysconfig, probantia_experiments as package; site = pathlib.Path(sysconfig.get_path("purelib")); raise SystemExit(not pathlib.Path(package.__file__).is_relative_to(site))'
 	cd $(PACKAGE_ROOT) && TMPDIR=$(CURDIR)/$(PACKAGE_ROOT)/tmp environment/bin/python -I -m pytest -q -p no:cacheprovider tests
 
-# One timing report of the strict JSON reader and writer beside the standard library, with the machine's facts.
+# One timing report of the strict JSON functions and the harness beside the standard library, with the machine's facts.
 benchmarks: $(PROJECT_ENVIRONMENT)/bin/python
 	mkdir -p .tool-cache/reports
 	PYTHONPATH=src:tools $(PROJECT_ENVIRONMENT)/bin/python benchmarks/measure.py --output .tool-cache/reports/benchmarks.json

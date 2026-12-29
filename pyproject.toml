@@ -13,7 +13,7 @@ build-backend = "poetry.core.masonry.api"
 [project]
 name = "probantia-experiments"
 version = "0.0.2"
-description = "The declared design of the Discovery side of scientific experiments; architecture only, with a describe command."
+description = "The common harness of scientific experiments: one frozen frame, no undeclared network and committed randomness."
 readme = "docs/package.md"
 requires-python = ">=3.13.16,<3.16"
 license = "AGPL-3.0-or-later"
@@ -126,14 +126,27 @@ known_first_party = ["probantia_experiments"]
 root_package = "probantia_experiments"
 
 [[tool.importlinter.contracts]]
-name = "Probantia Experiments: the command above the capability above the strict JSON reader"
+name = "Probantia Experiments: the command above the description, the harness above strict JSON"
 type = "layers"
 containers = ["probantia_experiments"]
 exhaustive = true
 layers = [
     "command",
-    "describe",
+    "describe | common",
     "_strict_json",
+]
+
+[[tool.importlinter.contracts]]
+name = "The harness: a step above the custody, both above the frame and its documents"
+type = "layers"
+containers = ["probantia_experiments.common"]
+exhaustive = true
+layers = [
+    "_launcher | custody | harness",
+    "randomness",
+    "frame",
+    "_documents",
+    "refusal",
 ]
 
 [tool.typos.default.extend-words]

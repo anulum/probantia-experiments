@@ -71,7 +71,7 @@
       ]
     },
     {
-      "decisions": 13,
+      "decisions": 15,
       "guards": [
         {
           "count": 2,
@@ -87,6 +87,154 @@
       "path": "src/probantia_experiments/describe.py",
       "tests": [
         "tests/test_describe.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 2,
+          "function": "read_file",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "members",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "matching",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/common/_documents.py",
+      "tests": [
+        "tests/test_common_frame.py"
+      ]
+    },
+    {
+      "decisions": 18,
+      "guards": [],
+      "path": "src/probantia_experiments/common/_launcher.py",
+      "tests": [
+        "tests/test_common_step.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "commit_secret",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "release_secret",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_kept_secret",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/common/custody.py",
+      "tests": [
+        "tests/test_common_custody.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 3,
+          "function": "read_frame",
+          "kind": "raise"
+        },
+        {
+          "count": 3,
+          "function": "_unchanged",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_commitment",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_commitment",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/common/frame.py",
+      "tests": [
+        "tests/test_common_frame.py"
+      ]
+    },
+    {
+      "decisions": 8,
+      "guards": [
+        {
+          "count": 2,
+          "function": "Limits.__post_init__",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "run_step",
+          "kind": "raise"
+        },
+        {
+          "count": 3,
+          "function": "_plan",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_receive",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_ending",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_ending",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_experiments/common/harness.py",
+      "tests": [
+        "tests/test_common_step.py"
+      ]
+    },
+    {
+      "decisions": 1,
+      "guards": [
+        {
+          "count": 1,
+          "function": "Stream.below",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "Randomness.stream",
+          "kind": "raise"
+        },
+        {
+          "count": 3,
+          "function": "open_release",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/common/randomness.py",
+      "tests": [
+        "tests/test_common_randomness.py"
       ]
     }
   ]

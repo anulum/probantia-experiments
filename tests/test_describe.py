@@ -34,12 +34,12 @@ def _descriptor(**change: object) -> bytes:
     return json.dumps(value).encode("utf-8")
 
 
-def test_the_description_names_the_design_and_claims_nothing() -> None:
-    """Describe the declared design with no capability and no claim."""
+def test_the_description_names_the_capability_and_claims_nothing() -> None:
+    """Describe the declared design with the one capability and no claim."""
     report = describe.describe(PACKAGED.read_bytes())
     assert report["repository"] == "PROBANTIA-EXPERIMENTS"
-    assert report["evidence_maturity"] == "architecture_only"
-    assert report["capabilities"] == [] and report["claims"] == []
+    assert report["evidence_maturity"] == "computational_prototype"
+    assert report["capabilities"] == ["experiment-harness"] and report["claims"] == []
     assert report["planned_owned_schema_ids"] == [
         "probantia_experiments.adapter_declaration.v1",
         "probantia_experiments.inspection_report.v1",
@@ -47,7 +47,7 @@ def test_the_description_names_the_design_and_claims_nothing() -> None:
         "probantia_experiments.scorer_projection.v1",
     ]
     assert report["concept_doi"] == CONCEPT_DOI
-    assert "implements no capability" in str(report["statement"])
+    assert "makes no claim" in str(report["statement"])
 
 
 @pytest.mark.parametrize(
@@ -68,8 +68,12 @@ def test_a_descriptor_that_is_not_one_strict_object_is_refused(data: bytes) -> N
     "change",
     [
         {"repository_name": "PROBANTIA-OTHER"},
-        {"evidence_maturity": "computational_prototype"},
+        {"evidence_maturity": "architecture_only"},
+        {"capabilities": []},
+        {"capabilities": None},
+        {"capabilities": ["experiment-harness"]},
         {"capabilities": [{"capability_id": "x"}]},
+        {"capabilities": [{"capability_id": "experiment-harness"}] * 2},
         {"qualified_owned_schema_ids": ["x"]},
         {"claims": ["x"]},
         {"planned_owned_schema_ids": "x"},
@@ -79,7 +83,7 @@ def test_a_descriptor_that_is_not_one_strict_object_is_refused(data: bytes) -> N
     ],
 )
 def test_a_descriptor_that_says_more_or_other_is_refused(change: dict[str, object]) -> None:
-    """Refuse another repository, a capability, a qualified schema, a claim or a wrongly typed field."""
+    """Refuse another repository or capability, a qualified schema, a claim or a wrongly typed field."""
     with pytest.raises(DescriptorError) as refused:
         describe.describe(_descriptor(**change))
     assert (refused.value.code, refused.value.exit_code) == ("descriptor_not_selected", 2)

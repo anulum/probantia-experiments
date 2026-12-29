@@ -27,7 +27,9 @@ nav:
   - Validation tooling: validation-tooling.md
   - Command reference: api/command.md
   - Describe reference: api/describe.md
+  - Harness reference: api/harness.md
   - Tutorial: tutorials/first-report.md
+  - Tutorial of a first step: tutorials/first-step.md
   - Package description: package.md
   - Data and authority boundaries: THREAT_MODEL.md
   - Repository boundary: adr/0001-repository-boundary.md

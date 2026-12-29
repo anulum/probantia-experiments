@@ -23,6 +23,7 @@ import pytest
 from command_runner import run_child
 from measure import (
     CPU_INFORMATION,
+    PROGRAM,
     RECORDS,
     Operation,
     first_value,
@@ -38,15 +39,30 @@ ROOT = Path(__file__).resolve().parents[1]
 FEW = ["--warm-up", "1", "--samples", "4", "--rounds", "2"]
 
 
-def test_both_implementations_do_the_same_work() -> None:
+def test_both_implementations_do_the_same_work(tmp_path: Path) -> None:
     """Return the same value and the same bytes from both implementations of every document."""
-    rows = operations()
-    assert len(rows) == 4 * len(RECORDS)
+    rows = operations(tmp_path)
+    assert len(rows) == 6 * len(RECORDS) + 2
+    assert {row.name for row in rows} == {"read", "write", "check", "start"}
     assert len({(row.name, row.implementation, row.document_bytes) for row in rows}) == len(rows)
     for package, standard in zip(rows[::2], rows[1::2], strict=True):
         assert (package.name, package.document_bytes) == (standard.name, standard.document_bytes)
         assert (package.implementation, standard.implementation) == ("package", "standard library")
         assert package.call() == standard.call()
+
+
+def test_the_timed_step_runs_to_its_end_and_every_document_is_checked(tmp_path: Path) -> None:
+    """Time whole calls: a program that ends with zero, and a frame whose documents all hold."""
+    assert os.access(PROGRAM[0], os.X_OK)
+    rows = {(row.name, row.document_bytes): row for row in operations(tmp_path)[::2]}
+    ends = [row.call() for (name, _), row in rows.items() if name == "start"]
+    assert ends == [0]
+    counts = [
+        len(found)
+        for (name, _), row in rows.items()
+        if name == "check" and isinstance(found := row.call(), tuple)
+    ]
+    assert counts == [*RECORDS]
 
 
 def test_every_call_is_made_and_only_the_kept_ones_are_timed() -> None:
@@ -99,7 +115,7 @@ def test_the_report_names_its_origin(tmp_path: Path) -> None:
     assert machine["processors"] and machine["platform"] and machine["architecture"]
     assert machine["python"].startswith("CPython 3.")
     assert len(machine["load_before"]) == len(machine["load_after"]) == 3
-    assert len(report["rows"]) == 4 * len(RECORDS)
+    assert len(report["rows"]) == 6 * len(RECORDS) + 2
     for row in report["rows"]:
         order = ["minimum_ns", "p50_ns", "p95_ns", "p99_ns", "maximum_ns"]
         figures = [row[name] for name in order]

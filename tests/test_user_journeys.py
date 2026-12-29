@@ -47,6 +47,7 @@ IDENTITY = {
 PEER = """
 import json, sys
 report, design = (json.load(open(name, encoding="utf-8")) for name in sys.argv[1:])
+design["capabilities"] = [entry["capability_id"] for entry in design["capabilities"]]
 pairs = {"repository": "repository_name", "public_remote": "public_remote", "lifecycle": "lifecycle",
          "evidence_maturity": "evidence_maturity", "capabilities": "capabilities", "claims": "claims",
          "planned_owned_schema_ids": "planned_owned_schema_ids"}

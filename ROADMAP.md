@@ -19,7 +19,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 - native documentation;
 - dedicated validation tools.
 
-**Domain capabilities and claims:** empty.
+**Implemented as a prototype:** the harness that every experiment runs in. **Claims:** none.
 
 ## Capability milestones
 

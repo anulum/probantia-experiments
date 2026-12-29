@@ -55,7 +55,25 @@ MATURITY_ORDER = ("architecture_only", "computational_prototype")
 #: The packages of this programme that the package needs at run time, by their names.
 RUNTIME_DEPENDENCIES: tuple[str, ...] = ()
 #: The implemented capabilities, selected in source like every other descriptor field.
-CAPABILITIES: tuple[dict[str, object], ...] = ()
+CAPABILITIES: tuple[dict[str, object], ...] = (
+    {
+        "capability_id": "experiment-harness",
+        "evidence": {
+            "coverage_scope": "src/probantia_experiments",
+            "test_modules": [
+                "tests/test_common_custody.py",
+                "tests/test_common_frame.py",
+                "tests/test_common_randomness.py",
+                "tests/test_common_step.py",
+            ],
+            "validation_anchor": "experiment-harness",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_experiments.common.harness",
+        "public_entry_points": ["Limits", "StepReport", "run_step"],
+        "schema_ids_qualified": [],
+    },
+)
 #: Repository maturity follows from the capability inventory, never the reverse.
 EVIDENCE_MATURITY = MATURITY_ORDER[1] if CAPABILITIES else MATURITY_ORDER[0]
 #: The sorted union of every capability's qualified schema identifiers.

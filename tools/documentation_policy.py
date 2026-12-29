@@ -18,10 +18,10 @@ from pathlib import Path
 
 MAX_BYTES = 2_097_152
 SELECTED_INPUTS = {
-    "mkdocs.yml": "c78b1989fe2ee5b5f3f1ab3c34577d9915d2845a0957cb06b5032a547d3d265e",
+    "mkdocs.yml": "d70aa7ba7f0170e36176c7800271be610ec555895044b4761ef4108ca2c4dd33",
     "tools/documentation_hooks.py": "3279b9ceeb31dcb61eb08a5aefdbf56efd2a291fa8b3a71630f6c1cd989a68db",
     "CITATION.cff": "f54aa873403f0fcc041a0c93681d5b6fa10ddc4f78945ab7ce9aec701eff33ef",
-    ".zenodo.json": "df576b0df8bce95052e87d432f0c397be3913d1700d0ab55c2e014b5f61d060a",
+    ".zenodo.json": "6e882681795caca0b21d4a8dfe8b08a45b34e856fe9fbf119b3e34711654709f",
 }
 ROOT_DOCUMENTS = frozenset(
     {
@@ -100,6 +100,11 @@ API_MODULES = frozenset(
         "guard_mutation",
         "probantia_experiments.describe",
         "probantia_experiments.command",
+        "probantia_experiments.common.custody",
+        "probantia_experiments.common.frame",
+        "probantia_experiments.common.harness",
+        "probantia_experiments.common.randomness",
+        "probantia_experiments.common.refusal",
     }
 )
 #: Documented modules that live in ``benchmarks``; every other bare name is a tool.

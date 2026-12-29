@@ -40,11 +40,11 @@ The second command prints one JSON report.
 
 ```
 
-The report states what the package does not do yet: it names no capability and makes no claim.
+The report states what the package does: it is a prototype, names its one capability and makes no claim.
 
 ```pycon
 >>> report["evidence_maturity"], report["capabilities"], report["claims"]
-('architecture_only', [], [])
+('computational_prototype', ['experiment-harness'], [])
 
 ```
 

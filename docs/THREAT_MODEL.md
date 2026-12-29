@@ -20,6 +20,14 @@ PROBANTIA-EXPERIMENTS — repository foundation
 
 Foundation qualification is in progress.
 
+## Steps of an experiment
+
+The experiment harness starts programs that the experiment names.
+
+- **What it holds back.** A program cannot run under another frame, reach a network that the frame does not declare, outlive its step or learn a variable of the harness that was not passed on.
+- **What it does not hold back.** The program runs as the same user and can read and change every file of that user, the folder of a custodian included. The [reference](api/harness.md) lists every limit.
+- **Who is trusted.** The people named in a frame are taken by their names. The custodian is trusted to keep the secret and the record of its release.
+
 ## Future domain inputs
 
 **Supplied data, with no authority.** The following inputs are treated strictly as supplied data:
@@ -50,4 +58,4 @@ They grant no authority to:
 
 - **Domain truth.** Inspection cannot detect an error that the domain's own outputs consistently encode.
 
-**Not claimed:** no isolation, physical, statistical, safety or durability guarantee is claimed by this foundation.
+**Not claimed:** no physical, statistical, safety or durability guarantee is claimed by this foundation. The isolation of a step is what the reference of the harness states, and no more.

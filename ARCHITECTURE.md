@@ -14,13 +14,22 @@ PROBANTIA-EXPERIMENTS — repository foundation
 
 The checkout contains:
 
-- the package `probantia-experiments`, whose command prints the declared design;
+- the package `probantia-experiments`, with the experiment harness and a command that prints the declared design;
 - repository validation tooling;
 - dedicated tests;
 - workflow definitions;
 - native documentation.
 
-No domain component of Probantia Experiments is implemented yet. The metadata keeps domain capabilities, claims and qualified record formats empty.
+One capability of Probantia Experiments is implemented as a prototype: the experiment harness. Adapters, inspectors, planted challenges and scorers do not exist yet, and the metadata keeps claims and qualified record formats empty.
+
+## The experiment harness
+
+`probantia_experiments.common` runs one step of an experiment at a time.
+
+1. **Admission.** The digest of the frame and those of its documents are computed before anything is interpreted or started.
+2. **Randomness.** The release of the secret is checked against the commitment that the frame holds.
+3. **Isolation.** A launcher enters new namespaces, proves that a connection which worked before now fails, refuses itself sockets and only then becomes the step.
+4. **End.** Every process of the step has ended when the report is returned.
 
 ## Intended data flow
 

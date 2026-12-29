@@ -34,7 +34,7 @@ Probantia Experiments is being built to hold the Discovery side of each experime
 
 Probantia Experiments is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the package `probantia-experiments`, which prints the declared design and implements none of it, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the package `probantia-experiments`, a prototype of the harness that every experiment will run in, with a command that prints the declared design, the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
 There is no inspect, challenge or score command, no registered record format, and no experiment adapter, planted challenge or score.
 
@@ -44,6 +44,16 @@ There is no inspect, challenge or score command, no registered record format, an
 - a planted challenge set;
 - a forecast scorer;
 - a registered record schema.
+
+## Run a step under a frozen frame
+
+An experiment is planned before it runs. The harness holds it to that plan:
+
+- **One frame.** A step runs only under the frame whose digest the experiment recorded, and only while every document of the plan has the bytes that the frame lists.
+- **No undeclared network.** A step runs in namespaces of its own and cannot make a socket, unless the frame declares a network. Where the isolation cannot be established and proved, nothing runs.
+- **No late randomness.** A custodian who is not the author commits to a secret before the frame is sealed and releases it once, for the final frame. Every random number is derived from it.
+
+The harness needs Linux on x86-64 or 64-bit ARM. It does not separate the step from the file system. The [reference](docs/api/harness.md) says what is and what is not isolated, and the [tutorial](docs/tutorials/first-step.md) runs a first step.
 
 ## Boundary
 
@@ -82,7 +92,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares architecture-only maturity with empty implemented domain capability and claim inventories.
+Metadata declares computational-prototype maturity with one implemented capability, the experiment harness, and an empty claim inventory.
 
 - Use the exact environment in [Contributing](CONTRIBUTING.md).
 - Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.

@@ -6,7 +6,7 @@
       "orcid": "0009-0009-3560-0851"
     }
   ],
-  "description": "Architecture-only repository validation tooling and design for the Discovery side of scientific experiments: adapters behind a protocol, inspectors that never recompute domain decisions, planted challenges and forecast scorers. No adapter or record schema is released.",
+  "description": "A prototype of the harness that runs the steps of an experiment under one frozen frame, without an undeclared network and with committed randomness, with repository validation tooling and the design for the Discovery side of scientific experiments: adapters behind a protocol, inspectors that never recompute domain decisions, planted challenges and forecast scorers. No adapter or record schema is released.",
   "keywords": [
     "experiment adapters",
     "evidence inspection",

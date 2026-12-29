@@ -18,11 +18,13 @@ import subprocess
 import sys
 import tomllib
 from pathlib import Path
+from typing import get_args
 
 import pytest
 from jsonschema import Draft202012Validator
 
 from check_repository_metadata import (
+    CAPABILITIES,
     PLANNED_OWNED_SCHEMA_IDS,
     SCOPE,
     capability_invariant_issues,
@@ -32,6 +34,7 @@ from check_repository_metadata import (
 )
 from documentation_policy import CONCEPT_DOI as DOCUMENTED_DOI
 from probantia_experiments import __version__, describe
+from probantia_experiments.common.refusal import RefusalCode
 from probantia_experiments.describe import CONCEPT_DOI, DISTRIBUTION, REPOSITORY
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,7 +49,7 @@ INPUTS = (
 )
 
 
-#: A capability entry of the selected shape. This repository declares none, so the maturity cases add this one.
+#: A capability entry of the selected shape that this repository does not declare.
 SAMPLE_CAPABILITY = {
     "capability_id": "example-capability",
     "evidence": {
@@ -150,8 +153,12 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
         ("lifecycle", "local_scaffold", []),
         ("public_remote", "https://github.com/anulum/another-project", []),
         ("public_remote", "https://github.com/anulum/PROBANTIA-EXPERIMENTS", []),
-        ("evidence_maturity", "qualified", ["maturity_capability_mismatch"]),
-        ("capabilities", ["run"], []),
+        (
+            "evidence_maturity",
+            "qualified",
+            ["maturity_capability_mismatch", "capability_maturity_exceeds_repository"],
+        ),
+        ("capabilities", ["run"], ["maturity_capability_mismatch"]),
         ("claims", ["equivalent"], []),
         (
             "qualified_owned_schema_ids",
@@ -175,12 +182,16 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
         ("tooling_python.development_lock_sha256", "0" * 64, []),
         ("schema_id", "unselected-evidence-format", []),
         ("claims", None, []),
-        ("capabilities", False, []),
-        ("evidence_maturity", "computational_prototype", ["maturity_capability_mismatch"]),
+        ("capabilities", False, ["maturity_capability_mismatch"]),
+        (
+            "evidence_maturity",
+            "architecture_only",
+            ["maturity_capability_mismatch", "capability_maturity_exceeds_repository"],
+        ),
         (
             "capabilities",
-            [SAMPLE_CAPABILITY],
-            ["maturity_capability_mismatch", "capability_maturity_exceeds_repository"],
+            [{**entry, "maturity": "qualified"} for entry in CAPABILITIES],
+            ["capability_maturity_exceeds_repository"],
         ),
     ],
 )
@@ -505,3 +516,12 @@ def test_the_reference_names_every_code_of_the_command(tmp_path: Path) -> None:
             reported[json.loads(stream.getvalue())["code"]] = str(exit_code)
     page = (ROOT / "docs" / "api" / "describe.md").read_text(encoding="utf-8")
     assert dict(re.findall(r"^\| `(\w+)` \| (\d) \|", page, re.MULTILINE)) == reported
+
+
+def test_the_harness_reference_names_every_refusal() -> None:
+    """Keep the table of the harness reference equal to the closed list of codes, in its order."""
+    page = (ROOT / "docs" / "api" / "harness.md").read_text(encoding="utf-8")
+    _, table = page.split("| Code | Meaning |\n", 1)
+    assert tuple(re.findall(r"^\| `(\w+)` \|", table, re.MULTILINE)) == get_args(
+        RefusalCode.__value__
+    )

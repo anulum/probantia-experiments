@@ -4,12 +4,15 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA-EXPERIMENTS — time the strict JSON reader and writer beside the standard library
-"""Time the package's strict JSON reader and canonical writer beside the standard library.
+# PROBANTIA-EXPERIMENTS — time the strict JSON functions and the harness beside the standard library
+"""Time the strict JSON reader, the canonical writer, the check of a frame and the start of a step beside the standard library.
 
 Every row is one operation with one implementation on one fixed document. The two implementations are not equivalent:
 the strict reader also refuses duplicate names, fractions, unpaired surrogates and deep nesting, and the canonical writer orders
-names by UTF-16 code unit. The pair shows what those checks cost; it is no comparison of products.
+names by UTF-16 code unit. The check of a frame compares its digest with the pin before it reads it and holds every field to the
+rules of a frame, where the standard library only reads the same files and takes their digests. The start of a step checks the
+frame, isolates three processes and proves the isolation, where the standard library only starts the same program. The pair
+shows what those checks cost; it is no comparison of products.
 
 The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
 versions. It states ``isolated: false``: neither a hosted runner nor a shared workstation keeps other work away. A
@@ -19,11 +22,13 @@ figure from one report is valid for that report only.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import platform
 import statistics
 import sys
+import tempfile
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -33,12 +38,16 @@ from pathlib import Path
 from command_runner import ChildUnavailableError, run_child
 from probantia_experiments import __version__
 from probantia_experiments._strict_json import JsonValue, canonical_bytes, parse_strict
+from probantia_experiments.common.frame import read_frame
+from probantia_experiments.common.harness import Limits, run_step
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "json-timing-report.v1"
-#: The number of records in each document.
+#: The number of records in each document, and of documents in each frame.
 RECORDS = (1, 16, 256)
 MAX_BYTES = 1 << 20
+#: The program of a step: it does nothing.
+PROGRAM = ("/usr/bin/true",)
 CPU_INFORMATION = Path("/proc/cpuinfo")
 GOVERNOR = Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor")
 
@@ -50,11 +59,12 @@ class Operation:
     Parameters
     ----------
     name : str
-        What the call does: ``read`` or ``write``.
+        What the call does: ``read``, ``write``, ``check`` or ``start``.
     implementation : str
         ``package`` or ``standard library``.
     document_bytes : int
-        The size of the document in its canonical form.
+        The size of the document in its canonical form; for ``check`` and ``start`` that of the frame
+        with every document it lists.
     call : collections.abc.Callable
         The call without arguments; its result is discarded.
     """
@@ -92,8 +102,48 @@ def document(records: int) -> JsonValue:
     }
 
 
-def operations() -> list[Operation]:
-    """Return every timed call: both implementations of reading and writing for each document.
+def frame(folder: Path, documents: int) -> tuple[Path, str]:
+    """Write a frame with the documents of its plan, the same on every machine.
+
+    Parameters
+    ----------
+    folder : pathlib.Path
+        An empty folder for the files.
+    documents : int
+        The number of documents that the frame lists.
+
+    Returns
+    -------
+    tuple of pathlib.Path and str
+        The frame and the digest it is pinned by.
+    """
+    data = canonical_bytes(document(1))
+    listed: list[JsonValue] = []
+    for index in range(documents):
+        name = f"part-{index:03d}.json"
+        (folder / name).write_bytes(data)
+        listed.append({"name": name, "sha256": hashlib.sha256(data).hexdigest()})
+    frozen = canonical_bytes(
+        {
+            "format": "sealed-frame-1",
+            "experiment": "timing",
+            "author": "a.writer",
+            "documents": listed,
+            "network": False,
+            "randomness": None,
+        }
+    )
+    (folder / "frame.json").write_bytes(frozen)
+    return folder / "frame.json", hashlib.sha256(frozen).hexdigest()
+
+
+def operations(folder: Path) -> list[Operation]:
+    """Return every timed call: both implementations of each operation.
+
+    Parameters
+    ----------
+    folder : pathlib.Path
+        An empty folder for the frames. It must stay while the calls are made.
 
     Returns
     -------
@@ -104,6 +154,10 @@ def operations() -> list[Operation]:
     for records in RECORDS:
         value = document(records)
         data = canonical_bytes(value)
+        place = folder / str(records)
+        place.mkdir()
+        path, pin = frame(place, records)
+        frame_bytes = sum(file.stat().st_size for file in place.iterdir())
 
         def read(data: bytes = data) -> object:
             return parse_strict(data, max_bytes=MAX_BYTES)
@@ -118,12 +172,42 @@ def operations() -> list[Operation]:
             text = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
             return text.encode("utf-8")
 
+        def check(path: Path = path, pin: str = pin) -> object:
+            return read_frame(path, pin).documents
+
+        def check_standard(path: Path = path) -> object:
+            found = [
+                (one["name"], one["sha256"], (path.parent / one["name"]).read_bytes())
+                for one in json.loads(path.read_bytes())["documents"]
+            ]
+            return tuple(
+                name for name, digest, data in found if hashlib.sha256(data).hexdigest() == digest
+            )
+
         rows += [
             Operation("read", "package", len(data), read),
             Operation("read", "standard library", len(data), read_standard),
             Operation("write", "package", len(data), write),
             Operation("write", "standard library", len(data), write_standard),
+            Operation("check", "package", frame_bytes, check),
+            Operation("check", "standard library", frame_bytes, check_standard),
         ]
+    alone = folder / "step"
+    alone.mkdir()
+    sealed, digest = frame(alone, 1)
+    step_bytes = sum(file.stat().st_size for file in alone.iterdir())
+
+    def start() -> object:
+        report = run_step(sealed, digest, PROGRAM, folder=alone, limits=Limits(600, 0))
+        return report.code
+
+    def start_standard() -> object:
+        return run_child(PROGRAM, cwd=alone, timeout=600, environment={})[0]
+
+    rows += [
+        Operation("start", "package", step_bytes, start),
+        Operation("start", "standard library", step_bytes, start_standard),
+    ]
     return rows
 
 
@@ -277,7 +361,11 @@ def report(command: Sequence[str], *, warm_up: int, samples: int, rounds: int) -
         implementation.
     """
     before = os.getloadavg()
-    rows = [measure(row, warm_up=warm_up, samples=samples, rounds=rounds) for row in operations()]
+    with tempfile.TemporaryDirectory(prefix="timing-") as folder:
+        rows = [
+            measure(row, warm_up=warm_up, samples=samples, rounds=rounds)
+            for row in operations(Path(folder))
+        ]
     return {
         "schema": SCHEMA,
         "command": list(command),
@@ -314,7 +402,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         Zero once the report is written. The process ends with 2 for arguments that are refused and
         with 3 for a report that cannot be written.
     """
-    parser = argparse.ArgumentParser(description="Time the strict JSON reader and writer.")
+    parser = argparse.ArgumentParser(description="Time the strict JSON functions and the harness.")
     parser.add_argument("--output", type=Path, required=True, help="the report to write")
     parser.add_argument("--warm-up", type=int, default=50, help="calls not kept per round")
     parser.add_argument("--samples", type=int, default=400, help="calls kept per round")

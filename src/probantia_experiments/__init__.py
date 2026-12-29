@@ -7,8 +7,9 @@
 # PROBANTIA-EXPERIMENTS — package identity
 """Probantia Experiments: the repository's declared design, described by its package.
 
-The package is architecture only. Its one command, :mod:`probantia_experiments.describe`, prints the
-declared design and claims nothing more.
+The package is a prototype with one capability, the harness that every experiment runs in, in
+:mod:`probantia_experiments.common`. Its one command, :mod:`probantia_experiments.describe`, prints
+the declared design. The package holds no experiment and makes no claim.
 """
 
 __all__ = ["__version__"]

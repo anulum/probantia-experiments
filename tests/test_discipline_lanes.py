@@ -100,11 +100,17 @@ def test_the_second_type_checker_refuses_an_untyped_function(tmp_path: Path) -> 
 
 def test_the_import_contract_is_exhaustive_and_one_way(tmp_path: Path) -> None:
     """Refuse an import against the layers and a module that no layer names."""
-    contract = TOOL["importlinter"]["contracts"][0]
-    assert (contract["type"], contract["exhaustive"]) == ("layers", True)
-    modules = {path.stem for path in (ROOT / "src").glob("*/*.py")} - {"__init__"}
-    named = [name for layer in contract["layers"] for name in layer.split(" | ")]
-    assert sorted(named) == sorted(modules)
+    packages = {path.parent for path in (ROOT / "src").rglob("__init__.py")}
+    for contract in TOOL["importlinter"]["contracts"]:
+        assert (contract["type"], contract["exhaustive"]) == ("layers", True)
+        [container] = contract["containers"]
+        folder = ROOT / "src" / container.replace(".", "/")
+        packages.remove(folder)
+        modules = {path.stem for path in folder.glob("*.py")} - {"__init__"}
+        modules |= {path.parent.name for path in folder.glob("*/__init__.py")}
+        named = [name for layer in contract["layers"] for name in layer.split(" | ")]
+        assert sorted(named) == sorted(modules)
+    assert packages == set()
     (tmp_path / "contract.toml").write_bytes(
         b'[tool.importlinter]\nroot_package = "planted"\n\n[[tool.importlinter.contracts]]\n'
         b'name = "planted"\ntype = "layers"\ncontainers = ["planted"]\nexhaustive = true\n'

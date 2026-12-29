@@ -56,7 +56,7 @@ def _emit(output: TextIO, text: str, code: int) -> int:
 _USAGE = (
     "usage: probantia-experiments GROUP ARGUMENTS\n"
     "groups:\n"
-    "  describe  print the declared design (architecture only)\n"
+    "  describe  print the declared design\n"
     "Run 'probantia-experiments GROUP --help' for a group's usage.\n"
     "Exit 0 described, 2 refused, 3 unavailable input, 4 invalid invocation.\n"
 )

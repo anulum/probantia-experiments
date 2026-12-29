@@ -9,9 +9,11 @@
       "files": {},
       "name": "describe",
       "report": {
-        "capabilities": [],
+        "capabilities": [
+          "experiment-harness"
+        ],
         "claims": [],
-        "evidence_maturity": "architecture_only",
+        "evidence_maturity": "computational_prototype",
         "repository": "PROBANTIA-EXPERIMENTS",
         "status": "described"
       }
