@@ -9,7 +9,7 @@
 
 The fuzzing engine calls the checks with bytes of its own making; the tests call them with the
 documents worth keeping.
-The engine starts from the files of the wheel check, which hold sound cohorts.
+The engine starts from the files of the wheel check, which hold sound cohorts and a sound plan.
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ from probantia_experiments._strict_json import (
     canonical_bytes,
     parse_strict,
 )
+from probantia_experiments._study_plan import Plan, read_plan
 from probantia_experiments.improvement import score
 from probantia_experiments.refusal import DocumentError
 
@@ -108,6 +109,44 @@ def check_cohort(data: bytes) -> None:
     except DocumentError:
         return
     require_same_score(scored, score(canonical_bytes(parse_document(data))))
+
+
+def require_same_plan(plan: Plan, again: Plan) -> None:
+    """Require a plan to say one thing, whatever the layout of its document is.
+
+    Parameters
+    ----------
+    plan : Plan
+        The plan as its document was received.
+    again : Plan
+        The plan of its canonical form.
+
+    Raises
+    ------
+    AssertionError
+        When the two differ.
+    """
+    if plan != again:
+        raise AssertionError("the canonical form of a plan says something else")
+
+
+def check_plan(data: bytes) -> None:
+    """Require the plan of a study to be refused by name, or to say the same in its canonical form.
+
+    Any other exception passes through, so the engine reports it as a finding. That includes a
+    refusal of the canonical form.
+
+    Parameters
+    ----------
+    data : bytes
+        One document, of any content.
+    """
+    try:
+        document = parse_document(data)
+        plan = read_plan(document)
+    except DocumentError:
+        return
+    require_same_plan(plan, read_plan(parse_document(canonical_bytes(document))))
 
 
 def write_seeds(cases: Path, archive: Path) -> int:

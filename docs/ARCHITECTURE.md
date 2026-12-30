@@ -22,7 +22,7 @@ Foundation qualification is in progress.
 
 ## Implemented capabilities
 
-The package has two capabilities, the [experiment harness](api/harness.md) and the [improvement score](api/improvement.md). Neither imports the other.
+The package has three capabilities, the [experiment harness](api/harness.md), the [improvement score](api/improvement.md) and the [improvement study](api/study.md). The study rests on the score. The harness and these two do not import each other.
 
 ### The harness
 
@@ -47,6 +47,14 @@ The step and the custody do not import each other; both read the frame through t
 
 Below them lie modules without a public interface: the secondary estimates above the primary result, the reader of the cohort document and the quantiles of Student's t below it, and strict JSON at the bottom. `make discipline` refuses an import against this direction.
 
+### The study
+
+| Module | Responsibility |
+| --- | --- |
+| `probantia_experiments.study` | Holds results against a frozen plan and answers the adapter protocol |
+
+The reader of the plan lies below it and shares the form of the rule with the reader of the cohort. The study computes no number of its own: the outcome, the bounds and the estimates are those of the score. It imports `probantia_admission.adapter` for the words of the protocol. Probantia finds a study by an entry point of the group `probantia.experiments`; this package declares none, because it holds no plan.
+
 ## Intended domain boundaries
 
 | Record | Responsibility | Required evidence |
@@ -59,7 +67,7 @@ Below them lie modules without a public interface: the secondary estimates above
 ## Isolation
 
 - **Released domain code only.** Domain packages are installed from pinned releases in a clean environment.
-- **One-way imports.** Adapters import Probantia Admission and Congruentia Benchmark only.
+- **One-way imports.** Adapters import Probantia Admission and Congruentia Benchmark only. The study imports the first; nothing imports the second yet.
 - **Dependencies.** A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
 
 ## Record schemas
@@ -67,6 +75,7 @@ Below them lie modules without a public interface: the secondary estimates above
 Implemented as prototypes, each hosted in `schemas/` and shipped with the package:
 
 - `probantia_experiments.improvement_cohort.v1`
+- `probantia_experiments.improvement_plan.v1`
 - `probantia_experiments.improvement_score.v1`
 
 Planned:

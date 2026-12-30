@@ -541,8 +541,8 @@ def validate_documentation(root: Path) -> DocumentationReport:
             )
         )
     required_text = {
-        "README.md": "There is no inspect or challenge command, no experiment adapter, no planted challenge set and no scorer that writes the benchmark format.",
-        "docs/index.md": "It has no inspect or challenge command, no experiment adapter and no scorer that writes the benchmark format.",
+        "README.md": "There is no inspect or challenge command, no adapter of a named experiment, no planted challenge set and no scorer that writes the benchmark format.",
+        "docs/index.md": "It has no inspect or challenge command, no adapter of a named experiment and no scorer that writes the benchmark format.",
     }
     for name, text in required_text.items():
         if name in documents and text not in documents[name].visible_text:

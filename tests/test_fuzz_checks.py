@@ -24,14 +24,19 @@ import pytest
 from fuzz_checks import (
     MAX_DOCUMENT_BYTES,
     check_cohort,
+    check_plan,
     check_strict_json,
     require_canonical_form,
+    require_same_plan,
     require_same_score,
     write_seeds,
 )
 from improvement_documents import ACCEPTED, BROKEN, SOUND, changed, encode
+from probantia_experiments._document_files import parse_document
+from probantia_experiments._study_plan import read_plan
 from probantia_experiments.improvement import score
 from scheduled_workflow_rules import FUZZ_IMAGES
+from study_documents import ACCEPTED_PLANS, BROKEN_PLANS, PLANNED, PLANS_BEYOND, plan
 from workflow_rules import SETUP_UV_INPUTS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -128,26 +133,47 @@ def test_another_score_is_a_finding() -> None:
         require_same_score(scored, {**scored, "primary_sha256": "0" * 64})
 
 
-@pytest.mark.parametrize("check", ["strict_json", "cohort"])
+def test_a_sound_plan_is_read_in_both_layouts() -> None:
+    """Come to the comparison for every sound plan, and end before it for a refused one."""
+    sound = plan("0" * 64)
+    comparison = require_same_plan.__code__
+    for change in ACCEPTED_PLANS:
+        assert _reached(check_plan, encode(changed(sound, change)), comparison), change
+    refused = [encode(changed(sound, change)) for change, _ in (BROKEN_PLANS[0], PLANS_BEYOND[0])]
+    for data in (b"", b"[]", *refused):
+        assert not _reached(check_plan, data, comparison)
+
+
+def test_a_plan_that_says_something_else_is_a_finding() -> None:
+    """Report two plans that differ in the name of one block."""
+    first, second = (
+        read_plan(parse_document(encode(plan("0" * 64, {**PLANNED, "epoch-1": blocks}))))
+        for blocks in (("a", "b", "c"), ("a", "b", "d"))
+    )
+    with pytest.raises(AssertionError, match="something else"):
+        require_same_plan(first, second)
+
+
+@pytest.mark.parametrize("check", ["strict_json", "cohort", "plan"])
 def test_the_launchers_hand_over_the_tested_checks(check: str) -> None:
     """Let the image's launchers name the checks that the tests run, and nothing else."""
     loop, _, rest = BUILD.partition("<<LAUNCHER\n")
-    assert "\nfor check in strict_json cohort; do\n" in loop
+    assert "\nfor check in strict_json cohort plan; do\n" in loop
     launcher = rest.partition("LAUNCHER\n")[0].replace("$check", check)
     assert f"from fuzz_checks import check_{check}\n" in launcher
     assert launcher.endswith(f"atheris.Setup(sys.argv, check_{check})\natheris.Fuzz()\n")
 
 
-def test_the_engine_starts_from_sound_cohorts(tmp_path: Path) -> None:
-    """Write every JSON file of the wheel cases once, with a cohort among them that is scored."""
+def test_the_engine_starts_from_sound_documents(tmp_path: Path) -> None:
+    """Write every JSON file of the wheel cases once, a cohort that is scored and a sound plan among them."""
     cases = ROOT / "tools/wheel_boundary_cases.json"
     archive = tmp_path / "seeds.zip"
     count = write_seeds(cases, archive)
     with zipfile.ZipFile(archive) as stored:
         documents = [stored.read(name) for name in stored.namelist()]
     assert len(set(documents)) == len(documents) == count
-    comparison = require_same_score.__code__
-    assert any(_reached(check_cohort, document, comparison) for document in documents)
+    for check, comparison in ((check_cohort, require_same_score), (check_plan, require_same_plan)):
+        assert any(_reached(check, document, comparison.__code__) for document in documents)
 
 
 def test_the_image_writes_the_starting_documents(tmp_path: Path) -> None:
@@ -159,5 +185,6 @@ def test_the_image_writes_the_starting_documents(tmp_path: Path) -> None:
         "PYTHONDONTWRITEBYTECODE": "1",
     }
     subprocess.run(["/bin/bash", "-euc", command], cwd=ROOT, env=environment, check=True)
-    with zipfile.ZipFile(tmp_path / "fuzz_cohort_seed_corpus.zip") as stored:
-        assert "0.json" in stored.namelist()
+    for check in ("cohort", "plan"):
+        with zipfile.ZipFile(tmp_path / f"fuzz_{check}_seed_corpus.zip") as stored:
+            assert "0.json" in stored.namelist()

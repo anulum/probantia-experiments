@@ -38,7 +38,7 @@ The document is strict JSON of at most 16 MiB in the closed form of the schema `
 | `registration_sha256`, `planning_sha256` | The digests of the study's registration and of its planning record, as the author states them. The score repeats them. |
 | `enrolment_complete` | Whether every epoch that was enrolled is listed. |
 | `rule` | The frozen rule, below. |
-| `epochs` | At most 1000 epochs, each with an `epoch_id` and at most 1000 `blocks`. An epoch that gave nothing is listed with no block. |
+| `epochs` | At most 1000 epochs, each with an `epoch_id` and at most 1000 `blocks`. An epoch that gave nothing is listed with no block; under a [frozen plan](study.md#the-results) it lists every planned block with its reason. |
 
 The scorer reads values that were already averaged: one number for every alternative and arm of a block. The single measurements behind it are not in the document, so nothing about them is checked.
 
@@ -166,7 +166,7 @@ A document that breaks its form is refused with exit code 2 and one of these cod
 - **How the values came about.** The improvements, the numbers of samples and the reasons of exclusions are taken as stated. The values were averaged before they reached the document. Neither the data nor the forecasts behind them are read.
 - **That the pairs are pairs.** An improvement is a paired difference only if both models were evaluated on the same data. Averaged values cannot show that. A confirmed score does not prove that the paired measurements really were paired.
 - **That the epochs are independent.** Averaged values cannot show this either. Conditions that several epochs share, or data that occur in more than one of them, make the bound too good, and nothing in the document reveals it. Independence is taken as stated by whoever divided the study into epochs.
-- **That the rule came first.** The digests of the registration and of the planning record are repeated, not looked up. Whether the rule in the document is the registered one, and whether every enrolled epoch is listed, has to be checked where these records are.
+- **That the rule came first.** The digests of the registration and of the planning record are repeated, not looked up. Whether the rule in the document is the registered one, and whether every enrolled epoch is listed, has to be checked where these records are. A [study](study.md) compares both, and the reasons of the exclusions, with a frozen plan.
 - **That the exclusions were fair.** They are counted and named. Blocks that were excluded after their values were seen bias every number here.
 - **That the bound holds at its level.** It does when the epoch values are independent and their mean is close to a normal distribution. A trend over many epochs or a few extreme epochs break this, and a small number of epochs cannot show it.
 - **Certainty from equal epochs.** When all epoch values are equal, the width is zero and the bound is the mean. That says something about the source of the values, for example that they were rounded or copied, and not that the improvement is exact.

@@ -46,13 +46,17 @@ FEW = ["--warm-up", "1", "--samples", "4", "--rounds", "2"]
 def test_both_implementations_do_the_same_work(tmp_path: Path) -> None:
     """Return the same value, bytes and means from both implementations of every document."""
     rows = operations(tmp_path)
-    assert len(rows) == 8 * len(RECORDS) + 2
-    assert {row.name for row in rows} == {"read", "write", "check", "score", "start"}
+    assert len(rows) == 10 * len(RECORDS) + 2
+    assert {row.name for row in rows} == {"read", "write", "check", "score", "ask", "start"}
     assert len({(row.name, row.implementation, row.document_bytes) for row in rows}) == len(rows)
     for package, standard in zip(rows[::2], rows[1::2], strict=True):
         assert (package.name, package.document_bytes) == (standard.name, standard.document_bytes)
         assert (package.implementation, standard.implementation) == ("package", "standard library")
         assert package.call() == standard.call()
+    # A question reads the plan as well as the results.
+    scored = [row.document_bytes for row in rows if row.name == "score"]
+    asked = [row.document_bytes for row in rows if row.name == "ask"]
+    assert all(both > results for both, results in zip(asked, scored, strict=True))
 
 
 def test_the_timed_cohorts_come_to_a_decision() -> None:
@@ -127,7 +131,7 @@ def test_the_report_names_its_origin(tmp_path: Path) -> None:
     assert machine["processors"] and machine["platform"] and machine["architecture"]
     assert machine["python"].startswith("CPython 3.")
     assert len(machine["load_before"]) == len(machine["load_after"]) == 3
-    assert len(report["rows"]) == 8 * len(RECORDS) + 2
+    assert len(report["rows"]) == 10 * len(RECORDS) + 2
     for row in report["rows"]:
         order = ["minimum_ns", "p50_ns", "p95_ns", "p99_ns", "maximum_ns"]
         figures = [row[name] for name in order]

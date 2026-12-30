@@ -1,0 +1,227 @@
+{
+  "$defs": {
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "epoch": {
+      "additionalProperties": false,
+      "properties": {
+        "block_ids": {
+          "description": "The planned blocks of the epoch in their order.",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "epoch_id": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "block_ids",
+        "epoch_id"
+      ],
+      "type": "object"
+    },
+    "exclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "$ref": "#/$defs/word",
+          "description": "The word that a cohort gives in excluded_for."
+        },
+        "state": {
+          "description": "What the reason means for the counts: missing when the block was not observed, abstained when it was observed and a forecast is lacking, excluded when it was observed and the plan leaves it out.",
+          "enum": [
+            "abstained",
+            "excluded",
+            "missing"
+          ]
+        }
+      },
+      "required": [
+        "reason",
+        "state"
+      ],
+      "type": "object"
+    },
+    "identifier": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "type": "string"
+    },
+    "rule": {
+      "additionalProperties": false,
+      "description": "The rule of the decision, frozen before the epochs were measured.",
+      "properties": {
+        "alpha": {
+          "description": "The error of each one-sided bound, below one half.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^0\\.(?!0*$)[0-4][0-9]{0,11}$",
+          "type": "string"
+        },
+        "alternatives": {
+          "description": "The three models that the scored model has to improve on.",
+          "items": {
+            "$ref": "#/$defs/word"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "arms": {
+          "description": "The parts of every block, which count equally.",
+          "items": {
+            "$ref": "#/$defs/word"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "interval_level": {
+          "description": "The level of the two-sided interval whose width is judged.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^0\\.(?!0*$)[0-9]{1,12}$",
+          "type": "string"
+        },
+        "margin": {
+          "description": "The smallest improvement that matters in practice.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^(?!0(?:\\.0*)?$)(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{1,40})?$",
+          "type": "string"
+        },
+        "maximum_width": {
+          "description": "The largest interval width that counts as precise.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^(?!0(?:\\.0*)?$)(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{1,40})?$",
+          "type": "string"
+        },
+        "minimum_eligible_blocks": {
+          "description": "The fewest eligible blocks that make an epoch eligible.",
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "minimum_epochs": {
+          "description": "The fewest eligible epochs that support a decision.",
+          "maximum": 9007199254740991,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "unit": {
+          "description": "The unit of every value, of the margin and of the width.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alpha",
+        "alternatives",
+        "arms",
+        "interval_level",
+        "margin",
+        "maximum_width",
+        "minimum_eligible_blocks",
+        "minimum_epochs",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "word": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "type": "string"
+    }
+  },
+  "$id": "probantia_experiments.improvement_plan.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What was fixed before the first value was measured. Rules beyond this schema, enforced by probantia_experiments.study: the file has at most 16777216 bytes and is strict JSON, in which a number has one form and a member one occurrence; no two epochs have one name, and no two exclusions one reason; there are at most 20000 blocks; as many epochs as the rule needs have as many blocks as it needs; the scorer is the installed one.",
+  "properties": {
+    "earlier_freeze_sha256s": {
+      "description": "The digests of earlier freezes of the study in their order; the plan itself is the last one.",
+      "items": {
+        "$ref": "#/$defs/digest"
+      },
+      "maxItems": 64,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "epochs": {
+      "description": "Every planned epoch in its order.",
+      "items": {
+        "$ref": "#/$defs/epoch"
+      },
+      "maxItems": 1000,
+      "minItems": 2,
+      "type": "array"
+    },
+    "exclusions": {
+      "description": "Every reason for which a block may be left out.",
+      "items": {
+        "$ref": "#/$defs/exclusion"
+      },
+      "maxItems": 64,
+      "type": "array"
+    },
+    "name": {
+      "$ref": "#/$defs/identifier",
+      "description": "The name of the study."
+    },
+    "planning_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The planning record of the study, which every cohort has to name."
+    },
+    "registration_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The registration of the study, which every cohort has to name."
+    },
+    "rule": {
+      "$ref": "#/$defs/rule"
+    },
+    "schema_id": {
+      "const": "probantia_experiments.improvement_plan.v1"
+    },
+    "scorer_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The scorer with which the plan was frozen."
+    }
+  },
+  "required": [
+    "earlier_freeze_sha256s",
+    "epochs",
+    "exclusions",
+    "name",
+    "planning_sha256",
+    "registration_sha256",
+    "rule",
+    "schema_id",
+    "scorer_sha256"
+  ],
+  "title": "Plan of a study that a paired improvement decides",
+  "type": "object"
+}

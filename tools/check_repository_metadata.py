@@ -34,7 +34,7 @@ LIFECYCLES = ("public_repository", "release_or_deployment")
 LIFECYCLE = "release_or_deployment"
 #: The canonical public remote: the lower-case repository name under the owner account.
 PUBLIC_REMOTE = "https://github.com/anulum/probantia-experiments"
-LOCK_SHA256 = "35f67f1fba8f9447cd4e151b3c62768e7e3c1fe4ec49f609bb765084d6110799"
+LOCK_SHA256 = "d2e23c39e57ca1ece255ae8ce0105d746a51261f09eb19b859402cb134bf5e28"
 MAX_INPUT_BYTES = 1_048_576
 
 
@@ -43,10 +43,11 @@ def _as_list(value: object) -> list[object]:
     return value if isinstance(value, list) else []
 
 
-#: The six record schemas this repository plans to own and byte-host, in contract order.
+#: The seven record schemas this repository plans to own and byte-host, in contract order.
 PLANNED_OWNED_SCHEMA_IDS = (
     "probantia_experiments.adapter_declaration.v1",
     "probantia_experiments.improvement_cohort.v1",
+    "probantia_experiments.improvement_plan.v1",
     "probantia_experiments.improvement_score.v1",
     "probantia_experiments.inspection_report.v1",
     "probantia_experiments.planted_challenge_set.v1",
@@ -55,7 +56,7 @@ PLANNED_OWNED_SCHEMA_IDS = (
 #: The closed maturity order of design D3; nothing above ``computational_prototype`` exists yet.
 MATURITY_ORDER = ("architecture_only", "computational_prototype")
 #: The packages of this programme that the package needs at run time, by their names.
-RUNTIME_DEPENDENCIES: tuple[str, ...] = ()
+RUNTIME_DEPENDENCIES: tuple[str, ...] = ("probantia-admission",)
 #: The implemented capabilities, selected in source like every other descriptor field.
 CAPABILITIES: tuple[dict[str, object], ...] = (
     {
@@ -99,6 +100,23 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
             "probantia_experiments.improvement_cohort.v1",
             "probantia_experiments.improvement_score.v1",
         ],
+    },
+    {
+        "capability_id": "improvement-study",
+        "evidence": {
+            "coverage_scope": "src/probantia_experiments",
+            "test_modules": [
+                "tests/test_study.py",
+                "tests/test_study_command.py",
+                "tests/test_study_plan.py",
+                "tests/test_study_properties.py",
+            ],
+            "validation_anchor": "improvement-study",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_experiments.study",
+        "public_entry_points": ["ImprovementStudy", "main", "scorer_sha256"],
+        "schema_ids_qualified": ["probantia_experiments.improvement_plan.v1"],
     },
 )
 #: Repository maturity follows from the capability inventory, never the reverse.

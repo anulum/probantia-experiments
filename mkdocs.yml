@@ -29,10 +29,12 @@ nav:
   - Describe reference: api/describe.md
   - Harness reference: api/harness.md
   - Improvement reference: api/improvement.md
+  - Study reference: api/study.md
   - What is proved: proofs.md
   - Tutorial: tutorials/first-report.md
   - Tutorial of a first step: tutorials/first-step.md
   - Tutorial of a first score: tutorials/first-score.md
+  - Tutorial of a first study: tutorials/first-study.md
   - Package description: package.md
   - Data and authority boundaries: THREAT_MODEL.md
   - Repository boundary: adr/0001-repository-boundary.md

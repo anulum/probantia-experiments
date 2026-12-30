@@ -6,8 +6,10 @@
   groups:
     describe     print the declared state of the project
     improvement  score a paired improvement over three alternatives
+    study        hold results against a frozen plan and let the score decide
   Run 'probantia-experiments GROUP --help' for a group's usage.
-  Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation, 5 a score that differs.
+  Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation, 5 a score or results that
+  differ, or results that depart from their plan.
   
   '''
 # ---
@@ -30,7 +32,7 @@
 # name: test_the_report_is_the_recorded_one[describe]
   '''
   exit 0
-  {"capabilities": ["experiment-harness", "improvement-score"], "claims": [], "concept_doi": "10.5281/zenodo.24905898", "distribution": "probantia-experiments", "evidence_maturity": "computational_prototype", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia_experiments.adapter_declaration.v1", "probantia_experiments.improvement_cohort.v1", "probantia_experiments.improvement_score.v1", "probantia_experiments.inspection_report.v1", "probantia_experiments.planted_challenge_set.v1", "probantia_experiments.scorer_projection.v1"], "public_remote": "https://github.com/anulum/probantia-experiments", "qualified_owned_schema_ids": ["probantia_experiments.improvement_cohort.v1", "probantia_experiments.improvement_score.v1"], "repository": "PROBANTIA-EXPERIMENTS", "statement": "Prototype: this package runs the steps of an experiment under one frozen frame and scores paired improvements by a frozen rule. It holds no experiment and makes no claim.", "status": "described", "version": "VERSION"}
+  {"capabilities": ["experiment-harness", "improvement-score", "improvement-study"], "claims": [], "concept_doi": "10.5281/zenodo.24905898", "distribution": "probantia-experiments", "evidence_maturity": "computational_prototype", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia_experiments.adapter_declaration.v1", "probantia_experiments.improvement_cohort.v1", "probantia_experiments.improvement_plan.v1", "probantia_experiments.improvement_score.v1", "probantia_experiments.inspection_report.v1", "probantia_experiments.planted_challenge_set.v1", "probantia_experiments.scorer_projection.v1"], "public_remote": "https://github.com/anulum/probantia-experiments", "qualified_owned_schema_ids": ["probantia_experiments.improvement_cohort.v1", "probantia_experiments.improvement_plan.v1", "probantia_experiments.improvement_score.v1"], "repository": "PROBANTIA-EXPERIMENTS", "statement": "Prototype: this package runs the steps of an experiment under one frozen frame, scores paired improvements by a frozen rule and holds their results against a frozen plan. It holds no experiment and makes no claim.", "status": "described", "version": "VERSION"}
   
   '''
 # ---
@@ -46,6 +48,29 @@
   '''
 # ---
 # name: test_the_report_is_the_recorded_one[improvement score]
+  '''
+  exit 4
+  {"code": "invalid_arguments", "status": "invalid_invocation"}
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[study --help]
+  '''
+  exit 0
+  usage: probantia-experiments study scorer
+         probantia-experiments study declare PLAN
+         probantia-experiments study ask PLAN FOLDER
+         probantia-experiments study compare PLAN FIRST SECOND
+  scorer   print the digest of the installed scorer, which a plan has to name
+  declare  check a plan and print what the study says about itself
+  ask      say whether results hold against the plan, and which outcome they have
+  compare  say whether second results agree with the first
+  Exit 0 stated, declared, accepted or agreeing, 2 a refused plan or no folder of files,
+  3 unavailable file, 4 invalid invocation, 5 refused results, differing or undecided.
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[study ask]
   '''
   exit 4
   {"code": "invalid_arguments", "status": "invalid_invocation"}

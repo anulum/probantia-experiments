@@ -50,16 +50,42 @@
         "probantia_experiments.improvement_cohort.v1",
         "probantia_experiments.improvement_score.v1"
       ]
+    },
+    {
+      "capability_id": "improvement-study",
+      "evidence": {
+        "coverage_scope": "src/probantia_experiments",
+        "test_modules": [
+          "tests/test_study.py",
+          "tests/test_study_command.py",
+          "tests/test_study_plan.py",
+          "tests/test_study_properties.py"
+        ],
+        "validation_anchor": "improvement-study"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_experiments.study",
+      "public_entry_points": [
+        "ImprovementStudy",
+        "main",
+        "scorer_sha256"
+      ],
+      "schema_ids_qualified": [
+        "probantia_experiments.improvement_plan.v1"
+      ]
     }
   ],
   "claims": [],
-  "domain_runtime_dependencies": [],
+  "domain_runtime_dependencies": [
+    "probantia-admission"
+  ],
   "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",
   "owner_group": "SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION",
   "planned_owned_schema_ids": [
     "probantia_experiments.adapter_declaration.v1",
     "probantia_experiments.improvement_cohort.v1",
+    "probantia_experiments.improvement_plan.v1",
     "probantia_experiments.improvement_score.v1",
     "probantia_experiments.inspection_report.v1",
     "probantia_experiments.planted_challenge_set.v1",
@@ -68,13 +94,14 @@
   "public_remote": "https://github.com/anulum/probantia-experiments",
   "qualified_owned_schema_ids": [
     "probantia_experiments.improvement_cohort.v1",
+    "probantia_experiments.improvement_plan.v1",
     "probantia_experiments.improvement_score.v1"
   ],
   "repository_name": "PROBANTIA-EXPERIMENTS",
   "tooling_python": {
     "actual_version": "3.13.18",
     "design_baseline": "3.13",
-    "development_lock_sha256": "35f67f1fba8f9447cd4e151b3c62768e7e3c1fe4ec49f609bb765084d6110799",
+    "development_lock_sha256": "d2e23c39e57ca1ece255ae8ce0105d746a51261f09eb19b859402cb134bf5e28",
     "supported_range": ">=3.13.16,<3.16"
   }
 }

@@ -14,13 +14,13 @@ PROBANTIA-EXPERIMENTS — repository foundation
 
 The checkout contains:
 
-- the package `probantia-experiments`, with the experiment harness and a command that scores a paired improvement, checks such a score and prints the declared state;
+- the package `probantia-experiments`, with the experiment harness and a command that scores a paired improvement, checks such a score, holds results against a frozen plan and prints the declared state;
 - repository validation tooling;
 - dedicated tests;
 - workflow definitions;
 - native documentation.
 
-Two capabilities of Probantia Experiments are implemented as prototypes: the experiment harness, and the improvement score with its two record formats. Adapters, inspectors and planted challenges do not exist yet, and the metadata keeps the claims empty.
+Three capabilities of Probantia Experiments are implemented as prototypes: the experiment harness, the improvement score with its two record formats, and the improvement study with the format of its plan. Adapters of named experiments, inspectors and planted challenges do not exist yet, and the metadata keeps the claims empty.
 
 ## The experiment harness
 
@@ -41,6 +41,17 @@ Two capabilities of Probantia Experiments are implemented as prototypes: the exp
 4. **Verification.** A score is checked by computing it again; every place that differs is reported with a closed code.
 
 The registration and the enrolment stand in the document as digests. A record of the enrolment will be a separate part, and a cohort that it writes needs no change of this function.
+
+## The improvement study
+
+`probantia_experiments.study` answers for results that a frozen plan foresaw.
+
+1. **Plan.** It names the installed scorer by a digest, the whole rule, every planned block and every reason for which a block may be left out.
+2. **Comparison with the plan.** Results that depart from it are refused on the first of a closed list of grounds, and nothing more is said about them.
+3. **Account.** Every planned block has a state and, unless it was scored, a reason.
+4. **Decision.** The outcome is that of the score. Two results are compared by the states of their blocks and by the decisions, not by the last digits.
+
+The questions are those of the adapter protocol, so whoever asks needs to know nothing about blocks or scores.
 
 ## Intended data flow
 

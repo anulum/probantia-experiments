@@ -75,6 +75,7 @@
               "enum": [
                 "probantia_experiments.adapter_declaration.v1",
                 "probantia_experiments.improvement_cohort.v1",
+                "probantia_experiments.improvement_plan.v1",
                 "probantia_experiments.improvement_score.v1",
                 "probantia_experiments.inspection_report.v1",
                 "probantia_experiments.planted_challenge_set.v1",
@@ -103,8 +104,9 @@
       "type": "array"
     },
     "domain_runtime_dependencies": {
-      "maxItems": 0,
-      "type": "array"
+      "const": [
+        "probantia-admission"
+      ]
     },
     "evidence_maturity": {
       "enum": [
@@ -125,6 +127,7 @@
       "const": [
         "probantia_experiments.adapter_declaration.v1",
         "probantia_experiments.improvement_cohort.v1",
+        "probantia_experiments.improvement_plan.v1",
         "probantia_experiments.improvement_score.v1",
         "probantia_experiments.inspection_report.v1",
         "probantia_experiments.planted_challenge_set.v1",
@@ -137,6 +140,7 @@
     "qualified_owned_schema_ids": {
       "const": [
         "probantia_experiments.improvement_cohort.v1",
+        "probantia_experiments.improvement_plan.v1",
         "probantia_experiments.improvement_score.v1"
       ]
     },
@@ -153,7 +157,7 @@
           "const": "3.13"
         },
         "development_lock_sha256": {
-          "const": "35f67f1fba8f9447cd4e151b3c62768e7e3c1fe4ec49f609bb765084d6110799"
+          "const": "d2e23c39e57ca1ece255ae8ce0105d746a51261f09eb19b859402cb134bf5e28"
         },
         "supported_range": {
           "const": ">=3.13.16,<3.16"

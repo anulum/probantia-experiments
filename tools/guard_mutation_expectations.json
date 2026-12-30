@@ -6,7 +6,7 @@
       "guards": [
         {
           "count": 2,
-          "function": "_rule",
+          "function": "read_rule",
           "kind": "raise"
         },
         {
@@ -194,6 +194,25 @@
       "tests": [
         "tests/test_strict_json.py",
         "tests/test_describe.py"
+      ]
+    },
+    {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_epoch",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "read_plan",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/_study_plan.py",
+      "tests": [
+        "tests/test_study_plan.py"
       ]
     },
     {
@@ -413,6 +432,61 @@
       "path": "src/probantia_experiments/improvement.py",
       "tests": [
         "tests/test_improvement_command.py"
+      ]
+    },
+    {
+      "decisions": 32,
+      "guards": [
+        {
+          "count": 3,
+          "function": "_state",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "ImprovementStudy.__init__",
+          "kind": "raise"
+        },
+        {
+          "count": 4,
+          "function": "ImprovementStudy._held",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "ImprovementStudy.inspect",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "ImprovementStudy.outcome",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "ImprovementStudy.compare",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_document",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_ask",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "main",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_experiments/study.py",
+      "tests": [
+        "tests/test_study.py",
+        "tests/test_study_command.py"
       ]
     }
   ]

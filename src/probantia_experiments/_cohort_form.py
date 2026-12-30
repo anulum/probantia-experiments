@@ -30,8 +30,8 @@ MAX_ARMS = 64
 MAX_EPOCHS = MAX_BLOCKS = 1000
 
 _SCHEMA = re.compile(re.escape(COHORT_SCHEMA))
-_WORD = re.compile(r"[a-z][a-z0-9_]{0,63}")
-_IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
+WORD = re.compile(r"[a-z][a-z0-9_]{0,63}")
+IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 _VALUE = re.compile(r"-?(?:0|[1-9][0-9]{0,14})(?:\.[0-9]{1,40})?")
 _ABOVE_ZERO = re.compile(r"(?!0(?:\.0*)?$)(?:0|[1-9][0-9]{0,14})(?:\.[0-9]{1,40})?")
 _BELOW_ONE = re.compile(r"0\.(?!0*$)[0-9]{1,12}")
@@ -70,9 +70,10 @@ class ExcludedBlock:
 
 @dataclass(frozen=True, slots=True)
 class Epoch:
-    """One enrolled epoch with its blocks."""
+    """One enrolled epoch with the names of its blocks in their order, and the blocks by their kind."""
 
     epoch_id: str
+    block_ids: tuple[str, ...]
     eligible: tuple[EligibleBlock, ...]
     excluded: tuple[ExcludedBlock, ...]
 
@@ -90,9 +91,10 @@ class Cohort:
     epochs: tuple[Epoch, ...]
 
 
-def _rule(value: JsonValue, where: str) -> Rule:
+def read_rule(value: JsonValue, where: str) -> Rule:
+    """Read the rule, which a cohort and the plan of a study state in the same form."""
     entry = Members(value, where)
-    entry.matching("unit", _WORD)
+    entry.matching("unit", WORD)
     rule = Rule(
         margin=entry.number("margin", _ABOVE_ZERO),
         alpha=entry.number("alpha", _BELOW_HALF),
@@ -100,8 +102,8 @@ def _rule(value: JsonValue, where: str) -> Rule:
         maximum_width=entry.number("maximum_width", _ABOVE_ZERO),
         minimum_epochs=entry.count("minimum_epochs", 2),
         minimum_eligible_blocks=entry.count("minimum_eligible_blocks", 1),
-        alternatives=entry.names("alternatives", _WORD, ALTERNATIVES),
-        arms=entry.names("arms", _WORD, MAX_ARMS),
+        alternatives=entry.names("alternatives", WORD, ALTERNATIVES),
+        arms=entry.names("arms", WORD, MAX_ARMS),
     )
     entry.close()
     if len(rule.alternatives) != ALTERNATIVES:
@@ -133,12 +135,12 @@ def _samples(rule: Rule, value: JsonValue, where: str) -> tuple[int, ...]:
 
 
 def _word(value: JsonValue, where: str) -> str:
-    return matching(value, where, _WORD)
+    return matching(value, where, WORD)
 
 
 def _block(rule: Rule, value: JsonValue, where: str) -> tuple[str, EligibleBlock | ExcludedBlock]:
     entry = Members(value, where)
-    block_id = entry.matching("block_id", _IDENTIFIER)
+    block_id = entry.matching("block_id", IDENTIFIER)
     reason = entry.maybe("excluded_for", _word)
     if reason is None:
         block = EligibleBlock(
@@ -155,12 +157,14 @@ def _block(rule: Rule, value: JsonValue, where: str) -> tuple[str, EligibleBlock
 
 def _epoch(rule: Rule, value: JsonValue, where: str) -> Epoch:
     entry = Members(value, where)
-    epoch_id = entry.matching("epoch_id", _IDENTIFIER)
+    epoch_id = entry.matching("epoch_id", IDENTIFIER)
     blocks = [_block(rule, *item) for item in entry.array("blocks", MAX_BLOCKS)]
     entry.close()
-    once([block_id for block_id, _ in blocks], f"{where}.blocks")
+    block_ids = tuple(block_id for block_id, _ in blocks)
+    once(block_ids, f"{where}.blocks")
     return Epoch(
         epoch_id=epoch_id,
+        block_ids=block_ids,
         eligible=tuple(block for _, block in blocks if isinstance(block, EligibleBlock)),
         excluded=tuple(block for _, block in blocks if isinstance(block, ExcludedBlock)),
     )
@@ -182,9 +186,9 @@ def read_cohort(value: JsonValue) -> Cohort:
     entry = Members(value, "the cohort")
     entry.matching("schema_id", _SCHEMA)
     stated_rule, where = entry.take("rule")
-    rule = _rule(stated_rule, where)
+    rule = read_rule(stated_rule, where)
     epochs = tuple(_epoch(rule, *item) for item in entry.array("epochs", MAX_EPOCHS))
-    once([epoch.epoch_id for epoch in epochs], "the cohort.epochs")
+    once(tuple(epoch.epoch_id for epoch in epochs), "the cohort.epochs")
     cohort = Cohort(
         sha256=canonical_sha256(value),
         registration_sha256=entry.digest("registration_sha256"),

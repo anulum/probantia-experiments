@@ -4,8 +4,8 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA-EXPERIMENTS — time the strict JSON functions, the harness and the score beside the standard library
-"""Time the strict JSON functions, the check of a frame, the start of a step and the score beside the standard library.
+# PROBANTIA-EXPERIMENTS — time the strict JSON functions, the harness, the score and a study beside the standard library
+"""Time the strict JSON functions, the check of a frame, the start of a step, the score and a study beside the standard library.
 
 Every row is one operation with one implementation on one fixed document. The two implementations are not equivalent:
 the strict reader also refuses duplicate names, fractions, unpaired surrogates and deep nesting, and the canonical writer orders
@@ -13,7 +13,8 @@ names by UTF-16 code unit. The check of a frame compares its digest with the pin
 rules of a frame, where the standard library only reads the same files and takes their digests. The start of a step checks the
 frame, isolates three processes and proves the isolation, where the standard library only starts the same program. The score
 decides on a cohort; beside it stand the mean improvements from the standard library, without a check, a bound, a secondary
-estimate or a digest. The pair shows what that work costs; it is no comparison of products.
+estimate or a digest. A study is asked what became of every planned block of its results; beside it the standard library reads
+the same two documents and compares their names. The pair shows what that work costs; it is no comparison of products.
 
 The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
 versions. It states ``isolated: false``: neither a hosted runner nor a shared workstation keeps other work away. A
@@ -38,12 +39,15 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+from probantia_admission.adapter import bundle_at
+
 from command_runner import ChildUnavailableError, run_child
 from probantia_experiments import __version__
 from probantia_experiments._strict_json import JsonValue, canonical_bytes, parse_strict
 from probantia_experiments.common.frame import read_frame
 from probantia_experiments.common.harness import Limits, run_step
 from probantia_experiments.improvement import score
+from probantia_experiments.study import ImprovementStudy, scorer_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "json-timing-report.v1"
@@ -65,12 +69,12 @@ class Operation:
     Parameters
     ----------
     name : str
-        What the call does: ``read``, ``write``, ``check``, ``score`` or ``start``.
+        What the call does: ``read``, ``write``, ``check``, ``score``, ``ask`` or ``start``.
     implementation : str
         ``package`` or ``standard library``.
     document_bytes : int
         The size of the document in its canonical form; for ``check`` and ``start`` that of the frame
-        with every document it lists.
+        with every document it lists, and for ``ask`` that of the plan and the results.
     call : collections.abc.Callable
         The call without arguments; its result is discarded.
     """
@@ -197,6 +201,80 @@ def standard_means(data: bytes) -> dict[str, float]:
     return {name: float(statistics.mean(numbers)) for name, numbers in values.items()}
 
 
+def frozen_plan(document: Any) -> JsonValue:
+    """Return the plan of a study that a cohort follows, frozen with the installed scorer.
+
+    Parameters
+    ----------
+    document : Any
+        A sound cohort document.
+
+    Returns
+    -------
+    JsonValue
+        A sound plan with the rule, the epochs and the blocks of the cohort.
+    """
+    return {
+        "schema_id": "probantia_experiments.improvement_plan.v1",
+        "name": "timing",
+        "earlier_freeze_sha256s": [],
+        "registration_sha256": document["registration_sha256"],
+        "planning_sha256": document["planning_sha256"],
+        "scorer_sha256": scorer_sha256(),
+        "rule": document["rule"],
+        "epochs": [
+            {
+                "epoch_id": epoch["epoch_id"],
+                "block_ids": [one["block_id"] for one in epoch["blocks"]],
+            }
+            for epoch in document["epochs"]
+        ],
+        "exclusions": [{"reason": "reading_failed", "state": "missing"}],
+    }
+
+
+def package_states(study: ImprovementStudy, folder: Path) -> dict[str, str]:
+    """Return what the study says became of every planned block.
+
+    Parameters
+    ----------
+    study : ImprovementStudy
+        The study with its plan.
+    folder : pathlib.Path
+        The folder of the results.
+
+    Returns
+    -------
+    dict
+        The state by the name of the block.
+    """
+    return {one.unit: one.state for one in study.inspect(bundle_at(folder)).units}
+
+
+def standard_states(plan: Path, folder: Path) -> dict[str, str]:
+    """Return the same states with the standard library alone.
+
+    Parameters
+    ----------
+    plan : pathlib.Path
+        The document of the plan.
+    folder : pathlib.Path
+        The folder of complete results in which every block was scored or stands with its reason.
+
+    Returns
+    -------
+    dict
+        The state by the name of the block.
+    """
+    planned, found = (json.loads(one.read_bytes()) for one in (plan, folder / "cohort.json"))
+    meaning = {one["reason"]: one["state"] for one in planned["exclusions"]}
+    return {
+        f"{epoch['epoch_id']}/{name}": meaning.get(block["excluded_for"], "scored")
+        for epoch, listed in zip(planned["epochs"], found["epochs"], strict=True)
+        for name, block in zip(epoch["block_ids"], listed["blocks"], strict=True)
+    }
+
+
 def frame(folder: Path, documents: int) -> tuple[Path, str]:
     """Write a frame with the documents of its plan, the same on every machine.
 
@@ -279,13 +357,27 @@ def operations(folder: Path) -> list[Operation]:
                 name for name, digest, data in found if hashlib.sha256(data).hexdigest() == digest
             )
 
-        scored = canonical_bytes(cohort(epochs))
+        results = cohort(epochs)
+        scored = canonical_bytes(results)
+        held = place / "results"
+        held.mkdir()
+        (held / "cohort.json").write_bytes(scored)
+        frozen = place / "plan.json"
+        frozen.write_bytes(canonical_bytes(frozen_plan(results)))
+        study = ImprovementStudy(frozen.read_bytes())
+        study_bytes = len(scored) + frozen.stat().st_size
 
         def means(data: bytes = scored) -> object:
             return package_means(data)
 
         def means_standard(data: bytes = scored) -> object:
             return standard_means(data)
+
+        def ask(study: ImprovementStudy = study, held: Path = held) -> object:
+            return package_states(study, held)
+
+        def ask_standard(frozen: Path = frozen, held: Path = held) -> object:
+            return standard_states(frozen, held)
 
         rows += [
             Operation("read", "package", len(data), read),
@@ -296,6 +388,8 @@ def operations(folder: Path) -> list[Operation]:
             Operation("check", "standard library", frame_bytes, check_standard),
             Operation("score", "package", len(scored), means),
             Operation("score", "standard library", len(scored), means_standard),
+            Operation("ask", "package", study_bytes, ask),
+            Operation("ask", "standard library", study_bytes, ask_standard),
         ]
     alone = folder / "step"
     alone.mkdir()

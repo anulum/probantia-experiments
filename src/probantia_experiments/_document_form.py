@@ -20,7 +20,7 @@ from fractions import Fraction
 from probantia_experiments._strict_json import JsonValue
 from probantia_experiments.refusal import DocumentError
 
-_HEX64 = re.compile(r"[0-9a-f]{64}")
+DIGEST = re.compile(r"[0-9a-f]{64}")
 
 
 class Members:
@@ -62,7 +62,7 @@ class Members:
 
     def digest(self, name: str) -> str:
         """Return a SHA-256 in lowercase hexadecimal."""
-        return self.matching(name, _HEX64)
+        return self.matching(name, DIGEST)
 
     def number(self, name: str, pattern: re.Pattern[str]) -> Fraction:
         """Return the exact number that a decimal text of the given form states."""
@@ -95,9 +95,9 @@ class Members:
 
     def names(self, name: str, pattern: re.Pattern[str], maximum: int) -> tuple[str, ...]:
         """Return an array of different names in the order received."""
-        found = [matching(*item, pattern) for item in self.array(name, maximum)]
+        found = tuple(matching(*item, pattern) for item in self.array(name, maximum))
         once(found, f"{self._where}.{name}")
-        return tuple(found)
+        return found
 
     def maybe[T](self, name: str, read: Callable[[JsonValue, str], T]) -> T | None:
         """Return ``None`` for a null member and what the reader makes of any other."""
@@ -114,7 +114,7 @@ def matching(value: JsonValue, where: str, pattern: re.Pattern[str]) -> str:
     return value
 
 
-def once(names: list[str], where: str) -> None:
+def once(names: tuple[str, ...], where: str) -> None:
     """Refuse a list that gives one name twice."""
     if len(set(names)) != len(names):
         raise DocumentError("duplicate_name", f"{where} repeats a name")

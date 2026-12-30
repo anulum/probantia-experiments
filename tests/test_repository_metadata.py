@@ -33,6 +33,7 @@ from check_repository_metadata import (
     repository_schema,
     validate_repository_metadata,
 )
+from declared_dependencies import DECLARED
 from documentation_policy import CONCEPT_DOI as DOCUMENTED_DOI
 from probantia_experiments import __version__, describe
 from probantia_experiments.common.launch import start
@@ -40,6 +41,8 @@ from probantia_experiments.common.refusal import RefusalCode as HarnessCode
 from probantia_experiments.describe import CONCEPT_DOI, DISTRIBUTION, REPOSITORY
 from probantia_experiments.improvement import DifferenceCode
 from probantia_experiments.refusal import RefusalCode as DocumentCode
+from probantia_experiments.study import ImprovementStudy, scorer_sha256
+from study_documents import plan
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tools" / "check_repository_metadata.py"
@@ -499,7 +502,7 @@ def test_codemeta_must_be_the_selection_from_its_inputs(candidate: Path) -> None
         ('["x"]', "runtime_dependencies_not_described"),
         ('["example-needed>=1"]', "runtime_dependencies_not_in_the_descriptor"),
     ):
-        pyproject.write_text(text.replace("dependencies = []", f"dependencies = {declared}"))
+        pyproject.write_text(text.replace(DECLARED, f"dependencies = {declared}"))
         assert _api_report(candidate, 2)["reasons"] == [{"path": "pyproject.toml", "code": code}]
 
 
@@ -556,10 +559,23 @@ def test_the_improvement_reference_names_every_outcome_difference_and_refusal() 
     assert _first_column(page, "Outcome") == primary["properties"]["precedence"]["const"]
     assert _first_column(page, "Code") == list(_words(DifferenceCode))
     refusals = {code for part in get_args(DocumentCode.__value__) for code in _words(part)}
-    # Only a value that is no JSON has this code, and every value here comes out of a document.
-    refusals.remove("unsupported_value")
+    # Only a value that is no JSON has the first code, and every value here comes out of a document.
+    # Only the plan of a study has the second.
+    refusals -= {"unsupported_value", "another_scorer"}
     command = {"file_unavailable", "invalid_arguments"}
     assert _first_column(page, "Code in the report") == sorted(refusals | command)
+
+
+def test_the_study_reference_names_every_ground_state_and_member() -> None:
+    """Keep the tables of the study reference equal to the answers and the plan of a study."""
+    page = (ROOT / "docs" / "api" / "study.md").read_text(encoding="utf-8")
+    document = plan(scorer_sha256())
+    study = ImprovementStudy(json.dumps(document).encode())
+    assert _first_column(page, "Ground") == list(study.declaration.refusal_grounds)
+    assert "`another_scorer`" in page
+    _, table = page.split("| Member | Content |\n", 1)
+    members = re.findall(r"`(\w+)`", re.sub(r"(?m)^(\|[^|]*\|).*$", r"\1", table.split("\n\n")[0]))
+    assert members == [*document]
 
 
 def _first_column(page: str, title: str) -> list[str]:

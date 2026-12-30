@@ -36,16 +36,18 @@ DISTRIBUTION = "probantia-experiments"
 #: The concept DOI of the repository's Zenodo archive; it resolves to the newest archived release.
 CONCEPT_DOI = "10.5281/zenodo.24905898"
 #: The implemented capabilities and the schemas they own; a descriptor that names others is refused.
-CAPABILITIES = ("experiment-harness", "improvement-score")
+CAPABILITIES = ("experiment-harness", "improvement-score", "improvement-study")
 QUALIFIED_SCHEMA_IDS = (
     "probantia_experiments.improvement_cohort.v1",
+    "probantia_experiments.improvement_plan.v1",
     "probantia_experiments.improvement_score.v1",
 )
 MATURITY = "computational_prototype"
 MAX_DESCRIPTOR_BYTES = 65_536
 STATEMENT = (
-    "Prototype: this package runs the steps of an experiment under one frozen frame and scores "
-    "paired improvements by a frozen rule. It holds no experiment and makes no claim."
+    "Prototype: this package runs the steps of an experiment under one frozen frame, scores paired "
+    "improvements by a frozen rule and holds their results against a frozen plan. It holds no "
+    "experiment and makes no claim."
 )
 _USAGE = (
     "usage: probantia-experiments describe\n"
@@ -106,7 +108,7 @@ def describe(data: bytes) -> dict[str, JsonValue]:
     >>> from importlib import resources
     >>> packaged = resources.files("probantia_experiments").joinpath("descriptor.json").read_bytes()
     >>> describe(packaged)["capabilities"]
-    ['experiment-harness', 'improvement-score']
+    ['experiment-harness', 'improvement-score', 'improvement-study']
     >>> describe(b"[]")
     Traceback (most recent call last):
     ...

@@ -20,11 +20,11 @@ def repository : String := "PROBANTIA-EXPERIMENTS"
 def maturity : String := "computational_prototype"
 
 /-- The implemented capabilities. -/
-def capabilities : List String := ["experiment-harness", "improvement-score"]
+def capabilities : List String := ["experiment-harness", "improvement-score", "improvement-study"]
 
 /-- The schemas that these capabilities own. -/
 def qualified : List String := ["probantia_experiments.improvement_cohort.v1",
-  "probantia_experiments.improvement_score.v1"]
+  "probantia_experiments.improvement_plan.v1", "probantia_experiments.improvement_score.v1"]
 
 /-- What the report says about the repository. -/
 structure Report where

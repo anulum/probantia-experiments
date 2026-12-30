@@ -25,7 +25,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/probantia-experiments/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/probantia-experiments)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24905898.svg)](https://doi.org/10.5281/zenodo.24905898)
 
-Probantia Experiments holds an experiment to the plan that was frozen before it ran. Today it has two parts. The harness runs the steps of an experiment under one frozen frame. The first scorer decides whether one model improves on three alternatives, with whole epochs as the unit of inference, and states every number that the decision rests on.
+Probantia Experiments holds an experiment to the plan that was frozen before it ran. Today it has three parts. The harness runs the steps of an experiment under one frozen frame. The first scorer decides whether one model improves on three alternatives, with whole epochs as the unit of inference, and states every number that the decision rests on. The study holds the results behind such a score against the plan and accounts for every planned block.
 
 When finished, Probantia Experiments will hold the Discovery side of each experiment: the adapters through which the discovery cycle inspects an experiment's inputs and outputs, without ever owning the domain model or its oracle. It will cover:
 
@@ -36,15 +36,15 @@ When finished, Probantia Experiments will hold the Discovery side of each experi
 
 Probantia Experiments is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the package `probantia-experiments`, a prototype of the harness that every experiment will run in and of a first scorer, with a command that scores a paired improvement over three alternatives, checks such a score and prints the declared state of the project, and the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the package `probantia-experiments`, a prototype of the harness that every experiment will run in and of a first scorer, with a command that scores a paired improvement over three alternatives, checks such a score, holds results against a frozen plan and prints the declared state of the project, and the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-There is no inspect or challenge command, no experiment adapter, no planted challenge set and no scorer that writes the benchmark format.
+There is no inspect or challenge command, no adapter of a named experiment, no planted challenge set and no scorer that writes the benchmark format.
 
 **What does not exist yet:**
 
-- an experiment adapter or inspector;
+- the adapter of a named experiment, or an inspector;
 - a planted challenge set;
-- a record of an enrolment; a cohort can only name one by its digest;
+- a record of an enrolment; a cohort and a plan can only name one by its digest;
 - a scorer that writes the benchmark format.
 
 ## Run a step under a frozen frame
@@ -70,20 +70,35 @@ The score has one of six outcomes, in a fixed order: `incomplete_enrolment`, `in
 
 The scorer reads values that were already averaged per arm. A confirmed score is the right computation from them; it does not prove that the paired measurements really were paired, or that the epochs are independent. The cohorts in the tests and on the pages are synthetic. The [reference](docs/api/improvement.md) defines every number and lists what a score does not show; the [tutorial](docs/tutorials/first-score.md) scores a small cohort step by step.
 
+## Hold results against a frozen plan
+
+Before a study runs, its plan states the rule, every planned block, every reason for which a block may be left out, and the scorer by its digest. Afterwards the results are held against it:
+
+```text
+probantia-experiments study declare plan.json
+probantia-experiments study ask plan.json results
+probantia-experiments study compare plan.json first second
+```
+
+`ask` refuses results that depart from the plan, on the first of a closed list of grounds, for example a block that is missing without a word or a rule that became easier. For results that hold it names the state of every planned block and the outcome of the score. `compare` says whether a repetition came to the same decisions.
+
+The study answers through the adapter protocol of Probantia Admission, so a package that holds a frozen plan can offer its study to a discovery loop by an entry point. An accepted result follows the plan; it does not show that the plan is older than the values. The [reference](docs/api/study.md) lists every ground and every limit, and the [tutorial](docs/tutorials/first-study.md) goes through a small study.
+
 ## Boundary
 
-**What this project owns.** The first two records exist; the other four are planned.
+**What this project owns.** The first three records exist; the other four are planned.
 
 | Record | Scope |
 |---|---|
 | Improvement cohort | The frozen rule of a paired comparison and its epochs, blocks and values |
+| Improvement plan | What is frozen before a study: the rule, the scorer, the planned blocks and the reasons for leaving one out |
 | Improvement score | The outcome of a cohort with its bounds, conditions, denominators and secondary estimates |
 | Adapter declaration | Which experiment an adapter serves, the protocol version and the pinned domain distribution it reads |
 | Inspection report | What an inspector checked, against which bound parameters, and every refusal |
 | Planted challenge set | Challenges committed before a cycle, realised only by a separate actor |
 | Scorer projection | A forecast score projected into the benchmark format, with its numeric environment |
 
-**Static imports allowed by the design, none of them made yet:** only Probantia Admission and Congruentia Benchmark. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
+**Static imports allowed by the design:** only Probantia Admission, whose adapter protocol the study answers, and Congruentia Benchmark, which nothing imports yet. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
 
 **Records read without importing their code:**
 
@@ -109,7 +124,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with two implemented capabilities, the experiment harness and the improvement score, and an empty claim inventory.
+Metadata declares computational-prototype maturity with three implemented capabilities, the experiment harness, the improvement score and the improvement study, and an empty claim inventory.
 
 - Use the exact environment in [Contributing](CONTRIBUTING.md).
 - Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.
@@ -119,11 +134,11 @@ Metadata declares computational-prototype maturity with two implemented capabili
 
 Every score names the environment that computed it, and its numbers do not depend on that environment, so a replay on another platform gives the same score. When finished, every inspection will bind the oracle edition's parameters by digest.
 
-The schemas `probantia_experiments.improvement_cohort.v1` and `probantia_experiments.improvement_score.v1` are implemented as prototypes. None of the other four record schemas is registered or qualified here.
+The schemas `probantia_experiments.improvement_cohort.v1`, `probantia_experiments.improvement_plan.v1` and `probantia_experiments.improvement_score.v1` are implemented as prototypes. None of the other four record schemas is registered or qualified here.
 
 ## Documentation and support
 
-The [documentation](https://anulum.github.io/probantia-experiments/) has three tutorials, the command reference and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
+The [documentation](https://anulum.github.io/probantia-experiments/) has four tutorials, the command reference and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
 

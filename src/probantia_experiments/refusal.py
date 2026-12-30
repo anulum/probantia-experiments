@@ -22,6 +22,7 @@ __all__ = ["DocumentError"]
 type RefusalCode = (
     StrictJsonCode
     | Literal[
+        "another_scorer",
         "duplicate_name",
         "invalid_value",
         "missing_field",

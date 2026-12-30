@@ -11,7 +11,8 @@
       "report": {
         "capabilities": [
           "experiment-harness",
-          "improvement-score"
+          "improvement-score",
+          "improvement-study"
         ],
         "claims": [],
         "evidence_maturity": "computational_prototype",
@@ -179,6 +180,69 @@
       "exit": 4,
       "files": {},
       "name": "improvement-arguments",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "study",
+        "scorer"
+      ],
+      "exit": 0,
+      "files": {},
+      "name": "study-scorer",
+      "report": {
+        "status": "stated"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "study",
+        "declare",
+        "plan.json"
+      ],
+      "exit": 2,
+      "files": {
+        "plan.json": "{\"schema_id\": \"probantia_experiments.improvement_plan.v1\", \"name\": \"synthetic-study\", \"earlier_freeze_sha256s\": [\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"], \"registration_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\", \"planning_sha256\": \"2222222222222222222222222222222222222222222222222222222222222222\", \"scorer_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"rule\": {\"unit\": \"bits_per_question\", \"margin\": \"0.03\", \"alpha\": \"0.05\", \"interval_level\": \"0.95\", \"maximum_width\": \"0.2\", \"minimum_epochs\": 3, \"minimum_eligible_blocks\": 2, \"alternatives\": [\"constant\", \"trend\", \"last_value\"], \"arms\": [\"short\", \"long\"]}, \"epochs\": [{\"epoch_id\": \"epoch-1\", \"block_ids\": [\"block-1\", \"block-2\", \"block-3\"]}, {\"epoch_id\": \"epoch-2\", \"block_ids\": [\"block-1\", \"block-2\", \"block-3\"]}, {\"epoch_id\": \"epoch-3\", \"block_ids\": [\"block-1\", \"block-2\", \"block-3\"]}, {\"epoch_id\": \"epoch-4\", \"block_ids\": [\"block-1\", \"block-2\"]}], \"exclusions\": [{\"reason\": \"reading_failed\", \"state\": \"missing\"}, {\"reason\": \"no_forecast\", \"state\": \"abstained\"}, {\"reason\": \"warming_up\", \"state\": \"excluded\"}]}"
+      },
+      "name": "study-another-scorer",
+      "report": {
+        "code": "another_scorer",
+        "file": "PLAN",
+        "status": "refused"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "study",
+        "ask",
+        "plan.json",
+        "results"
+      ],
+      "exit": 3,
+      "files": {},
+      "name": "study-missing-plan",
+      "report": {
+        "code": "file_unavailable",
+        "file": "PLAN",
+        "status": "unavailable"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "study",
+        "compare",
+        "plan.json"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "study-arguments",
       "report": {
         "code": "invalid_arguments",
         "status": "invalid_invocation"

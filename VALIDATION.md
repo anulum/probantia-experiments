@@ -16,7 +16,7 @@ This checkout's repository foundation is under qualification. Another repository
 
 - any adapter schema;
 - any inspector or challenge;
-- the experiment harness and the improvement score, beyond what their sections state;
+- the experiment harness, the improvement score and the improvement study, beyond what their sections state;
 - any experiment.
 
 ## Experiment harness
@@ -54,6 +54,23 @@ The second implemented capability is the score of a paired improvement over thre
 - every altered place of a recorded score is named with its meaning.
 
 **Limits.** All cohorts of the tests are synthetic; no real experiment has been scored. The scorer reads values that were already averaged per arm. A confirmed score is the right computation from its document. Averaged values establish neither the pairing of the measurements nor the independence of the epochs; both are taken as stated. A score also does not show that the values, the exclusions or the time of the registration are as stated, or that the means of the epochs are close enough to a normal distribution for the bound to hold at its level. The reference page, `docs/api/improvement.md`, lists what a score does not show.
+
+## Improvement study
+
+The third implemented capability is the study that holds results against a frozen plan, `probantia_experiments.study`, run as `probantia-experiments study scorer|declare|ask|compare` through the command module.
+
+**What its tests establish** (`tests/test_study.py`, `tests/test_study_command.py`, `tests/test_study_plan.py`, `tests/test_study_properties.py`):
+
+- results that depart from the plan are refused on each ground of the closed list, and of any two grounds the first in the list is named;
+- every planned block has a state, and a reason unless it was scored; over generated plans and results the number of scored blocks is that of the score, and the outcome is the outcome of the score;
+- over generated plans, results in which one planned block is not listed, or one more is, are refused;
+- a recorded score is accepted only when it is the score of the cohort beside it;
+- a plan that was frozen with another scorer is refused, and the digest of the scorer changes with every source file of the package and with nothing else;
+- two results agree when the states and the decisions are the same, whatever the other numbers are, and refused results are never compared;
+- the check of the adapter protocol finds no fault in the answers about sound and refused results;
+- the reader of the plan and the hosted JSON Schema give one answer to each listed fault, except for the rules that the schema's description leaves to the reader.
+
+**Limits.** Every plan and every result of the tests is synthetic; no study has run. A study compares two documents. It does not show that the plan is older than the values, that the stated reasons are true, that the installed source files are the ones that ran, or anything that a score does not show. The reference page, `docs/api/study.md`, lists the limits.
 
 ## Maintained scope
 

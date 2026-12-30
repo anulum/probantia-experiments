@@ -30,13 +30,14 @@ The experiment harness starts programs that the experiment names.
 
 ## Received documents
 
-The improvement score reads documents that another party may have written.
+The improvement score and the study read documents that another party may have written.
 
-- **Bounded reading.** A document is a regular file with one name and at most 16 MiB. A link, a pipe, a socket, a device and a file with a second name are refused. A cohort has at most 1000 epochs with at most 1000 blocks each and 64 arms.
+- **Bounded reading.** A document is a regular file with one name and at most 16 MiB. A link, a pipe, a socket, a device and a file with a second name are refused. A cohort has at most 1000 epochs with at most 1000 blocks each and 64 arms, and the plan of a study at most 20 000 blocks.
 - **Closed form.** A member that is missing, unknown or of another form is refused with a closed code. The detail names the place and never repeats the content.
 - **No silent rounding.** Decimal numbers travel as text and are taken exactly. A binary fraction, `NaN` and an infinity are refused.
 - **Nothing is written.** The command reads the named files and prints one report. It opens no connection and runs nothing that a document names.
 - **What a document says about itself is not trusted.** A recorded score is confirmed only when it is computed again from its cohort. The digests of a registration and of a planning record are carried along; nothing here looks them up.
+- **Results cannot change their plan.** A study takes the rule, the scorer, the blocks and the reasons for leaving one out from the plan alone and refuses results that state anything else. It cannot see when the plan was written, or whether a stated reason is true.
 
 ## Future domain inputs
 

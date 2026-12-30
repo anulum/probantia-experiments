@@ -50,6 +50,29 @@
         "probantia_experiments.improvement_cohort.v1",
         "probantia_experiments.improvement_score.v1"
       ]
+    },
+    {
+      "capability_id": "improvement-study",
+      "evidence": {
+        "coverage_scope": "src/probantia_experiments",
+        "test_modules": [
+          "tests/test_study.py",
+          "tests/test_study_command.py",
+          "tests/test_study_plan.py",
+          "tests/test_study_properties.py"
+        ],
+        "validation_anchor": "improvement-study"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_experiments.study",
+      "public_entry_points": [
+        "ImprovementStudy",
+        "main",
+        "scorer_sha256"
+      ],
+      "schema_ids_qualified": [
+        "probantia_experiments.improvement_plan.v1"
+      ]
     }
   ],
   "claims": [],
@@ -57,11 +80,12 @@
   "lifecycle": "release_or_deployment",
   "qualified_owned_schema_ids": [
     "probantia_experiments.improvement_cohort.v1",
+    "probantia_experiments.improvement_plan.v1",
     "probantia_experiments.improvement_score.v1"
   ],
   "repository_name": "PROBANTIA-EXPERIMENTS",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "82224e27e1aa7aa75ed951ba10a8009c91fc38c8c316175d6326c13c4731d844"
+    "sha256": "f58f04cce98ebcc99f0d938aff161b351e9ae4d0a28b28c3927eaede1deeaf23"
   }
 }

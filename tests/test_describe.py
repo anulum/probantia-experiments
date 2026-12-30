@@ -35,19 +35,25 @@ def _descriptor(**change: object) -> bytes:
 
 
 def test_the_description_names_the_capability_and_claims_nothing() -> None:
-    """Describe the declared state with both capabilities, their schemas and no claim."""
+    """Describe the declared state with every capability, their schemas and no claim."""
     report = describe.describe(PACKAGED.read_bytes())
     assert report["repository"] == "PROBANTIA-EXPERIMENTS"
     assert report["evidence_maturity"] == "computational_prototype"
-    assert report["capabilities"] == ["experiment-harness", "improvement-score"]
+    assert report["capabilities"] == [
+        "experiment-harness",
+        "improvement-score",
+        "improvement-study",
+    ]
     assert report["claims"] == []
     assert report["qualified_owned_schema_ids"] == [
         "probantia_experiments.improvement_cohort.v1",
+        "probantia_experiments.improvement_plan.v1",
         "probantia_experiments.improvement_score.v1",
     ]
     assert report["planned_owned_schema_ids"] == [
         "probantia_experiments.adapter_declaration.v1",
         "probantia_experiments.improvement_cohort.v1",
+        "probantia_experiments.improvement_plan.v1",
         "probantia_experiments.improvement_score.v1",
         "probantia_experiments.inspection_report.v1",
         "probantia_experiments.planted_challenge_set.v1",
@@ -78,13 +84,14 @@ def test_a_descriptor_that_is_not_one_strict_object_is_refused(data: bytes) -> N
         {"evidence_maturity": "architecture_only"},
         {"capabilities": []},
         {"capabilities": None},
-        {"capabilities": ["experiment-harness", "improvement-score"]},
+        {"capabilities": ["experiment-harness", "improvement-score", "improvement-study"]},
         {"capabilities": [{"capability_id": "x"}]},
         {"capabilities": [{"capability_id": "experiment-harness"}]},
         {
             "capabilities": [
                 {"capability_id": "improvement-score"},
                 {"capability_id": "experiment-harness"},
+                {"capability_id": "improvement-study"},
             ]
         },
         {"qualified_owned_schema_ids": []},
