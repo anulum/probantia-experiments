@@ -11,6 +11,7 @@
 - [Describe reference](api/describe/)
 - [Harness reference](api/harness/)
 - [Improvement reference](api/improvement/)
+- [What is proved](proofs/)
 - [Tutorial](tutorials/first-report/)
 - [Tutorial of a first step](tutorials/first-step/)
 - [Tutorial of a first score](tutorials/first-score/)
