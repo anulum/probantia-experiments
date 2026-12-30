@@ -117,7 +117,7 @@ _USAGE = (
 )
 
 
-def _sources(folder: Traversable, place: str = "") -> Iterator[tuple[str, JsonValue]]:
+def _sources(folder: Traversable | Path, place: str = "") -> Iterator[tuple[str, JsonValue]]:
     for entry in folder.iterdir():
         if entry.is_dir():
             yield from _sources(entry, f"{place}{entry.name}/")
