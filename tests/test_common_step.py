@@ -381,8 +381,6 @@ def test_nothing_runs_when_a_run_is_refused(
     ("kernel", "network", "outcome"),
     [
         ("usual", False, "exited 0"),
-        ("other-machine", False, "isolation_not_available"),
-        ("other-machine", True, "isolation_not_available"),
         ("no-namespaces", False, "isolation_not_available"),
         ("no-namespaces", True, "isolation_not_available"),
         ("idle-namespaces", False, "network_not_isolated"),
@@ -401,6 +399,22 @@ def test_an_isolation_that_is_not_in_force_is_refused(
     path, pin = seal(tmp_path, network=network)
     assert answer(kernel, "run", path, pin, tmp_path, *TOUCH) == (0, outcome)
     assert (tmp_path / "ran").exists() is outcome.startswith("exited")
+
+
+@pytest.mark.parametrize("network", [False, True])
+@pytest.mark.parametrize("kernel", ["other-machine", "keeps-its-name"])
+def test_a_machine_is_known_by_the_name_that_the_kernel_gives(
+    tmp_path: Path, kernel: str, network: bool
+) -> None:
+    """Refuse a machine of another name, and run where the kernel keeps the usual one."""
+    usual = os.uname().machine
+    known = answer(kernel, "machine") == (0, usual)
+    # Only an ARM processor may keep its name when it is asked for the other one.
+    assert not known or kernel == "keeps-its-name" or usual == "aarch64"
+    path, pin = seal(tmp_path, network=network)
+    outcome = "exited 0" if known else "isolation_not_available"
+    assert answer(kernel, "run", path, pin, tmp_path, *TOUCH) == (0, outcome)
+    assert (tmp_path / "ran").exists() is known
 
 
 def test_a_step_cannot_run_a_step_without_a_network(tmp_path: Path) -> None:

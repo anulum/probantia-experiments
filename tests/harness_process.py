@@ -34,13 +34,16 @@ from probantia_experiments.common.refusal import HarnessRefusal
 ROOT = Path(__file__).resolve().parents[1]
 #: By machine: the number in the audit interface and those of the calls below.
 NUMBERS = {
-    "x86_64": (0xC000003E, {"connect": [42], "unshare": [272], "prctl": [157], "fsync": [74], "link": [86, 265], "unlink": [87, 263]}),
-    "aarch64": (0xC00000B7, {"connect": [203], "unshare": [97], "prctl": [167], "fsync": [82], "link": [37], "unlink": [35]}),
+    "x86_64": (0xC000003E, {"connect": [42], "unshare": [272], "prctl": [157], "fsync": [74], "link": [86, 265], "unlink": [87, 263], "personality": [135]}),
+    "aarch64": (0xC00000B7, {"connect": [203], "unshare": [97], "prctl": [167], "fsync": [82], "link": [37], "unlink": [35], "personality": [92]}),
 }  # fmt: skip
 ALLOW, ANSWER, END = 0x7FFF0000, 0x00050000, 0x80000000
 #: What the kernel does: the call, its first argument when only that one is meant, and the answer.
 KERNELS = {
     "usual": None,
+    "other-machine": None,
+    # As the kernel of an ARM processor that runs no 32-bit programs, on every machine.
+    "keeps-its-name": ("personality", None, ANSWER | errno.EINVAL),
     "no-namespaces": ("unshare", None, ANSWER | errno.EPERM),
     "idle-namespaces": ("unshare", None, ANSWER),
     "idle-filter": ("prctl", 22, ANSWER),
@@ -83,6 +86,8 @@ def perform(action: str, *arguments: str) -> str:
         folder, frame, pin = arguments
         release_secret(Path(folder), Path(frame), pin)
         return "released"
+    if action == "machine":
+        return os.uname().machine
     frame, pin, folder, *command = arguments
     report = run_step(Path(frame), pin, command, folder=Path(folder), limits=Limits(120, 1 << 20))
     return f"{report.ending} {report.code}"
@@ -148,10 +153,11 @@ def measure_children(folder: Path) -> dict[str, str]:
 def main() -> None:
     """Choose the kernel, act and print the answer or the code of the refusal."""
     kernel, *arguments = sys.argv[1:]
-    if kernel == "other-machine":
-        ctypes.CDLL(None).personality(8)
-    elif (rule := KERNELS[kernel]) is not None:
+    if (rule := KERNELS[kernel]) is not None:
         install(*rule)
+    if kernel in ("other-machine", "keeps-its-name"):
+        # Ask for the name that a 32-bit program sees. A refusal leaves the name as it is.
+        ctypes.CDLL(None).personality(8)
     signal.signal(signal.SIGINT, signal.default_int_handler)
     try:
         print(perform(*arguments))
