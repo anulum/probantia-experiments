@@ -1,0 +1,2220 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A frozen-rule score of paired improvements, and the design of experiment adapters, inspectors and planted challenges">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia-experiments/0.0/api/study/">
+      
+      
+        <link rel="prev" href="../improvement/">
+      
+      
+        <link rel="next" href="../../proofs/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Study reference - Probantia Experiments</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#improvement-study" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia Experiments" class="md-header__button md-logo" aria-label="Probantia Experiments" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia Experiments
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Study reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia Experiments" class="md-nav__button md-logo" aria-label="Probantia Experiments" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia Experiments
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../improvement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Improvement reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-scorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The scorer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-became-of-every-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What became of every block
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparing-two-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing two results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#offering-a-study-to-others" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offering a study to others
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-study-does-not-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a study does not show
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        study
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.study.ImprovementStudy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ImprovementStudy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ImprovementStudy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.study.ImprovementStudy.declaration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        declaration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.study.ImprovementStudy.compare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.study.ImprovementStudy.inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inspect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.study.ImprovementStudy.outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        outcome
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.study.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.study.scorer_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scorer_sha256
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proofs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is proved
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-scorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The scorer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-became-of-every-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What became of every block
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparing-two-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing two results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#offering-a-study-to-others" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offering a study to others
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exit codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-study-does-not-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a study does not show
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        study
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.study.ImprovementStudy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ImprovementStudy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ImprovementStudy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.study.ImprovementStudy.declaration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        declaration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.study.ImprovementStudy.compare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.study.ImprovementStudy.inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inspect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probantia_experiments.study.ImprovementStudy.outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        outcome
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.study.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia_experiments.study.scorer_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scorer_sha256
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA-EXPERIMENTS — study reference
+-->
+
+<h1 id="improvement-study">Improvement study</h1>
+<p>The <a href="../improvement/">improvement score</a> takes three things as stated: that its rule was fixed before the values were known, that every enrolled epoch is listed, and why a block was left out. A study holds the results behind a score against a plan that was frozen before them. It refuses results that depart from the plan and lets the score decide about the others.</p>
+<pre><code class="language-text">probantia-experiments study scorer
+probantia-experiments study declare PLAN
+probantia-experiments study ask PLAN FOLDER
+probantia-experiments study compare PLAN FIRST SECOND
+</code></pre>
+<p><code>scorer</code> prints the digest of the installed scorer, which a plan has to name. <code>declare</code> checks a plan and prints what the study says about itself. <code>ask</code> says whether results hold against the plan, what became of every planned block and which outcome the results have. <code>compare</code> says whether second results agree with the first. The <a href="../../tutorials/first-study/">tutorial</a> goes through all four. All plans and results on these pages and in the tests are synthetic; no study has run.</p>
+<p>The answers are those of the adapter protocol of Probantia Admission. Whoever asks through that protocol needs to know nothing about blocks, epochs or scores.</p>
+<h2 id="the-plan">The plan</h2>
+<p>The plan is strict JSON of at most 16 MiB in the closed form of the schema <code>probantia_experiments.improvement_plan.v1</code>, which the package ships as <code>schemas/improvement_plan.v1.schema.json</code>. It is written and frozen before the first value is known.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_id</code></td>
+<td><code>probantia_experiments.improvement_plan.v1</code>.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>The name of the study: at most 64 letters, digits, points, underscores and hyphens, the first a letter or a digit.</td>
+</tr>
+<tr>
+<td><code>earlier_freeze_sha256s</code></td>
+<td>The digests of up to 64 earlier freezes of the same study, in their order. The list may be empty.</td>
+</tr>
+<tr>
+<td><code>registration_sha256</code>, <code>planning_sha256</code></td>
+<td>The digests of the study's registration and of its planning record. The results have to state the same two.</td>
+</tr>
+<tr>
+<td><code>scorer_sha256</code></td>
+<td>The digest of the scorer that will decide, as <code>study scorer</code> prints it.</td>
+</tr>
+<tr>
+<td><code>rule</code></td>
+<td>The rule of the decision, in the same form as in the <a href="../improvement/#the-cohort-document">cohort document</a>.</td>
+</tr>
+<tr>
+<td><code>epochs</code></td>
+<td>At most 1000 planned epochs in their order, each with an <code>epoch_id</code> and the names of at most 1000 blocks in <code>block_ids</code>. A plan has at most 20 000 blocks.</td>
+</tr>
+<tr>
+<td><code>exclusions</code></td>
+<td>Up to 64 reasons for which a block may be left out, each a <code>reason</code> of one word with the <code>state</code> that a block left out for it has.</td>
+</tr>
+</tbody>
+</table>
+<p>The state of a reason is <code>missing</code> when the block was not observed, <code>abstained</code> when it was observed and the model gave no forecast, and <code>excluded</code> when it was observed and the plan leaves it out, for example because it only warms something up. Results that leave a block out for a reason that is not in the plan are refused.</p>
+<p>A plan that cannot succeed is refused before the study runs: at least <code>minimum_epochs</code> of its epochs need <code>minimum_eligible_blocks</code> planned blocks.</p>
+<h2 id="the-scorer">The scorer</h2>
+<p>A plan names the scorer by one digest, and a study with another scorer than the installed one is refused with the code <code>another_scorer</code>. The digest is the SHA-256 of the canonical JSON object that gives every Python source file of this package by its path and the SHA-256 of its bytes. It covers the whole package, so nobody has to judge which file has a part in a result.</p>
+<p>The price is that a plan belongs to one release. After an upgrade the old release has to be installed to ask an old study again.</p>
+<p>A discovery loop cannot ask a study whose plan names another scorer, and reports it as faulty. <code>study declare</code> with that plan gives the reason.</p>
+<h2 id="the-results">The results</h2>
+<p>The results are a folder with the file <code>cohort.json</code>, the <a href="../improvement/#the-cohort-document">cohort document</a> that the score reads. Where somebody has already scored it, the folder also has <code>score.json</code>, the output of <code>probantia-experiments improvement score</code>. It has no other file.</p>
+<p>The cohort lists the planned epochs in their order, and every planned block of a listed epoch stands there with its values or with its reason. An epoch that gave nothing lists all its blocks with the reason. Only a cohort that states <code>enrolment_complete: false</code> may leave whole epochs out; its outcome is <code>incomplete_enrolment</code>.</p>
+<p>Results that depart from the plan are refused. The first ground of this list that applies is the one that is named:</p>
+<table>
+<thead>
+<tr>
+<th>Ground</th>
+<th>Applies when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cohort_missing</code></td>
+<td>The folder has no <code>cohort.json</code>.</td>
+</tr>
+<tr>
+<td><code>unknown_file</code></td>
+<td>The folder has a file that is neither of the two.</td>
+</tr>
+<tr>
+<td><code>cohort_refused</code></td>
+<td>The cohort document breaks its own form.</td>
+</tr>
+<tr>
+<td><code>another_registration</code></td>
+<td>The cohort names another registration or another planning record.</td>
+</tr>
+<tr>
+<td><code>another_rule</code></td>
+<td>The rule is not the one of the plan, in any member or in the way a number is written.</td>
+</tr>
+<tr>
+<td><code>unplanned_unit</code></td>
+<td>An epoch or a block is listed that the plan does not know.</td>
+</tr>
+<tr>
+<td><code>unaccounted_unit</code></td>
+<td>A planned block of a listed epoch is missing without a word.</td>
+</tr>
+<tr>
+<td><code>another_order</code></td>
+<td>The epochs or the blocks of an epoch stand in another order than in the plan.</td>
+</tr>
+<tr>
+<td><code>misstated_enrolment</code></td>
+<td><code>enrolment_complete</code> does not say whether every planned epoch is listed.</td>
+</tr>
+<tr>
+<td><code>unknown_exclusion</code></td>
+<td>A block was left out for a reason that the plan does not have.</td>
+</tr>
+<tr>
+<td><code>another_score</code></td>
+<td><code>score.json</code> is not the score of the cohort.</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing is said about the blocks or the outcome of refused results.</p>
+<h2 id="what-became-of-every-block">What became of every block</h2>
+<p>For results that hold, the study names every planned block as <code>epoch/block</code> with its state:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Reason that stands with it</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scored</code></td>
+<td>none</td>
+<td>The block has a part in the score.</td>
+</tr>
+<tr>
+<td><code>missing</code>, <code>abstained</code>, <code>excluded</code></td>
+<td>the word from the cohort</td>
+<td>The block was left out for a reason of the plan, which gives the state.</td>
+</tr>
+<tr>
+<td><code>excluded</code></td>
+<td>the epoch has fewer eligible blocks than the rule needs</td>
+<td>The block has values, but its epoch does not count.</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>the cohort does not list the epoch</td>
+<td>The cohort says that it is not complete.</td>
+</tr>
+</tbody>
+</table>
+<p>The outcome is one of the <a href="../improvement/#the-outcome">six outcomes</a> of the score. With it stands the number of scored blocks whose mean over the arms is exactly zero for every alternative: blocks on which the model improved on nothing and was worse than nothing. The results are accepted whatever their outcome is; <code>ask</code> exits with 0 for each of the six.</p>
+<h2 id="comparing-two-results">Comparing two results</h2>
+<p>Two results of one plan, for example the original and a repetition, agree when</p>
+<ul>
+<li>every planned block has the same state for the same reason,</li>
+<li>the outcome and every condition of the rule are the same, and</li>
+<li>every bound and width has the same relation to its threshold.</li>
+</ul>
+<p>Everything else that differs is reported with both values and decides nothing: the means, spreads, bounds and widths, and the secondary estimates. When either of the two results is refused, the answer is <code>undecided</code> and names the ground.</p>
+<h2 id="offering-a-study-to-others">Offering a study to others</h2>
+<p>A package that holds a frozen plan offers its study by an entry point of the group <code>probantia.experiments</code>. The entry point names a function without arguments that returns the study:</p>
+<pre><code class="language-toml">[project.entry-points.&quot;probantia.experiments&quot;]
+&quot;recall-forecast&quot; = &quot;recall_forecast:study&quot;
+</code></pre>
+<pre><code class="language-python">from importlib import resources
+
+from probantia_experiments.study import ImprovementStudy
+
+
+def study() -&gt; ImprovementStudy:
+    &quot;&quot;&quot;Return the study with the plan that this package holds.&quot;&quot;&quot;
+    plan = resources.files(&quot;recall_forecast&quot;) / &quot;plan.json&quot;
+    return ImprovementStudy(plan.read_bytes())
+</code></pre>
+<p>This package holds no plan and offers no study of its own.</p>
+<h2 id="exit-codes">Exit codes</h2>
+<table>
+<thead>
+<tr>
+<th>Exit code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>The digest is stated, the plan holds, the results hold against it, or the two results agree.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The plan is refused, or the results are no folder of regular files. The codes are those of the <a href="../improvement/#refusals">improvement reference</a> and <code>another_scorer</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A file or folder cannot be read, or the report cannot be written.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The command was called with arguments that its usage does not know.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The results are refused, or two results differ or cannot be compared.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-a-study-does-not-show">What a study does not show</h2>
+<ul>
+<li><strong>That the plan came first.</strong> The study compares two documents and knows no time. That the plan is older than the values has to be shown where the freeze was recorded. A plan that was written after the results holds against them perfectly.</li>
+<li><strong>That the installed files are the ones that ran.</strong> The digest covers the source files as they lie in the installation. It does not show that Python ran them unchanged, and it covers neither the interpreter nor other packages.</li>
+<li><strong>That a reason is true.</strong> A block that is said to have failed may have had an unwelcome value. The plan bounds the words, not the honesty of whoever uses them. Compare the numbers of missing and abstained blocks with what was expected.</li>
+<li><strong>That the values are right.</strong> Everything that <a href="../improvement/#what-a-score-does-not-show">a score does not show</a> about the measurements, their pairing and the independence of the epochs is not shown by a study either.</li>
+<li><strong>That a repetition is independent.</strong> Two results that agree may be two copies of one. <code>compare</code> reads what the folders hold and not where it came from.</li>
+</ul>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia_experiments.study"></a>
+    <div class="doc doc-contents first">
+
+        <p>Hold the results of a study against the plan that was frozen before it, and let the score decide.</p>
+<p>The score of :mod:<code>probantia_experiments.improvement</code> takes three things as stated: that the rule
+was fixed before the values were known, that every enrolled epoch is listed, and why a block was
+left out. A frozen plan holds all three. :class:<code>ImprovementStudy</code> compares them with the plan and
+refuses results that depart from it, on the first of a closed list of grounds. Results that hold are
+answered for through the interface of :mod:<code>probantia_admission.adapter</code>, so whoever asks needs to
+know nothing about the study.</p>
+<p>The results of a study are a folder with <code>cohort.json</code>, the document that the score reads, and
+where somebody has already scored it also <code>score.json</code>, what
+<code>probantia-experiments improvement score</code> printed.</p>
+<p>The command prints the same answers:</p>
+<p>.. code-block:: text</p>
+<pre><code>probantia-experiments study scorer
+probantia-experiments study declare PLAN
+probantia-experiments study ask PLAN FOLDER
+probantia-experiments study compare PLAN FIRST SECOND
+</code></pre>
+<p>A package that holds a frozen plan offers its study to others by naming a function without arguments
+in the entry point group <code>probantia.experiments</code>; the function returns the study.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia_experiments.study.ImprovementStudy" class="doc doc-heading">
+            <code>ImprovementStudy</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A study with a frozen plan, asked through the interface of the admission package.</p>
+<p>:class:<code>~probantia_experiments.refusal.DocumentError</code> refuses a plan that is not strict JSON or
+departs from its closed form.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>plan</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The document of the plan, strict JSON.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="DocumentError (probantia_experiments.refusal.DocumentError)" href="../improvement/#probantia_experiments.refusal.DocumentError">DocumentError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>another_scorer</code> when the plan was frozen with another scorer than the installed one.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">ImprovementStudy</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="si">{}</span><span class="s2">"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">probantia_experiments.refusal.DocumentError</span>: <span class="n">missing_field: the plan lacks schema_id</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="probantia_experiments.study.ImprovementStudy.declaration" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">declaration</span><span class="p">:</span> <span class="n">Declaration</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return what the study says about itself.</p>
+<p>The units are the planned blocks in their order, each with its epoch as the parent. The last
+freeze is the plan itself, by the digest of its bytes.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_experiments.study.ImprovementStudy.compare" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">compare</span><span class="p">(</span><span class="n">first</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Comparison</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Say whether second results agree with the first.</p>
+<p>They agree when every planned block has the same state for the same reason, and when the
+outcome, every condition of the rule and every relation of a number to its threshold are the
+same. Other numbers that differ are reported and decide nothing.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>first</code>
+            </td>
+            <td>
+                  <code><span title="probantia_admission.adapter.Bundle">Bundle</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The folder of the first results with the list of its files.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>second</code>
+            </td>
+            <td>
+                  <code><span title="probantia_admission.adapter.Bundle">Bundle</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The folder of the second results with the list of its files.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="probantia_admission.adapter.Comparison">Comparison</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>undecided</code> when either is refused, since then nothing can be compared.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_experiments.study.ImprovementStudy.inspect" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">inspect</span><span class="p">(</span><span class="n">bundle</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Inspection</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Say whether results hold against the plan, and what became of every planned block.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>bundle</code>
+            </td>
+            <td>
+                  <code><span title="probantia_admission.adapter.Bundle">Bundle</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The folder of the results with the list of its files.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="probantia_admission.adapter.Inspection">Inspection</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The ground of a refusal, or the state of every planned block with the reason for which
+it was not scored.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia_experiments.study.ImprovementStudy.outcome" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">outcome</span><span class="p">(</span><span class="n">bundle</span><span class="p">:</span> <span class="n">Bundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Outcome</span> <span class="o">|</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the outcome that the score of the results has.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>bundle</code>
+            </td>
+            <td>
+                  <code><span title="probantia_admission.adapter.Bundle">Bundle</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The folder of the results with the list of its files.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="probantia_admission.adapter.Outcome">Outcome</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One of the six outcomes of the score, with the number of scored blocks that improve on
+no alternative and are worse than none; <code>None</code> for refused results.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.study.main" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="n">TextIO</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run the study command and print one JSON report.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>argv</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>scorer</code>, <code>declare PLAN</code>, <code>ask PLAN FOLDER</code> or <code>compare PLAN FIRST SECOND</code>; the
+process arguments when omitted. <code>--help</code>, alone or after one of the words, prints usage.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output</code>
+            </td>
+            <td>
+                  <code><span title="typing.TextIO">TextIO</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Report destination, defaulting to standard output.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Zero for a digest, for a plan that holds, for results that hold against it, whatever their
+outcome is, and for results that agree. 5 for refused results and for results that differ
+or cannot be compared. 2 for a refused plan or a folder with more than regular files, 3 for
+a file or folder that cannot be read and 4 for an invalid invocation. A report that cannot
+be written turns a lower code into 3. Help exits zero.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">main</span><span class="p">([</span><span class="s2">"ask"</span><span class="p">,</span> <span class="s2">"plan.json"</span><span class="p">])</span>
+<span class="go">{"code": "invalid_arguments", "status": "invalid_invocation"}</span>
+<span class="go">4</span>
+</code></pre></div>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia_experiments.study.scorer_sha256" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">scorer_sha256</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the digest of the installed scorer, which is this whole package.</p>
+<p>It is the SHA-256 of the canonical JSON object that gives every Python source file of the
+package by its path and the SHA-256 of its bytes. So nobody has to judge which file has a part
+in a result, and a plan is bound to one release.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The digest in lowercase hexadecimal.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">scorer_sha256</span><span class="p">())</span>
+<span class="go">64</span>
+</code></pre></div>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

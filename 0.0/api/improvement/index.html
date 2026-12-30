@@ -16,7 +16,7 @@
         <link rel="prev" href="../harness/">
       
       
-        <link rel="next" href="../../proofs/">
+        <link rel="next" href="../study/">
       
       
         
@@ -638,6 +638,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../proofs/" class="md-nav__link">
         
   
@@ -746,6 +773,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorials/first-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../package/" class="md-nav__link">
         
   
@@ -835,10 +889,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
         
           
-          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
             
   
   
@@ -856,8 +910,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_15">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1397,7 +1451,7 @@ probantia-experiments improvement verify SCORE COHORT
 </tr>
 <tr>
 <td><code>epochs</code></td>
-<td>At most 1000 epochs, each with an <code>epoch_id</code> and at most 1000 <code>blocks</code>. An epoch that gave nothing is listed with no block.</td>
+<td>At most 1000 epochs, each with an <code>epoch_id</code> and at most 1000 <code>blocks</code>. An epoch that gave nothing is listed with no block; under a <a href="../study/#the-results">frozen plan</a> it lists every planned block with its reason.</td>
 </tr>
 </tbody>
 </table>
@@ -1743,7 +1797,7 @@ probantia-experiments improvement verify SCORE COHORT
 <li><strong>How the values came about.</strong> The improvements, the numbers of samples and the reasons of exclusions are taken as stated. The values were averaged before they reached the document. Neither the data nor the forecasts behind them are read.</li>
 <li><strong>That the pairs are pairs.</strong> An improvement is a paired difference only if both models were evaluated on the same data. Averaged values cannot show that. A confirmed score does not prove that the paired measurements really were paired.</li>
 <li><strong>That the epochs are independent.</strong> Averaged values cannot show this either. Conditions that several epochs share, or data that occur in more than one of them, make the bound too good, and nothing in the document reveals it. Independence is taken as stated by whoever divided the study into epochs.</li>
-<li><strong>That the rule came first.</strong> The digests of the registration and of the planning record are repeated, not looked up. Whether the rule in the document is the registered one, and whether every enrolled epoch is listed, has to be checked where these records are.</li>
+<li><strong>That the rule came first.</strong> The digests of the registration and of the planning record are repeated, not looked up. Whether the rule in the document is the registered one, and whether every enrolled epoch is listed, has to be checked where these records are. A <a href="../study/">study</a> compares both, and the reasons of the exclusions, with a frozen plan.</li>
 <li><strong>That the exclusions were fair.</strong> They are counted and named. Blocks that were excluded after their values were seen bias every number here.</li>
 <li><strong>That the bound holds at its level.</strong> It does when the epoch values are independent and their mean is close to a normal distribution. A trend over many epochs or a few extreme epochs break this, and a small number of epochs cannot show it.</li>
 <li><strong>Certainty from equal epochs.</strong> When all epoch values are equal, the width is zero and the bound is the mean. That says something about the source of the values, for example that they were rounded or copied, and not that the improvement is exact.</li>

@@ -329,6 +329,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The study
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -517,6 +528,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../proofs/" class="md-nav__link">
         
   
@@ -625,6 +663,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/first-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../package/" class="md-nav__link">
         
   
@@ -714,10 +779,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
         
           
-          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
             
   
   
@@ -735,8 +800,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_15">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1048,6 +1113,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The study
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1120,7 +1196,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <p><strong>What received metadata cannot do:</strong> select another acceptance policy or grant domain authority.</p>
 <p>Foundation qualification is in progress.</p>
 <h2 id="implemented-capabilities">Implemented capabilities</h2>
-<p>The package has two capabilities, the <a href="../api/harness/">experiment harness</a> and the <a href="../api/improvement/">improvement score</a>. Neither imports the other.</p>
+<p>The package has three capabilities, the <a href="../api/harness/">experiment harness</a>, the <a href="../api/improvement/">improvement score</a> and the <a href="../api/study/">improvement study</a>. The study rests on the score. The harness and these two do not import each other.</p>
 <h3 id="the-harness">The harness</h3>
 <table>
 <thead>
@@ -1181,6 +1257,22 @@ PROBANTIA-EXPERIMENTS — repository foundation
 </tbody>
 </table>
 <p>Below them lie modules without a public interface: the secondary estimates above the primary result, the reader of the cohort document and the quantiles of Student's t below it, and strict JSON at the bottom. <code>make discipline</code> refuses an import against this direction.</p>
+<h3 id="the-study">The study</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>probantia_experiments.study</code></td>
+<td>Holds results against a frozen plan and answers the adapter protocol</td>
+</tr>
+</tbody>
+</table>
+<p>The reader of the plan lies below it and shares the form of the rule with the reader of the cohort. The study computes no number of its own: the outcome, the bounds and the estimates are those of the score. It imports <code>probantia_admission.adapter</code> for the words of the protocol. Probantia finds a study by an entry point of the group <code>probantia.experiments</code>; this package declares none, because it holds no plan.</p>
 <h2 id="intended-domain-boundaries">Intended domain boundaries</h2>
 <table>
 <thead>
@@ -1216,13 +1308,14 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <h2 id="isolation">Isolation</h2>
 <ul>
 <li><strong>Released domain code only.</strong> Domain packages are installed from pinned releases in a clean environment.</li>
-<li><strong>One-way imports.</strong> Adapters import Probantia Admission and Congruentia Benchmark only.</li>
+<li><strong>One-way imports.</strong> Adapters import Probantia Admission and Congruentia Benchmark only. The study imports the first; nothing imports the second yet.</li>
 <li><strong>Dependencies.</strong> A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.</li>
 </ul>
 <h2 id="record-schemas">Record schemas</h2>
 <p>Implemented as prototypes, each hosted in <code>schemas/</code> and shipped with the package:</p>
 <ul>
 <li><code>probantia_experiments.improvement_cohort.v1</code></li>
+<li><code>probantia_experiments.improvement_plan.v1</code></li>
 <li><code>probantia_experiments.improvement_score.v1</code></li>
 </ul>
 <p>Planned:</p>

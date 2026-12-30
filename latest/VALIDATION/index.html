@@ -385,6 +385,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../proofs/" class="md-nav__link">
         
   
@@ -474,6 +501,33 @@
     
   
     Tutorial of a first score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/first-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first study
   
 
     
@@ -584,10 +638,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" checked>
         
           
-          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
             
   
   
@@ -605,8 +659,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_15">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -901,6 +955,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#improvement-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improvement study
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#maintained-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -998,6 +1063,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#improvement-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improvement study
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#maintained-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1063,7 +1139,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <ul>
 <li>any adapter schema;</li>
 <li>any inspector or challenge;</li>
-<li>the experiment harness and the improvement score, beyond what their sections state;</li>
+<li>the experiment harness, the improvement score and the improvement study, beyond what their sections state;</li>
 <li>any experiment.</li>
 </ul>
 <h2 id="experiment-harness">Experiment harness</h2>
@@ -1096,6 +1172,20 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <li>every altered place of a recorded score is named with its meaning.</li>
 </ul>
 <p><strong>Limits.</strong> All cohorts of the tests are synthetic; no real experiment has been scored. The scorer reads values that were already averaged per arm. A confirmed score is the right computation from its document. Averaged values establish neither the pairing of the measurements nor the independence of the epochs; both are taken as stated. A score also does not show that the values, the exclusions or the time of the registration are as stated, or that the means of the epochs are close enough to a normal distribution for the bound to hold at its level. The reference page, <code>docs/api/improvement.md</code>, lists what a score does not show.</p>
+<h2 id="improvement-study">Improvement study</h2>
+<p>The third implemented capability is the study that holds results against a frozen plan, <code>probantia_experiments.study</code>, run as <code>probantia-experiments study scorer|declare|ask|compare</code> through the command module.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_study.py</code>, <code>tests/test_study_command.py</code>, <code>tests/test_study_plan.py</code>, <code>tests/test_study_properties.py</code>):</p>
+<ul>
+<li>results that depart from the plan are refused on each ground of the closed list, and of any two grounds the first in the list is named;</li>
+<li>every planned block has a state, and a reason unless it was scored; over generated plans and results the number of scored blocks is that of the score, and the outcome is the outcome of the score;</li>
+<li>over generated plans, results in which one planned block is not listed, or one more is, are refused;</li>
+<li>a recorded score is accepted only when it is the score of the cohort beside it;</li>
+<li>a plan that was frozen with another scorer is refused, and the digest of the scorer changes with every source file of the package and with nothing else;</li>
+<li>two results agree when the states and the decisions are the same, whatever the other numbers are, and refused results are never compared;</li>
+<li>the check of the adapter protocol finds no fault in the answers about sound and refused results;</li>
+<li>the reader of the plan and the hosted JSON Schema give one answer to each listed fault, except for the rules that the schema's description leaves to the reader.</li>
+</ul>
+<p><strong>Limits.</strong> Every plan and every result of the tests is synthetic; no study has run. A study compares two documents. It does not show that the plan is older than the values, that the stated reasons are true, that the installed source files are the ones that ran, or anything that a score does not show. The reference page, <code>docs/api/study.md</code>, lists the limits.</p>
 <h2 id="maintained-scope">Maintained scope</h2>
 <p>The Python repository controls and their dedicated tests are enrolled in:</p>
 <ul>

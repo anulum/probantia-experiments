@@ -387,6 +387,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../proofs/" class="md-nav__link">
         
   
@@ -476,6 +503,33 @@
     
   
     Tutorial of a first score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/first-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first study
   
 
     
@@ -697,10 +751,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
         
           
-          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
             
   
   
@@ -718,8 +772,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_15">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1093,13 +1147,14 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <li><strong>Who is trusted.</strong> The people named in a frame are taken by their names. The custodian is trusted to keep the secret and the record of its release.</li>
 </ul>
 <h2 id="received-documents">Received documents</h2>
-<p>The improvement score reads documents that another party may have written.</p>
+<p>The improvement score and the study read documents that another party may have written.</p>
 <ul>
-<li><strong>Bounded reading.</strong> A document is a regular file with one name and at most 16 MiB. A link, a pipe, a socket, a device and a file with a second name are refused. A cohort has at most 1000 epochs with at most 1000 blocks each and 64 arms.</li>
+<li><strong>Bounded reading.</strong> A document is a regular file with one name and at most 16 MiB. A link, a pipe, a socket, a device and a file with a second name are refused. A cohort has at most 1000 epochs with at most 1000 blocks each and 64 arms, and the plan of a study at most 20 000 blocks.</li>
 <li><strong>Closed form.</strong> A member that is missing, unknown or of another form is refused with a closed code. The detail names the place and never repeats the content.</li>
 <li><strong>No silent rounding.</strong> Decimal numbers travel as text and are taken exactly. A binary fraction, <code>NaN</code> and an infinity are refused.</li>
 <li><strong>Nothing is written.</strong> The command reads the named files and prints one report. It opens no connection and runs nothing that a document names.</li>
 <li><strong>What a document says about itself is not trusted.</strong> A recorded score is confirmed only when it is computed again from its cohort. The digests of a registration and of a planning record are carried along; nothing here looks them up.</li>
+<li><strong>Results cannot change their plan.</strong> A study takes the rule, the scorer, the blocks and the reasons for leaving one out from the plan alone and refuses results that state anything else. It cannot see when the plan was written, or whether a stated reason is true.</li>
 </ul>
 <h2 id="future-domain-inputs">Future domain inputs</h2>
 <p><strong>Supplied data, with no authority.</strong> The following inputs are treated strictly as supplied data:</p>
