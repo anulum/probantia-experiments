@@ -30,11 +30,13 @@ nav:
   - Harness reference: api/harness.md
   - Improvement reference: api/improvement.md
   - Study reference: api/study.md
+  - Challenge reference: api/challenge.md
   - What is proved: proofs.md
   - Tutorial: tutorials/first-report.md
   - Tutorial of a first step: tutorials/first-step.md
   - Tutorial of a first score: tutorials/first-score.md
   - Tutorial of a first study: tutorials/first-study.md
+  - Tutorial of a first challenge: tutorials/first-challenge.md
   - Package description: package.md
   - Data and authority boundaries: THREAT_MODEL.md
   - Repository boundary: adr/0001-repository-boundary.md

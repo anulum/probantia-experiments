@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from collections.abc import Generator
 from contextlib import contextmanager
-from typing import TextIO
+from typing import NoReturn, TextIO
 
 from probantia_experiments._strict_json import JsonValue
 from probantia_experiments.refusal import DocumentError
@@ -25,6 +25,10 @@ class FileFault(Exception):
         super().__init__(file)
         self.file = file
         self.cause = cause
+
+    def reraise(self) -> NoReturn:
+        """Raise the refusal or failure itself, for a caller that handed over the paths."""
+        raise self.cause from None
 
 
 @contextmanager

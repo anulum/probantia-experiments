@@ -6,6 +6,7 @@
 -- Contact: www.anulum.li | protoscience@anulum.li
 -- PROBANTIA-EXPERIMENTS — the proved functions, applied to the cases of the tests
 import Proofs.Canonical
+import Proofs.Challenge
 import Proofs.Describe
 import Proofs.ExitCode
 import Proofs.Integers
@@ -178,9 +179,25 @@ def describeCases : List Value :=
   (once ([.object descriptor, .null, .boolean true, number 1, .string "", .array [], .array [.object descriptor],
     .object [], .object (("other", number 1) :: descriptor)] ++ others ++ nearly.map .object) []).map describeCase
 
+/-! ### The decision of a planted challenge -/
+
+def findingName : Challenge.Finding → String
+  | .failed => "failed"
+  | .undecided => "undecided"
+  | .held => "held"
+
+/-- Every number of right recipes in classes of up to eight, at three shares, two levels and two numbers of questions. -/
+def decideCases : List Value :=
+  (List.range 8).flatMap fun fewer => (List.range (fewer + 2)).flatMap fun right =>
+    [(1, 1), (1, 3), (9, 1)].flatMap fun (hit, miss) => [(1, 20), (2, 5)].flatMap fun (part, parts) =>
+      [1, 3].map fun questions => line "decide"
+        (.object [("right", number right), ("recipes", number (fewer + 1)), ("hit", number hit), ("miss", number miss),
+          ("part", number part), ("parts", number parts), ("questions", number questions)])
+        (.string (findingName (Challenge.decide hit miss (fewer + 1) part parts questions right)))
+
 def cases : List Value :=
   orderCases ++ nestedOrderCases ++ characterCases ++ depthCases ++ integerTexts.map integerCase ++ writtenCases ++
-    reportCases ++ processCases ++ describeCases
+    reportCases ++ processCases ++ describeCases ++ decideCases
 
 /-- One JSON array, with a line for each case. -/
 def main : IO UInt32 := do

@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "identifier": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "type": "string"
+    },
+    "rule": {
+      "additionalProperties": false,
+      "description": "What the check has to show, fixed before it saw a case.",
+      "properties": {
+        "alpha": {
+          "description": "The level of every question, below one half.",
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^0\\.(?!0*$)[0-4][0-9]{0,3}$",
+          "type": "string"
+        },
+        "maximum_false_alarms": {
+          "$ref": "#/$defs/share",
+          "description": "The largest share of recipes without a defect that may be refused."
+        },
+        "minimum_noticed": {
+          "additionalProperties": {
+            "$ref": "#/$defs/share"
+          },
+          "description": "For each class of defects the share of recipes that has to be noticed at least.",
+          "maxProperties": 64,
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/word"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "alpha",
+        "maximum_false_alarms",
+        "minimum_noticed"
+      ],
+      "type": "object"
+    },
+    "share": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^0\\.(?!0*$)[0-9]{1,4}$",
+      "type": "string"
+    },
+    "subject": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/identifier",
+          "description": "The check that is tested."
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest",
+          "description": "The digest of the distribution that answers."
+        }
+      },
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "word": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "type": "string"
+    }
+  },
+  "$id": "probantia_experiments.planted_challenge_set.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What is handed over before the check answers. Rules beyond this schema, enforced by probantia_experiments.challenge: the file has at most 16777216 bytes and is strict JSON, in which a number has one form and a member one occurrence; the cases stand in ascending order, so that no place tells what a case is.",
+  "properties": {
+    "cases": {
+      "description": "The digest of every file, which is also its name.",
+      "items": {
+        "$ref": "#/$defs/digest"
+      },
+      "maxItems": 10000,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "commitment_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The digest of the canonical form of the key."
+    },
+    "name": {
+      "$ref": "#/$defs/identifier",
+      "description": "The name of the challenge."
+    },
+    "planter": {
+      "$ref": "#/$defs/identifier",
+      "description": "Who planted the defects and keeps the key."
+    },
+    "realiser": {
+      "$ref": "#/$defs/identifier",
+      "description": "Who made the files."
+    },
+    "rule": {
+      "$ref": "#/$defs/rule"
+    },
+    "schema_id": {
+      "const": "probantia_experiments.planted_challenge_set.v1"
+    },
+    "subject": {
+      "$ref": "#/$defs/subject"
+    }
+  },
+  "required": [
+    "cases",
+    "commitment_sha256",
+    "name",
+    "planter",
+    "realiser",
+    "rule",
+    "schema_id",
+    "subject"
+  ],
+  "title": "Set of a planted challenge",
+  "type": "object"
+}

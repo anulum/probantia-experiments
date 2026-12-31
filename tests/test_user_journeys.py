@@ -31,6 +31,7 @@ from urllib.request import urlopen
 
 import pytest
 
+from challenge_documents import draft, written
 from project_environment import environment_executable
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -202,6 +203,40 @@ def test_an_analyst_hands_over_a_score_that_a_reviewer_checks(
     assert json.loads(differs)["differences"] == [
         {"code": "exclusions_inconsistent", "place": "primary.excluded.blocks"}
     ]
+
+
+def test_a_planter_finds_out_what_a_check_notices(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Seal with the README's commands, hand over the bundle alone and open the key at the end."""
+    _, variables, _ = installed
+    planter, receiver = tmp_path / "planter", tmp_path / "receiver"
+    planter.mkdir()
+    receiver.mkdir()
+    written(planter, draft())
+    seal, check, score = _printed_commands("README.md", "Planted challenge")
+    sealed = json.loads(_run(["/bin/bash", "-c", seal], planter, variables).stdout)
+    shutil.copytree(planter / "sealed/bundle", receiver / "sealed/bundle")
+    received = json.loads(_run(["/bin/bash", "-c", check], receiver, variables).stdout)
+    assert received == {**sealed, "status": "complete"}
+    cases = sorted((receiver / "sealed/bundle/cases").iterdir())
+    # The check of the receiver refuses what has a wrong unit, and does not look for anything else.
+    answers = [
+        {"sha256": case.name, "answer": "refused" if refused else "accepted"}
+        for case in cases
+        for refused in [case.read_bytes().startswith((b"wrong_unit", b"again"))]
+    ]
+    document = {
+        "schema_id": "probantia_experiments.planted_challenge_answers.v1",
+        "set_sha256": received["set_sha256"],
+        "runner": "receiver",
+        "answers": answers,
+    }
+    (planter / "answers.json").write_text(json.dumps(document), encoding="utf-8")
+    found = json.loads(_run(["/bin/bash", "-c", score], planter, variables).stdout)
+    assert found["outcome"] == "failed" and found["separate_runner"] is True
+    findings = {name: entry["finding"] for name, entry in found["classes"].items()}
+    assert findings == {"swapped_sign": "failed", "wrong_unit": "held"}
 
 
 class _Page(HTMLParser):

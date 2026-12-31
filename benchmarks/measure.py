@@ -4,8 +4,8 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA-EXPERIMENTS — time the strict JSON functions, the harness, the score and a study beside the standard library
-"""Time the strict JSON functions, the check of a frame, the start of a step, the score and a study beside the standard library.
+# PROBANTIA-EXPERIMENTS — time the strict JSON functions, the harness, the score, a study and a challenge beside the standard library
+"""Time the strict JSON functions, the check of a frame, the start of a step, the score, a study and a challenge beside the standard library.
 
 Every row is one operation with one implementation on one fixed document. The two implementations are not equivalent:
 the strict reader also refuses duplicate names, fractions, unpaired surrogates and deep nesting, and the canonical writer orders
@@ -14,7 +14,8 @@ rules of a frame, where the standard library only reads the same files and takes
 frame, isolates three processes and proves the isolation, where the standard library only starts the same program. The score
 decides on a cohort; beside it stand the mean improvements from the standard library, without a check, a bound, a secondary
 estimate or a digest. A study is asked what became of every planned block of its results; beside it the standard library reads
-the same two documents and compares their names. The pair shows what that work costs; it is no comparison of products.
+the same two documents and compares their names. A planted challenge is scored with its three documents; beside it the standard
+library reads them and counts the right recipes, without a check, a digest or a decision. The pair shows what that work costs; it is no comparison of products.
 
 The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
 versions. It states ``isolated: false``: neither a hosted runner nor a shared workstation keeps other work away. A
@@ -43,7 +44,13 @@ from probantia_admission.adapter import bundle_at
 
 from command_runner import ChildUnavailableError, run_child
 from probantia_experiments import __version__
-from probantia_experiments._strict_json import JsonValue, canonical_bytes, parse_strict
+from probantia_experiments._strict_json import (
+    JsonValue,
+    canonical_bytes,
+    canonical_sha256,
+    parse_strict,
+)
+from probantia_experiments.challenge import score as challenge_score
 from probantia_experiments.common.frame import read_frame
 from probantia_experiments.common.harness import Limits, run_step
 from probantia_experiments.improvement import score
@@ -55,6 +62,8 @@ SCHEMA = "json-timing-report.v1"
 RECORDS = (1, 16, 256)
 #: The number of epochs in each cohort; an experiment has tens of them and not hundreds.
 EPOCHS = (3, 12, 48)
+#: The recipes of each kind in each challenge: as few as can hold at one half and at nine tenths, and many.
+RECIPES = (5, 29, 256)
 MAX_BYTES = 1 << 20
 #: The program of a step: it does nothing.
 PROGRAM = ("/usr/bin/true",)
@@ -275,6 +284,105 @@ def standard_states(plan: Path, folder: Path) -> dict[str, str]:
     }
 
 
+def challenge(folder: Path, recipes: int) -> tuple[Path, Path, Path]:
+    """Write a sealed challenge with the answers of a check without a mistake, the same on every machine.
+
+    Parameters
+    ----------
+    folder : pathlib.Path
+        An empty folder for the three documents.
+    recipes : int
+        The number of recipes with a defect, and of those without one.
+
+    Returns
+    -------
+    tuple of three pathlib.Path
+        The set, its key and the answers. The files of the cases are not needed for a score.
+    """
+    prefix = "probantia_experiments.planted_challenge_"
+    recipe = {
+        hashlib.sha256(name.encode()).hexdigest(): name
+        for name in (f"{kind}-{at}" for kind in ("sound", "defect") for at in range(recipes))
+    }
+    cases = sorted(recipe)
+    planted = [recipe[case].startswith("defect") for case in cases]
+    key: JsonValue = {
+        "schema_id": f"{prefix}key.v1",
+        "salt": "5" * 64,
+        "cases": [
+            {"sha256": case, "recipe": recipe[case], "defect": "planted" if bad else None}
+            for case, bad in zip(cases, planted, strict=True)
+        ],
+    }
+    named: list[JsonValue] = [*cases]
+    sealed: JsonValue = {
+        "schema_id": f"{prefix}set.v1",
+        "name": "timing",
+        "subject": {"name": "timing", "sha256": "a" * 64},
+        "planter": "planter",
+        "realiser": "realiser",
+        "rule": {
+            "alpha": "0.05",
+            "maximum_false_alarms": "0.5",
+            "minimum_noticed": {"planted": "0.5"},
+        },
+        "cases": named,
+        "commitment_sha256": canonical_sha256(key),
+    }
+    answers: JsonValue = {
+        "schema_id": f"{prefix}answers.v1",
+        "set_sha256": canonical_sha256(sealed),
+        "runner": "runner",
+        "answers": [
+            {"sha256": case, "answer": "refused" if bad else "accepted"}
+            for case, bad in zip(cases, planted, strict=True)
+        ],
+    }
+    paths = (folder / "set.json", folder / "key.json", folder / "answers.json")
+    for path, document in zip(paths, (sealed, key, answers), strict=True):
+        path.write_bytes(canonical_bytes(document))
+    return paths
+
+
+def package_right(sealed: Path, key: Path, answers: Path) -> dict[str, int]:
+    """Return about how many recipes a check was right, from the score of the package.
+
+    Parameters
+    ----------
+    sealed, key, answers : pathlib.Path
+        The three documents of a challenge.
+
+    Returns
+    -------
+    dict
+        The number of right recipes by the class, with ``sound`` for those without a defect.
+    """
+    found: Any = challenge_score(sealed, key, answers)
+    classes = {name: entry["right"] for name, entry in found["classes"].items()}
+    return {**classes, "sound": found["without_defect"]["right"]}
+
+
+def standard_right(sealed: Path, key: Path, answers: Path) -> dict[str, int]:
+    """Return the same numbers with the standard library alone.
+
+    Parameters
+    ----------
+    sealed, key, answers : pathlib.Path
+        The three documents of a challenge in which every recipe made one file.
+
+    Returns
+    -------
+    dict
+        The number of right recipes by the class, with ``sound`` for those without a defect.
+    """
+    rule, kinds, said = (json.loads(one.read_bytes()) for one in (sealed, key, answers))
+    right = {**dict.fromkeys(rule["rule"]["minimum_noticed"], 0), "sound": 0}
+    for one, given in zip(kinds["cases"], said["answers"], strict=True):
+        wanted = "refused" if one["defect"] else "accepted"
+        right[one["defect"] or "sound"] += given["answer"] == wanted
+    return right
+
+
 def frame(folder: Path, documents: int) -> tuple[Path, str]:
     """Write a frame with the documents of its plan, the same on every machine.
 
@@ -324,7 +432,7 @@ def operations(folder: Path) -> list[Operation]:
         The calls in their fixed order.
     """
     rows: list[Operation] = []
-    for records, epochs in zip(RECORDS, EPOCHS, strict=True):
+    for records, epochs, recipes in zip(RECORDS, EPOCHS, RECIPES, strict=True):
         value = document(records)
         data = canonical_bytes(value)
         place = folder / str(records)
@@ -367,6 +475,17 @@ def operations(folder: Path) -> list[Operation]:
         study = ImprovementStudy(frozen.read_bytes())
         study_bytes = len(scored) + frozen.stat().st_size
 
+        sealed_in = place / "challenge"
+        sealed_in.mkdir()
+        three = challenge(sealed_in, recipes)
+        three_bytes = sum(file.stat().st_size for file in three)
+
+        def decide(three: tuple[Path, Path, Path] = three) -> object:
+            return package_right(*three)
+
+        def decide_standard(three: tuple[Path, Path, Path] = three) -> object:
+            return standard_right(*three)
+
         def means(data: bytes = scored) -> object:
             return package_means(data)
 
@@ -390,6 +509,8 @@ def operations(folder: Path) -> list[Operation]:
             Operation("score", "standard library", len(scored), means_standard),
             Operation("ask", "package", study_bytes, ask),
             Operation("ask", "standard library", study_bytes, ask_standard),
+            Operation("decide", "package", three_bytes, decide),
+            Operation("decide", "standard library", three_bytes, decide_standard),
         ]
     alone = folder / "step"
     alone.mkdir()

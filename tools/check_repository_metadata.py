@@ -43,13 +43,17 @@ def _as_list(value: object) -> list[object]:
     return value if isinstance(value, list) else []
 
 
-#: The seven record schemas this repository plans to own and byte-host, in contract order.
+#: The eleven record schemas this repository plans to own and byte-host, in contract order.
 PLANNED_OWNED_SCHEMA_IDS = (
     "probantia_experiments.adapter_declaration.v1",
     "probantia_experiments.improvement_cohort.v1",
     "probantia_experiments.improvement_plan.v1",
     "probantia_experiments.improvement_score.v1",
     "probantia_experiments.inspection_report.v1",
+    "probantia_experiments.planted_challenge_answers.v1",
+    "probantia_experiments.planted_challenge_draft.v1",
+    "probantia_experiments.planted_challenge_key.v1",
+    "probantia_experiments.planted_challenge_score.v1",
     "probantia_experiments.planted_challenge_set.v1",
     "probantia_experiments.scorer_projection.v1",
 )
@@ -117,6 +121,37 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "module": "probantia_experiments.study",
         "public_entry_points": ["ImprovementStudy", "main", "scorer_sha256"],
         "schema_ids_qualified": ["probantia_experiments.improvement_plan.v1"],
+    },
+    {
+        "capability_id": "planted-challenge",
+        "evidence": {
+            "coverage_scope": "src/probantia_experiments",
+            "test_modules": [
+                "tests/test_binomial_tails.py",
+                "tests/test_challenge.py",
+                "tests/test_challenge_command.py",
+                "tests/test_challenge_form.py",
+                "tests/test_challenge_properties.py",
+            ],
+            "validation_anchor": "planted-challenge",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_experiments.challenge",
+        "public_entry_points": [
+            "check",
+            "decide",
+            "main",
+            "recipes_needed",
+            "score",
+            "seal",
+        ],
+        "schema_ids_qualified": [
+            "probantia_experiments.planted_challenge_answers.v1",
+            "probantia_experiments.planted_challenge_draft.v1",
+            "probantia_experiments.planted_challenge_key.v1",
+            "probantia_experiments.planted_challenge_score.v1",
+            "probantia_experiments.planted_challenge_set.v1",
+        ],
     },
 )
 #: Repository maturity follows from the capability inventory, never the reverse.

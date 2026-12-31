@@ -8,7 +8,7 @@
 # PROBANTIA-EXPERIMENTS — build of the fuzzers
 # Only this image holds the fuzzing engine, so the launchers are written here. They have no logic of their own: the
 # checks are tools/fuzz_checks.py, which the tests, the linters and the type checker read like every other tool.
-for check in strict_json cohort plan; do
+for check in strict_json cohort plan challenge; do
   cat > "${SRC:?}/fuzz_$check.py" <<LAUNCHER
 import sys
 
@@ -22,12 +22,13 @@ atheris.Fuzz()
 LAUNCHER
   compile_python_fuzzer "$SRC/fuzz_$check.py" --paths=src --paths=tools
 done
-PYTHONPATH=src:tools python - "${OUT:?}/fuzz_cohort_seed_corpus.zip" "${OUT:?}/fuzz_plan_seed_corpus.zip" <<'SEEDS'
+PYTHONPATH=src:tools python - "${OUT:?}" cohort plan challenge <<'SEEDS'
 import sys
 from pathlib import Path
 
 from fuzz_checks import write_seeds
 
-for archive in sys.argv[1:]:
-    write_seeds(Path("tools/wheel_boundary_cases.json"), Path(archive))
+for check in sys.argv[2:]:
+    archive = Path(sys.argv[1]) / f"fuzz_{check}_seed_corpus.zip"
+    write_seeds(Path("tools/wheel_boundary_cases.json"), archive)
 SEEDS

@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "identifier": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "type": "string"
+    }
+  },
+  "$id": "probantia_experiments.planted_challenge_answers.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What the check said about every case. Rules beyond this schema, enforced by probantia_experiments.challenge: the file has at most 16777216 bytes and is strict JSON, in which a number has one form and a member one occurrence; each case of the set has one answer.",
+  "properties": {
+    "answers": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "description": "What the check did with the file; unanswered when it did neither.",
+            "enum": [
+              "accepted",
+              "refused",
+              "unanswered"
+            ],
+            "type": "string"
+          },
+          "sha256": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "required": [
+          "answer",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "maxItems": 10000,
+      "type": "array"
+    },
+    "runner": {
+      "$ref": "#/$defs/identifier",
+      "description": "Who ran the check."
+    },
+    "schema_id": {
+      "const": "probantia_experiments.planted_challenge_answers.v1"
+    },
+    "set_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The digest of the canonical form of the set."
+    }
+  },
+  "required": [
+    "answers",
+    "runner",
+    "schema_id",
+    "set_sha256"
+  ],
+  "title": "Answers to a planted challenge",
+  "type": "object"
+}

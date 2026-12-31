@@ -36,6 +36,8 @@ from probantia_experiments.command import main
         ["improvement", "score"],
         ["study", "--help"],
         ["study", "ask"],
+        ["challenge", "--help"],
+        ["challenge", "score"],
         ["unknown"],
     ],
     ids=" ".join,

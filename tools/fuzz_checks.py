@@ -9,7 +9,8 @@
 
 The fuzzing engine calls the checks with bytes of its own making; the tests call them with the
 documents worth keeping.
-The engine starts from the files of the wheel check, which hold sound cohorts and a sound plan.
+The engine starts from the files of the wheel check, which hold sound cohorts, a sound plan and
+the sound documents of a planted challenge.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ import zipfile
 from collections.abc import Mapping
 from pathlib import Path
 
+from probantia_experiments._challenge_form import read_answers, read_draft, read_key, read_set
 from probantia_experiments._document_files import parse_document
 from probantia_experiments._strict_json import (
     JsonValue,
@@ -147,6 +149,45 @@ def check_plan(data: bytes) -> None:
     except DocumentError:
         return
     require_same_plan(plan, read_plan(parse_document(canonical_bytes(document))))
+
+
+def require_same_challenge(document: object, again: object) -> None:
+    """Require a document of a planted challenge to say one thing, whatever its layout is.
+
+    Parameters
+    ----------
+    document : object
+        What was read from the document as it was received.
+    again : object
+        What was read from its canonical form.
+
+    Raises
+    ------
+    AssertionError
+        When the two differ.
+    """
+    if document != again:
+        raise AssertionError("the canonical form of a challenge says something else")
+
+
+def check_challenge(data: bytes) -> None:
+    """Require each reader of a planted challenge to refuse a document by name, or to read it twice alike.
+
+    Any other exception passes through, so the engine reports it as a finding. That includes a
+    refusal of the canonical form.
+
+    Parameters
+    ----------
+    data : bytes
+        One document, of any content.
+    """
+    for read in (read_draft, read_set, read_key, read_answers):
+        try:
+            document = parse_document(data)
+            found = read(document)
+        except DocumentError:
+            continue
+        require_same_challenge(found, read(parse_document(canonical_bytes(document))))
 
 
 def write_seeds(cases: Path, archive: Path) -> int:

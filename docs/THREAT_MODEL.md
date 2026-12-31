@@ -30,14 +30,17 @@ The experiment harness starts programs that the experiment names.
 
 ## Received documents
 
-The improvement score and the study read documents that another party may have written.
+The improvement score, the study and the planted challenge read documents that another party may have written.
 
-- **Bounded reading.** A document is a regular file with one name and at most 16 MiB. A link, a pipe, a socket, a device and a file with a second name are refused. A cohort has at most 1000 epochs with at most 1000 blocks each and 64 arms, and the plan of a study at most 20 000 blocks.
+- **Bounded reading.** A document is a regular file with one name and at most 16 MiB. A link, a pipe, a socket, a device and a file with a second name are refused. A cohort has at most 1000 epochs with at most 1000 blocks each and 64 arms, and the plan of a study at most 20 000 blocks. A challenge has at most 10 000 files with 64 MiB together.
 - **Closed form.** A member that is missing, unknown or of another form is refused with a closed code. The detail names the place and never repeats the content.
 - **No silent rounding.** Decimal numbers travel as text and are taken exactly. A binary fraction, `NaN` and an infinity are refused.
-- **Nothing is written.** The command reads the named files and prints one report. It opens no connection and runs nothing that a document names.
+- **Only a sealed challenge is written.** `challenge seal` makes one new folder that only its owner can open, and refuses a folder that is there. Every other command reads the named files and prints one report. It opens no connection and runs nothing that a document names.
 - **What a document says about itself is not trusted.** A recorded score is confirmed only when it is computed again from its cohort. The digests of a registration and of a planning record are carried along; nothing here looks them up.
 - **Results cannot change their plan.** A study takes the rule, the scorer, the blocks and the reasons for leaving one out from the plan alone and refuses results that state anything else. It cannot see when the plan was written, or whether a stated reason is true.
+
+- **A name in a draft is no path.** It has no separator, so only files of the named folder are read, and what is written is called by its digest.
+- **A key cannot be guessed.** It holds 32 random bytes, so its digest in the set tells nothing. Who can read the files of the planter's user can read the key; keep it where the check does not run.
 
 ## Future domain inputs
 
@@ -63,7 +66,7 @@ They grant no authority to:
 | --- | --- |
 | An oracle threshold restated in a checker and drifting from its edition | Thresholds are read from the bound policy or the edition's published parameters by digest |
 | A domain package loaded from an editable sibling checkout | Only released, pinned distributions are installed, in a clean environment |
-| A check that a planted challenge can fool | Challenges are committed before the cycle and realised by a separate actor |
+| A check that misses defects nobody told it about | Planted challenges are sealed before the cycle and realised by a separate actor |
 
 ## Residuals named, not removed
 

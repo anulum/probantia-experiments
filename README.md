@@ -25,7 +25,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/probantia-experiments/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/probantia-experiments)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24905898.svg)](https://doi.org/10.5281/zenodo.24905898)
 
-Probantia Experiments holds an experiment to the plan that was frozen before it ran. Today it has three parts. The harness runs the steps of an experiment under one frozen frame. The first scorer decides whether one model improves on three alternatives, with whole epochs as the unit of inference, and states every number that the decision rests on. The study holds the results behind such a score against the plan and accounts for every planned block.
+Probantia Experiments holds an experiment to the plan that was frozen before it ran. Today it has four parts. The harness runs the steps of an experiment under one frozen frame. The first scorer decides whether one model improves on three alternatives, with whole epochs as the unit of inference, and states every number that the decision rests on. The study holds the results behind such a score against the plan and accounts for every planned block. The planted challenge finds out by hidden defects whether a check notices them.
 
 When finished, Probantia Experiments will hold the Discovery side of each experiment: the adapters through which the discovery cycle inspects an experiment's inputs and outputs, without ever owning the domain model or its oracle. It will cover:
 
@@ -36,9 +36,9 @@ When finished, Probantia Experiments will hold the Discovery side of each experi
 
 Probantia Experiments is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the package `probantia-experiments`, a prototype of the harness that every experiment will run in and of a first scorer, with a command that scores a paired improvement over three alternatives, checks such a score, holds results against a frozen plan and prints the declared state of the project, and the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the package `probantia-experiments`, a prototype of the harness that every experiment will run in and of a first scorer, with a command that scores a paired improvement over three alternatives, checks such a score, holds results against a frozen plan, seals and scores planted challenges and prints the declared state of the project, and the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-There is no inspect or challenge command, no adapter of a named experiment, no planted challenge set and no scorer that writes the benchmark format.
+There is no inspect command, no adapter of a named experiment, no planted challenge of one and no scorer that writes the benchmark format.
 
 **What does not exist yet:**
 
@@ -84,18 +84,30 @@ probantia-experiments study compare plan.json first second
 
 The study answers through the adapter protocol of Probantia Admission, so a package that holds a frozen plan can offer its study to a discovery loop by an entry point. An accepted result follows the plan; it does not show that the plan is older than the values. The [reference](docs/api/study.md) lists every ground and every limit, and the [tutorial](docs/tutorials/first-study.md) goes through a small study.
 
+## Planted challenge
+
+Whether a check notices more than the defects of its own tests is found out with files that it has not seen, some of them with a planted defect. What is planted, and what the check has to show, is fixed before it answers:
+
+```text
+probantia-experiments challenge seal draft.json files sealed
+probantia-experiments challenge check sealed/bundle
+probantia-experiments challenge score sealed/bundle/set.json sealed/key.json answers.json
+```
+
+The bundle names every file by its digest and holds the digest of the key, which stays with the planter until the answers stand. Exact binomial tails decide for each class of defects, and for false alarms, whether the check held, failed or left the question open. No check of an experiment has been tested by one yet. See the [reference](docs/api/challenge.md) and the [tutorial](docs/tutorials/first-challenge.md).
+
 ## Boundary
 
-**What this project owns.** The first three records exist; the other four are planned.
+**What this project owns.** The records of the first four rows exist; the other three are planned.
 
 | Record | Scope |
 |---|---|
 | Improvement cohort | The frozen rule of a paired comparison and its epochs, blocks and values |
 | Improvement plan | What is frozen before a study: the rule, the scorer, the planned blocks and the reasons for leaving one out |
 | Improvement score | The outcome of a cohort with its bounds, conditions, denominators and secondary estimates |
+| Planted challenge | The draft, the sealed set, its key, the answers of a check and their score |
 | Adapter declaration | Which experiment an adapter serves, the protocol version and the pinned domain distribution it reads |
 | Inspection report | What an inspector checked, against which bound parameters, and every refusal |
-| Planted challenge set | Challenges committed before a cycle, realised only by a separate actor |
 | Scorer projection | A forecast score projected into the benchmark format, with its numeric environment |
 
 **Static imports allowed by the design:** only Probantia Admission, whose adapter protocol the study answers, and Congruentia Benchmark, which nothing imports yet. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
@@ -124,7 +136,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with three implemented capabilities, the experiment harness, the improvement score and the improvement study, and an empty claim inventory.
+Metadata declares computational-prototype maturity with four implemented capabilities, the experiment harness, the improvement score, the improvement study and the planted challenge, and an empty claim inventory.
 
 - Use the exact environment in [Contributing](CONTRIBUTING.md).
 - Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.

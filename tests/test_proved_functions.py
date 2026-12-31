@@ -18,6 +18,7 @@ import contextlib
 import io
 import json
 from collections.abc import Callable
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +26,7 @@ import pytest
 
 from probantia_experiments import describe
 from probantia_experiments._strict_json import StrictJsonError, canonical_bytes, parse_strict
+from probantia_experiments.challenge import decide
 from probantia_experiments.command import run
 
 FILE = Path(__file__).with_name("proved_cases.json")
@@ -40,6 +42,7 @@ SIZES = {
     "report": 8,
     "process": 6,
     "describe": 136,
+    "decide": 528,
 }
 
 
@@ -82,12 +85,19 @@ def _describe(given: Any) -> object:
     return {name: value for name, value in report.items() if name not in own}
 
 
+def _decide(given: dict[str, int]) -> str:
+    share = Fraction(given["hit"], given["hit"] + given["miss"])
+    level = Fraction(given["part"], given["parts"])
+    return decide(given["right"], given["recipes"], share, level, given["questions"])
+
+
 ANSWERS: dict[str, Callable[[Any], object]] = {
     "canonical": _canonical,
     "depth": _depth,
     "integer": _integer,
     "written": lambda given: _canonical(int(given)),
     "describe": _describe,
+    "decide": _decide,
 }
 
 

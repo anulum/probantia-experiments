@@ -21,13 +21,16 @@ from types import CodeType
 
 import pytest
 
+from challenge_documents import draft, sealed
 from check_repository_metadata import RUNTIME_DEPENDENCIES
 from fuzz_checks import (
     MAX_DOCUMENT_BYTES,
+    check_challenge,
     check_cohort,
     check_plan,
     check_strict_json,
     require_canonical_form,
+    require_same_challenge,
     require_same_plan,
     require_same_score,
     write_seeds,
@@ -167,25 +170,49 @@ def test_a_plan_that_says_something_else_is_a_finding() -> None:
         require_same_plan(first, second)
 
 
-@pytest.mark.parametrize("check", ["strict_json", "cohort", "plan"])
+def test_each_document_of_a_challenge_is_read_in_both_layouts(tmp_path: Path) -> None:
+    """Come to the comparison for the four sound documents, and end before it for others."""
+    challenge = sealed(tmp_path)
+    documents = [draft(), challenge.answers()]
+    documents += [json.loads(path.read_bytes()) for path in (challenge.planted, challenge.key)]
+    comparison = require_same_challenge.__code__
+    for document in documents:
+        assert _reached(check_challenge, encode(document), comparison)
+        assert not _reached(check_challenge, encode({**document, "more": 1}), comparison)
+    for data in (b"", b"[]", encode(SOUND)):
+        assert not _reached(check_challenge, data, comparison)
+
+
+def test_a_challenge_that_says_something_else_is_a_finding() -> None:
+    """Report two documents that differ."""
+    with pytest.raises(AssertionError, match="something else"):
+        require_same_challenge(("a",), ("b",))
+
+
+@pytest.mark.parametrize("check", ["strict_json", "cohort", "plan", "challenge"])
 def test_the_launchers_hand_over_the_tested_checks(check: str) -> None:
     """Let the image's launchers name the checks that the tests run, and nothing else."""
     loop, _, rest = BUILD.partition("<<LAUNCHER\n")
-    assert "\nfor check in strict_json cohort plan; do\n" in loop
+    assert "\nfor check in strict_json cohort plan challenge; do\n" in loop
     launcher = rest.partition("LAUNCHER\n")[0].replace("$check", check)
     assert f"from fuzz_checks import check_{check}\n" in launcher
     assert launcher.endswith(f"atheris.Setup(sys.argv, check_{check})\natheris.Fuzz()\n")
 
 
 def test_the_engine_starts_from_sound_documents(tmp_path: Path) -> None:
-    """Write every JSON file of the wheel cases once, a cohort that is scored and a sound plan among them."""
+    """Write every JSON file of the wheel cases once, a cohort, a plan and a challenge among them."""
     cases = ROOT / "tools/wheel_boundary_cases.json"
     archive = tmp_path / "seeds.zip"
     count = write_seeds(cases, archive)
     with zipfile.ZipFile(archive) as stored:
         documents = [stored.read(name) for name in stored.namelist()]
     assert len(set(documents)) == len(documents) == count
-    for check, comparison in ((check_cohort, require_same_score), (check_plan, require_same_plan)):
+    compared: list[tuple[Callable[[bytes], None], Callable[..., None]]] = [
+        (check_cohort, require_same_score),
+        (check_plan, require_same_plan),
+        (check_challenge, require_same_challenge),
+    ]
+    for check, comparison in compared:
         assert any(_reached(check, document, comparison.__code__) for document in documents)
 
 
@@ -198,6 +225,6 @@ def test_the_image_writes_the_starting_documents(tmp_path: Path) -> None:
         "PYTHONDONTWRITEBYTECODE": "1",
     }
     subprocess.run(["/bin/bash", "-euc", command], cwd=ROOT, env=environment, check=True)
-    for check in ("cohort", "plan"):
+    for check in ("cohort", "plan", "challenge"):
         with zipfile.ZipFile(tmp_path / f"fuzz_{check}_seed_corpus.zip") as stored:
             assert "0.json" in stored.namelist()

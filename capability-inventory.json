@@ -73,6 +73,37 @@
       "schema_ids_qualified": [
         "probantia_experiments.improvement_plan.v1"
       ]
+    },
+    {
+      "capability_id": "planted-challenge",
+      "evidence": {
+        "coverage_scope": "src/probantia_experiments",
+        "test_modules": [
+          "tests/test_binomial_tails.py",
+          "tests/test_challenge.py",
+          "tests/test_challenge_command.py",
+          "tests/test_challenge_form.py",
+          "tests/test_challenge_properties.py"
+        ],
+        "validation_anchor": "planted-challenge"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_experiments.challenge",
+      "public_entry_points": [
+        "check",
+        "decide",
+        "main",
+        "recipes_needed",
+        "score",
+        "seal"
+      ],
+      "schema_ids_qualified": [
+        "probantia_experiments.planted_challenge_answers.v1",
+        "probantia_experiments.planted_challenge_draft.v1",
+        "probantia_experiments.planted_challenge_key.v1",
+        "probantia_experiments.planted_challenge_score.v1",
+        "probantia_experiments.planted_challenge_set.v1"
+      ]
     }
   ],
   "claims": [],
@@ -81,11 +112,16 @@
   "qualified_owned_schema_ids": [
     "probantia_experiments.improvement_cohort.v1",
     "probantia_experiments.improvement_plan.v1",
-    "probantia_experiments.improvement_score.v1"
+    "probantia_experiments.improvement_score.v1",
+    "probantia_experiments.planted_challenge_answers.v1",
+    "probantia_experiments.planted_challenge_draft.v1",
+    "probantia_experiments.planted_challenge_key.v1",
+    "probantia_experiments.planted_challenge_score.v1",
+    "probantia_experiments.planted_challenge_set.v1"
   ],
   "repository_name": "PROBANTIA-EXPERIMENTS",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "9a3412d4d828f7367dffe781e44fd810f0b803996c84250e30cb6d217ca93df4"
+    "sha256": "b52913362b2a5f085ca76e3498ae3fcc8f282d3cc5e3a55ad4fc6cc73c8b6656"
   }
 }

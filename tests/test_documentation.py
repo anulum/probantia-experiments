@@ -365,7 +365,6 @@ def test_valid_local_or_external_link_syntax_is_not_external_availability(
         ("RWARCH-01", "private_or_provenance_text_visible"),
         ("10.99999/example", "unsupported_publication_claim"),
         ("probantia-experiments inspect", "unsupported_publication_claim"),
-        ("probantia-experiments challenge", "unsupported_publication_claim"),
         ("PROBANTIA-EXPERIMENTS SCORE", "unsupported_publication_claim"),
         ("pip install probantia_experiments", "unsupported_publication_claim"),
         (
@@ -490,9 +489,7 @@ def test_a_changelog_of_another_form_is_refused(candidate: Path, change: str) ->
 def test_required_initial_nonclaim_cannot_silently_disappear(candidate: Path) -> None:
     """Refuse removal of the current explicit unsupported runtime boundary."""
     path = candidate / "README.md"
-    path.write_text(
-        path.read_text().replace("There is no inspect or challenge command", "Changed boundary")
-    )
+    path.write_text(path.read_text().replace("There is no inspect command", "Changed boundary"))
     assert "initial_nonclaim_missing" in _codes(candidate)[1]
 
 

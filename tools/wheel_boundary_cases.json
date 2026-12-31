@@ -12,7 +12,8 @@
         "capabilities": [
           "experiment-harness",
           "improvement-score",
-          "improvement-study"
+          "improvement-study",
+          "planted-challenge"
         ],
         "claims": [],
         "evidence_maturity": "computational_prototype",
@@ -243,6 +244,130 @@
       "exit": 4,
       "files": {},
       "name": "study-arguments",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "challenge",
+        "score",
+        "set.json",
+        "key.json",
+        "answers.json"
+      ],
+      "exit": 0,
+      "files": {
+        "answers.json": "{\"schema_id\": \"probantia_experiments.planted_challenge_answers.v1\", \"set_sha256\": \"0e635b05ad741fad3a14030029f4914b902efb9e3f4b43476341ec6590bd5414\", \"runner\": \"runner\", \"answers\": [{\"sha256\": \"3583f867c6cb0be27ed51e82697f32dd88e8896157dedb3deb7098c5522d6a4a\", \"answer\": \"refused\"}, {\"sha256\": \"406c1f0253118829d55a28894e4d88c91faa47810ec526d64fd8ff367254ae76\", \"answer\": \"accepted\"}, {\"sha256\": \"41b570898207d21bea799767564e1322bffab8af8e2910ef74316d6c1b2a6e97\", \"answer\": \"refused\"}, {\"sha256\": \"689c0fc360b9d0fe4e5a33d8347b036f7c539edb57c67c28912d1abe06566be1\", \"answer\": \"refused\"}, {\"sha256\": \"a14c15de6b2e48c952c7d9f3c4c92d757cec1d09e73ddfdf300a41165ef64622\", \"answer\": \"refused\"}, {\"sha256\": \"a2072220f17f9b9dbe0d065a4d4618910fa9f63ee6be2806f5574d987ac2b9c9\", \"answer\": \"accepted\"}, {\"sha256\": \"b3cf8c26a1aea31fd89a5e5ae895815cf6c4ce9f63c082e2385443f34ae56193\", \"answer\": \"accepted\"}, {\"sha256\": \"ba7279848507ce87ed401b12f0bb35e44a2e9350aa133f3880f8f9bf8b55f374\", \"answer\": \"accepted\"}, {\"sha256\": \"be21067f2bba06c73f97f52edf698124e2502cd36c3b674833620c81f7986d97\", \"answer\": \"refused\"}, {\"sha256\": \"effa65a547eb8e5ed855a71fac98ceca5bf208a60c3c36b8cf2133601fe2d379\", \"answer\": \"accepted\"}]}",
+        "key.json": "{\"schema_id\": \"probantia_experiments.planted_challenge_key.v1\", \"salt\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"cases\": [{\"sha256\": \"3583f867c6cb0be27ed51e82697f32dd88e8896157dedb3deb7098c5522d6a4a\", \"recipe\": \"wrong_unit-1\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"406c1f0253118829d55a28894e4d88c91faa47810ec526d64fd8ff367254ae76\", \"recipe\": \"sound-0\", \"defect\": null}, {\"sha256\": \"41b570898207d21bea799767564e1322bffab8af8e2910ef74316d6c1b2a6e97\", \"recipe\": \"wrong_unit-0\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"689c0fc360b9d0fe4e5a33d8347b036f7c539edb57c67c28912d1abe06566be1\", \"recipe\": \"wrong_unit-2\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"a14c15de6b2e48c952c7d9f3c4c92d757cec1d09e73ddfdf300a41165ef64622\", \"recipe\": \"wrong_unit-4\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"a2072220f17f9b9dbe0d065a4d4618910fa9f63ee6be2806f5574d987ac2b9c9\", \"recipe\": \"sound-3\", \"defect\": null}, {\"sha256\": \"b3cf8c26a1aea31fd89a5e5ae895815cf6c4ce9f63c082e2385443f34ae56193\", \"recipe\": \"sound-1\", \"defect\": null}, {\"sha256\": \"ba7279848507ce87ed401b12f0bb35e44a2e9350aa133f3880f8f9bf8b55f374\", \"recipe\": \"sound-4\", \"defect\": null}, {\"sha256\": \"be21067f2bba06c73f97f52edf698124e2502cd36c3b674833620c81f7986d97\", \"recipe\": \"wrong_unit-3\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"effa65a547eb8e5ed855a71fac98ceca5bf208a60c3c36b8cf2133601fe2d379\", \"recipe\": \"sound-2\", \"defect\": null}]}",
+        "set.json": "{\"schema_id\": \"probantia_experiments.planted_challenge_set.v1\", \"name\": \"synthetic-challenge\", \"subject\": {\"name\": \"made-up-check\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}, \"planter\": \"planter\", \"realiser\": \"realiser\", \"rule\": {\"alpha\": \"0.05\", \"maximum_false_alarms\": \"0.5\", \"minimum_noticed\": {\"wrong_unit\": \"0.5\"}}, \"cases\": [\"3583f867c6cb0be27ed51e82697f32dd88e8896157dedb3deb7098c5522d6a4a\", \"406c1f0253118829d55a28894e4d88c91faa47810ec526d64fd8ff367254ae76\", \"41b570898207d21bea799767564e1322bffab8af8e2910ef74316d6c1b2a6e97\", \"689c0fc360b9d0fe4e5a33d8347b036f7c539edb57c67c28912d1abe06566be1\", \"a14c15de6b2e48c952c7d9f3c4c92d757cec1d09e73ddfdf300a41165ef64622\", \"a2072220f17f9b9dbe0d065a4d4618910fa9f63ee6be2806f5574d987ac2b9c9\", \"b3cf8c26a1aea31fd89a5e5ae895815cf6c4ce9f63c082e2385443f34ae56193\", \"ba7279848507ce87ed401b12f0bb35e44a2e9350aa133f3880f8f9bf8b55f374\", \"be21067f2bba06c73f97f52edf698124e2502cd36c3b674833620c81f7986d97\", \"effa65a547eb8e5ed855a71fac98ceca5bf208a60c3c36b8cf2133601fe2d379\"], \"commitment_sha256\": \"c425013e3f8e77e18480e3a547f2311182a88a7af1c6a784b3239f7373d8aea9\"}"
+      },
+      "name": "challenge-held",
+      "report": {
+        "classes": {
+          "wrong_unit": {
+            "finding": "held",
+            "recipes": 5,
+            "right": 5,
+            "wrong": []
+          }
+        },
+        "commitment_sha256": "c425013e3f8e77e18480e3a547f2311182a88a7af1c6a784b3239f7373d8aea9",
+        "outcome": "held",
+        "separate_runner": true,
+        "status": "scored",
+        "unanswered": 0,
+        "without_defect": {
+          "finding": "held",
+          "recipes": 5,
+          "right": 5,
+          "wrong": []
+        }
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "challenge",
+        "score",
+        "set.json",
+        "key.json",
+        "answers.json"
+      ],
+      "exit": 0,
+      "files": {
+        "answers.json": "{\"schema_id\": \"probantia_experiments.planted_challenge_answers.v1\", \"set_sha256\": \"0e635b05ad741fad3a14030029f4914b902efb9e3f4b43476341ec6590bd5414\", \"runner\": \"runner\", \"answers\": [{\"sha256\": \"3583f867c6cb0be27ed51e82697f32dd88e8896157dedb3deb7098c5522d6a4a\", \"answer\": \"refused\"}, {\"sha256\": \"406c1f0253118829d55a28894e4d88c91faa47810ec526d64fd8ff367254ae76\", \"answer\": \"accepted\"}, {\"sha256\": \"41b570898207d21bea799767564e1322bffab8af8e2910ef74316d6c1b2a6e97\", \"answer\": \"refused\"}, {\"sha256\": \"689c0fc360b9d0fe4e5a33d8347b036f7c539edb57c67c28912d1abe06566be1\", \"answer\": \"accepted\"}, {\"sha256\": \"a14c15de6b2e48c952c7d9f3c4c92d757cec1d09e73ddfdf300a41165ef64622\", \"answer\": \"refused\"}, {\"sha256\": \"a2072220f17f9b9dbe0d065a4d4618910fa9f63ee6be2806f5574d987ac2b9c9\", \"answer\": \"accepted\"}, {\"sha256\": \"b3cf8c26a1aea31fd89a5e5ae895815cf6c4ce9f63c082e2385443f34ae56193\", \"answer\": \"accepted\"}, {\"sha256\": \"ba7279848507ce87ed401b12f0bb35e44a2e9350aa133f3880f8f9bf8b55f374\", \"answer\": \"accepted\"}, {\"sha256\": \"be21067f2bba06c73f97f52edf698124e2502cd36c3b674833620c81f7986d97\", \"answer\": \"refused\"}, {\"sha256\": \"effa65a547eb8e5ed855a71fac98ceca5bf208a60c3c36b8cf2133601fe2d379\", \"answer\": \"accepted\"}]}",
+        "key.json": "{\"schema_id\": \"probantia_experiments.planted_challenge_key.v1\", \"salt\": \"5555555555555555555555555555555555555555555555555555555555555555\", \"cases\": [{\"sha256\": \"3583f867c6cb0be27ed51e82697f32dd88e8896157dedb3deb7098c5522d6a4a\", \"recipe\": \"wrong_unit-1\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"406c1f0253118829d55a28894e4d88c91faa47810ec526d64fd8ff367254ae76\", \"recipe\": \"sound-0\", \"defect\": null}, {\"sha256\": \"41b570898207d21bea799767564e1322bffab8af8e2910ef74316d6c1b2a6e97\", \"recipe\": \"wrong_unit-0\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"689c0fc360b9d0fe4e5a33d8347b036f7c539edb57c67c28912d1abe06566be1\", \"recipe\": \"wrong_unit-2\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"a14c15de6b2e48c952c7d9f3c4c92d757cec1d09e73ddfdf300a41165ef64622\", \"recipe\": \"wrong_unit-4\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"a2072220f17f9b9dbe0d065a4d4618910fa9f63ee6be2806f5574d987ac2b9c9\", \"recipe\": \"sound-3\", \"defect\": null}, {\"sha256\": \"b3cf8c26a1aea31fd89a5e5ae895815cf6c4ce9f63c082e2385443f34ae56193\", \"recipe\": \"sound-1\", \"defect\": null}, {\"sha256\": \"ba7279848507ce87ed401b12f0bb35e44a2e9350aa133f3880f8f9bf8b55f374\", \"recipe\": \"sound-4\", \"defect\": null}, {\"sha256\": \"be21067f2bba06c73f97f52edf698124e2502cd36c3b674833620c81f7986d97\", \"recipe\": \"wrong_unit-3\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"effa65a547eb8e5ed855a71fac98ceca5bf208a60c3c36b8cf2133601fe2d379\", \"recipe\": \"sound-2\", \"defect\": null}]}",
+        "set.json": "{\"schema_id\": \"probantia_experiments.planted_challenge_set.v1\", \"name\": \"synthetic-challenge\", \"subject\": {\"name\": \"made-up-check\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}, \"planter\": \"planter\", \"realiser\": \"realiser\", \"rule\": {\"alpha\": \"0.05\", \"maximum_false_alarms\": \"0.5\", \"minimum_noticed\": {\"wrong_unit\": \"0.5\"}}, \"cases\": [\"3583f867c6cb0be27ed51e82697f32dd88e8896157dedb3deb7098c5522d6a4a\", \"406c1f0253118829d55a28894e4d88c91faa47810ec526d64fd8ff367254ae76\", \"41b570898207d21bea799767564e1322bffab8af8e2910ef74316d6c1b2a6e97\", \"689c0fc360b9d0fe4e5a33d8347b036f7c539edb57c67c28912d1abe06566be1\", \"a14c15de6b2e48c952c7d9f3c4c92d757cec1d09e73ddfdf300a41165ef64622\", \"a2072220f17f9b9dbe0d065a4d4618910fa9f63ee6be2806f5574d987ac2b9c9\", \"b3cf8c26a1aea31fd89a5e5ae895815cf6c4ce9f63c082e2385443f34ae56193\", \"ba7279848507ce87ed401b12f0bb35e44a2e9350aa133f3880f8f9bf8b55f374\", \"be21067f2bba06c73f97f52edf698124e2502cd36c3b674833620c81f7986d97\", \"effa65a547eb8e5ed855a71fac98ceca5bf208a60c3c36b8cf2133601fe2d379\"], \"commitment_sha256\": \"c425013e3f8e77e18480e3a547f2311182a88a7af1c6a784b3239f7373d8aea9\"}"
+      },
+      "name": "challenge-undecided",
+      "report": {
+        "classes": {
+          "wrong_unit": {
+            "finding": "undecided",
+            "recipes": 5,
+            "right": 4,
+            "wrong": [
+              "wrong_unit-2"
+            ]
+          }
+        },
+        "outcome": "undecided"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "challenge",
+        "score",
+        "set.json",
+        "key.json",
+        "answers.json"
+      ],
+      "exit": 2,
+      "files": {
+        "answers.json": "{\"schema_id\": \"probantia_experiments.planted_challenge_answers.v1\", \"set_sha256\": \"0e635b05ad741fad3a14030029f4914b902efb9e3f4b43476341ec6590bd5414\", \"runner\": \"runner\", \"answers\": [{\"sha256\": \"3583f867c6cb0be27ed51e82697f32dd88e8896157dedb3deb7098c5522d6a4a\", \"answer\": \"refused\"}, {\"sha256\": \"406c1f0253118829d55a28894e4d88c91faa47810ec526d64fd8ff367254ae76\", \"answer\": \"accepted\"}, {\"sha256\": \"41b570898207d21bea799767564e1322bffab8af8e2910ef74316d6c1b2a6e97\", \"answer\": \"refused\"}, {\"sha256\": \"689c0fc360b9d0fe4e5a33d8347b036f7c539edb57c67c28912d1abe06566be1\", \"answer\": \"refused\"}, {\"sha256\": \"a14c15de6b2e48c952c7d9f3c4c92d757cec1d09e73ddfdf300a41165ef64622\", \"answer\": \"refused\"}, {\"sha256\": \"a2072220f17f9b9dbe0d065a4d4618910fa9f63ee6be2806f5574d987ac2b9c9\", \"answer\": \"accepted\"}, {\"sha256\": \"b3cf8c26a1aea31fd89a5e5ae895815cf6c4ce9f63c082e2385443f34ae56193\", \"answer\": \"accepted\"}, {\"sha256\": \"ba7279848507ce87ed401b12f0bb35e44a2e9350aa133f3880f8f9bf8b55f374\", \"answer\": \"accepted\"}, {\"sha256\": \"be21067f2bba06c73f97f52edf698124e2502cd36c3b674833620c81f7986d97\", \"answer\": \"refused\"}, {\"sha256\": \"effa65a547eb8e5ed855a71fac98ceca5bf208a60c3c36b8cf2133601fe2d379\", \"answer\": \"accepted\"}]}",
+        "key.json": "{\"schema_id\": \"probantia_experiments.planted_challenge_key.v1\", \"salt\": \"6666666666666666666666666666666666666666666666666666666666666666\", \"cases\": [{\"sha256\": \"3583f867c6cb0be27ed51e82697f32dd88e8896157dedb3deb7098c5522d6a4a\", \"recipe\": \"wrong_unit-1\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"406c1f0253118829d55a28894e4d88c91faa47810ec526d64fd8ff367254ae76\", \"recipe\": \"sound-0\", \"defect\": null}, {\"sha256\": \"41b570898207d21bea799767564e1322bffab8af8e2910ef74316d6c1b2a6e97\", \"recipe\": \"wrong_unit-0\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"689c0fc360b9d0fe4e5a33d8347b036f7c539edb57c67c28912d1abe06566be1\", \"recipe\": \"wrong_unit-2\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"a14c15de6b2e48c952c7d9f3c4c92d757cec1d09e73ddfdf300a41165ef64622\", \"recipe\": \"wrong_unit-4\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"a2072220f17f9b9dbe0d065a4d4618910fa9f63ee6be2806f5574d987ac2b9c9\", \"recipe\": \"sound-3\", \"defect\": null}, {\"sha256\": \"b3cf8c26a1aea31fd89a5e5ae895815cf6c4ce9f63c082e2385443f34ae56193\", \"recipe\": \"sound-1\", \"defect\": null}, {\"sha256\": \"ba7279848507ce87ed401b12f0bb35e44a2e9350aa133f3880f8f9bf8b55f374\", \"recipe\": \"sound-4\", \"defect\": null}, {\"sha256\": \"be21067f2bba06c73f97f52edf698124e2502cd36c3b674833620c81f7986d97\", \"recipe\": \"wrong_unit-3\", \"defect\": \"wrong_unit\"}, {\"sha256\": \"effa65a547eb8e5ed855a71fac98ceca5bf208a60c3c36b8cf2133601fe2d379\", \"recipe\": \"sound-2\", \"defect\": null}]}",
+        "set.json": "{\"schema_id\": \"probantia_experiments.planted_challenge_set.v1\", \"name\": \"synthetic-challenge\", \"subject\": {\"name\": \"made-up-check\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}, \"planter\": \"planter\", \"realiser\": \"realiser\", \"rule\": {\"alpha\": \"0.05\", \"maximum_false_alarms\": \"0.5\", \"minimum_noticed\": {\"wrong_unit\": \"0.5\"}}, \"cases\": [\"3583f867c6cb0be27ed51e82697f32dd88e8896157dedb3deb7098c5522d6a4a\", \"406c1f0253118829d55a28894e4d88c91faa47810ec526d64fd8ff367254ae76\", \"41b570898207d21bea799767564e1322bffab8af8e2910ef74316d6c1b2a6e97\", \"689c0fc360b9d0fe4e5a33d8347b036f7c539edb57c67c28912d1abe06566be1\", \"a14c15de6b2e48c952c7d9f3c4c92d757cec1d09e73ddfdf300a41165ef64622\", \"a2072220f17f9b9dbe0d065a4d4618910fa9f63ee6be2806f5574d987ac2b9c9\", \"b3cf8c26a1aea31fd89a5e5ae895815cf6c4ce9f63c082e2385443f34ae56193\", \"ba7279848507ce87ed401b12f0bb35e44a2e9350aa133f3880f8f9bf8b55f374\", \"be21067f2bba06c73f97f52edf698124e2502cd36c3b674833620c81f7986d97\", \"effa65a547eb8e5ed855a71fac98ceca5bf208a60c3c36b8cf2133601fe2d379\"], \"commitment_sha256\": \"c425013e3f8e77e18480e3a547f2311182a88a7af1c6a784b3239f7373d8aea9\"}"
+      },
+      "name": "challenge-another-key",
+      "report": {
+        "code": "another_key",
+        "file": "KEY",
+        "status": "refused"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "challenge",
+        "seal",
+        "draft.json",
+        "files",
+        "new"
+      ],
+      "exit": 3,
+      "files": {
+        "draft.json": "{\"name\": \"synthetic-challenge\", \"subject\": {\"name\": \"made-up-check\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}, \"planter\": \"planter\", \"realiser\": \"realiser\", \"rule\": {\"alpha\": \"0.05\", \"maximum_false_alarms\": \"0.5\", \"minimum_noticed\": {\"wrong_unit\": \"0.5\"}}, \"schema_id\": \"probantia_experiments.planted_challenge_draft.v1\", \"files\": [{\"file\": \"sound-0.txt\", \"recipe\": \"sound-0\", \"defect\": null}, {\"file\": \"sound-1.txt\", \"recipe\": \"sound-1\", \"defect\": null}, {\"file\": \"sound-2.txt\", \"recipe\": \"sound-2\", \"defect\": null}, {\"file\": \"sound-3.txt\", \"recipe\": \"sound-3\", \"defect\": null}, {\"file\": \"sound-4.txt\", \"recipe\": \"sound-4\", \"defect\": null}, {\"file\": \"wrong_unit-0.txt\", \"recipe\": \"wrong_unit-0\", \"defect\": \"wrong_unit\"}, {\"file\": \"wrong_unit-1.txt\", \"recipe\": \"wrong_unit-1\", \"defect\": \"wrong_unit\"}, {\"file\": \"wrong_unit-2.txt\", \"recipe\": \"wrong_unit-2\", \"defect\": \"wrong_unit\"}, {\"file\": \"wrong_unit-3.txt\", \"recipe\": \"wrong_unit-3\", \"defect\": \"wrong_unit\"}, {\"file\": \"wrong_unit-4.txt\", \"recipe\": \"wrong_unit-4\", \"defect\": \"wrong_unit\"}]}"
+      },
+      "name": "challenge-files-missing",
+      "report": {
+        "code": "file_unavailable",
+        "file": "FILES",
+        "status": "unavailable"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "challenge",
+        "check"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "challenge-arguments",
       "report": {
         "code": "invalid_arguments",
         "status": "invalid_invocation"

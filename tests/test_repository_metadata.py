@@ -45,6 +45,16 @@ from probantia_experiments.study import ImprovementStudy, scorer_sha256
 from study_documents import plan
 
 ROOT = Path(__file__).resolve().parents[1]
+CHALLENGE = "probantia_experiments.planted_challenge_"
+#: The refusals that only a planted challenge has.
+CHALLENGE_REFUSALS = {
+    "already_there",
+    "another_key",
+    "another_set",
+    "cases_differ",
+    "duplicate_case",
+    "too_few_recipes",
+}
 SOURCE = ROOT / "tools" / "check_repository_metadata.py"
 INPUTS = (
     "repository-domain.json",
@@ -560,8 +570,8 @@ def test_the_improvement_reference_names_every_outcome_difference_and_refusal() 
     assert _first_column(page, "Code") == list(_words(DifferenceCode))
     refusals = {code for part in get_args(DocumentCode.__value__) for code in _words(part)}
     # Only a value that is no JSON has the first code, and every value here comes out of a document.
-    # Only the plan of a study has the second.
-    refusals -= {"unsupported_value", "another_scorer"}
+    # Only the plan of a study has the second, and only a planted challenge the others.
+    refusals -= {"unsupported_value", "another_scorer", *CHALLENGE_REFUSALS}
     command = {"file_unavailable", "invalid_arguments"}
     assert _first_column(page, "Code in the report") == sorted(refusals | command)
 
@@ -576,6 +586,27 @@ def test_the_study_reference_names_every_ground_state_and_member() -> None:
     _, table = page.split("| Member | Content |\n", 1)
     members = re.findall(r"`(\w+)`", re.sub(r"(?m)^(\|[^|]*\|).*$", r"\1", table.split("\n\n")[0]))
     assert members == [*document]
+
+
+def test_the_challenge_reference_names_every_member_and_refusal() -> None:
+    """Keep the tables of the challenge reference equal to the schemas and to its own refusals."""
+    page = (ROOT / "docs" / "api" / "challenge.md").read_text(encoding="utf-8")
+    draft, score = (
+        json.loads((ROOT / f"schemas/{CHALLENGE}{kind}.v1.schema.json").read_bytes())
+        for kind in ("draft", "score")
+    )
+    members = [
+        set(re.findall(r"`(\w+)`", re.sub(r"(?m)^(\|[^|]*\|).*$", r"\1", rows)))
+        for rows in re.findall(r"^\| Member \|.*\n\|[ :|-]+\|\n((?:\|.*\n)+)", page, re.MULTILINE)
+    ]
+    assert members == [
+        set(draft["properties"]),
+        set(draft["$defs"]["rule"]["properties"]),
+        set(score["properties"]) - {"schema_id", "status"},
+    ]
+    [rows] = re.findall(r"^\| Code \|.*\n\|[ :|-]+\|\n((?:\|.*\n)+)", page, re.MULTILINE)
+    codes = re.findall(r"`(\w+)`", re.sub(r"(?m)^(\|[^|]*\|).*$", r"\1", rows))
+    assert codes == sorted(CHALLENGE_REFUSALS)
 
 
 def _first_column(page: str, title: str) -> list[str]:

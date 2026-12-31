@@ -7,7 +7,7 @@
 # PROBANTIA-EXPERIMENTS — command line
 """Run the ``probantia-experiments`` command: one entry point, one subcommand group per part.
 
-The command carries the project's name and has three groups:
+The command carries the project's name and has four groups:
 
 .. code-block:: text
 
@@ -18,11 +18,14 @@ The command carries the project's name and has three groups:
     probantia-experiments study declare PLAN
     probantia-experiments study ask PLAN FOLDER
     probantia-experiments study compare PLAN FIRST SECOND
+    probantia-experiments challenge seal DRAFT FILES NEW_FOLDER
+    probantia-experiments challenge check BUNDLE
+    probantia-experiments challenge score SET KEY ANSWERS
 
 Everything after the group name goes unchanged to the group's own entry point:
-:func:`probantia_experiments.describe.main`, :func:`probantia_experiments.improvement.main` or
-:func:`probantia_experiments.study.main`. That entry point writes the report and chooses the exit
-code.
+:func:`probantia_experiments.describe.main`, :func:`probantia_experiments.improvement.main`,
+:func:`probantia_experiments.study.main` or :func:`probantia_experiments.challenge.main`. That entry
+point writes the report and chooses the exit code.
 """
 
 from __future__ import annotations
@@ -33,7 +36,7 @@ import sys
 from collections.abc import Sequence
 from typing import Protocol, TextIO
 
-from probantia_experiments import describe, improvement, study
+from probantia_experiments import challenge, describe, improvement, study
 from probantia_experiments._command_report import emit, invalid_invocation
 
 __all__ = ["main", "run"]
@@ -51,6 +54,7 @@ _GROUPS: dict[str, _Group] = {
     "describe": describe.main,
     "improvement": improvement.main,
     "study": study.main,
+    "challenge": challenge.main,
 }
 
 
@@ -60,6 +64,7 @@ _USAGE = (
     "  describe     print the declared state of the project\n"
     "  improvement  score a paired improvement over three alternatives\n"
     "  study        hold results against a frozen plan and let the score decide\n"
+    "  challenge    find out by planted defects whether a check notices them\n"
     "Run 'probantia-experiments GROUP --help' for a group's usage.\n"
     "Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation, 5 a score or results that\n"
     "differ, or results that depart from their plan.\n"

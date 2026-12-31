@@ -25,8 +25,10 @@ from measure import (
     CPU_INFORMATION,
     EPOCHS,
     PROGRAM,
+    RECIPES,
     RECORDS,
     Operation,
+    challenge,
     cohort,
     first_value,
     main,
@@ -37,6 +39,7 @@ from measure import (
 )
 from probantia_experiments import __version__
 from probantia_experiments._strict_json import canonical_bytes
+from probantia_experiments.challenge import score as challenge_score
 from probantia_experiments.improvement import score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,8 +49,16 @@ FEW = ["--warm-up", "1", "--samples", "4", "--rounds", "2"]
 def test_both_implementations_do_the_same_work(tmp_path: Path) -> None:
     """Return the same value, bytes and means from both implementations of every document."""
     rows = operations(tmp_path)
-    assert len(rows) == 10 * len(RECORDS) + 2
-    assert {row.name for row in rows} == {"read", "write", "check", "score", "ask", "start"}
+    assert len(rows) == 12 * len(RECORDS) + 2
+    assert {row.name for row in rows} == {
+        "read",
+        "write",
+        "check",
+        "score",
+        "ask",
+        "decide",
+        "start",
+    }
     assert len({(row.name, row.implementation, row.document_bytes) for row in rows}) == len(rows)
     for package, standard in zip(rows[::2], rows[1::2], strict=True):
         assert (package.name, package.document_bytes) == (standard.name, standard.document_bytes)
@@ -65,6 +76,15 @@ def test_the_timed_cohorts_come_to_a_decision() -> None:
         primary: Any = score(canonical_bytes(cohort(epochs)))["primary"]
         assert primary["outcome"] == "practically_established"
         assert primary["inference"]["k"] == epochs
+
+
+def test_the_timed_challenges_come_to_a_decision(tmp_path: Path) -> None:
+    """Time the whole way to a finding, with as few recipes as can hold among them."""
+    for recipes in RECIPES:
+        folder = tmp_path / str(recipes)
+        folder.mkdir()
+        found: Any = challenge_score(*challenge(folder, recipes))
+        assert (found["outcome"], found["without_defect"]["recipes"]) == ("held", recipes)
 
 
 def test_the_timed_step_runs_to_its_end_and_every_document_is_checked(tmp_path: Path) -> None:
@@ -131,7 +151,7 @@ def test_the_report_names_its_origin(tmp_path: Path) -> None:
     assert machine["processors"] and machine["platform"] and machine["architecture"]
     assert machine["python"].startswith("CPython 3.")
     assert len(machine["load_before"]) == len(machine["load_after"]) == 3
-    assert len(report["rows"]) == 10 * len(RECORDS) + 2
+    assert len(report["rows"]) == 12 * len(RECORDS) + 2
     for row in report["rows"]:
         order = ["minimum_ns", "p50_ns", "p95_ns", "p99_ns", "maximum_ns"]
         figures = [row[name] for name in order]

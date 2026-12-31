@@ -15,8 +15,8 @@ This checkout's repository foundation is under qualification. Another repository
 **Not qualified here:**
 
 - any adapter schema;
-- any inspector or challenge;
-- the experiment harness, the improvement score and the improvement study, beyond what their sections state;
+- any inspector;
+- the experiment harness, the improvement score, the improvement study and the planted challenge, beyond what their sections state;
 - any experiment.
 
 ## Experiment harness
@@ -72,6 +72,22 @@ The third implemented capability is the study that holds results against a froze
 
 **Limits.** Every plan and every result of the tests is synthetic; no study has run. A study compares two documents. It does not show that the plan is older than the values, that the stated reasons are true, that the installed source files are the ones that ran, or anything that a score does not show. The reference page, `docs/api/study.md`, lists the limits.
 
+## Planted challenge
+
+The fourth implemented capability is the planted challenge, `probantia_experiments.challenge`, run as `probantia-experiments challenge seal|check|score` through the command module.
+
+**What its tests establish** (`tests/test_binomial_tails.py`, `tests/test_challenge.py`, `tests/test_challenge_command.py`, `tests/test_challenge_form.py`, `tests/test_challenge_properties.py`):
+
+- what is handed over names each file by its digest, in ascending order, and holds no name of a file or a recipe;
+- the key is bound by the digest of its canonical form, every key has random bytes of its own, and a key, answers or files that belong to another set are refused;
+- over generated numbers both tails are the sums of probabilities that are added up trial by trial;
+- one more right recipe never lowers a finding, and no number of right recipes refuses both hypotheses at a level below one half;
+- a class has enough recipes exactly when a check without a mistake can hold, and a draft with fewer is refused;
+- over generated challenges and answers the counts, the findings and the outcome are those that the tests compute themselves; a recipe with one wrong file is wrong, and an unanswered file counts against the check;
+- the readers and the hosted JSON Schemas give one answer to each listed fault, except for the rules that the descriptions of the schemas leave to the readers.
+
+**Limits.** Every challenge of the tests is made up; no check of an experiment has been tested by one. A score speaks about the classes and the recipes that were planted. It does not show that the set is older than the answers or that the key was opened last, or that the parties are who they say. The reference page, `docs/api/challenge.md`, lists the limits.
+
 ## Maintained scope
 
 The Python repository controls and their dedicated tests are enrolled in:
@@ -98,7 +114,7 @@ The Python repository controls and their dedicated tests are enrolled in:
 - **Inspection.** A passing inspection shows integrity and completeness, not domain correctness.
 - **Workflows.** A static workflow policy check is not hosted execution.
 
-**Proved statements.** Nine statements about the canonical form, integers, exit codes and the packaged descriptor are proved with Lean, and the tests compare the package with the proved functions on 274 cases. The page `docs/proofs.md` names each statement and what stays outside.
+**Proved statements.** Fourteen statements about the canonical form, integers, exit codes, the packaged descriptor and the decision of a planted challenge are proved with Lean, and the tests compare the package with the proved functions on 802 cases. The page `docs/proofs.md` names each statement and what stays outside.
 
 **The maintained repository controls do not establish:**
 

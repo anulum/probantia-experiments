@@ -22,7 +22,7 @@ Foundation qualification is in progress.
 
 ## Implemented capabilities
 
-The package has three capabilities, the [experiment harness](api/harness.md), the [improvement score](api/improvement.md) and the [improvement study](api/study.md). The study rests on the score. The harness and these two do not import each other.
+The package has four capabilities, the [experiment harness](api/harness.md), the [improvement score](api/improvement.md), the [improvement study](api/study.md) and the [planted challenge](api/challenge.md). The study rests on the score. Otherwise none of the four imports another.
 
 ### The harness
 
@@ -55,13 +55,21 @@ Below them lie modules without a public interface: the secondary estimates above
 
 The reader of the plan lies below it and shares the form of the rule with the reader of the cohort. The study computes no number of its own: the outcome, the bounds and the estimates are those of the score. It imports `probantia_admission.adapter` for the words of the protocol. Probantia finds a study by an entry point of the group `probantia.experiments`; this package declares none, because it holds no plan.
 
+### The challenge
+
+| Module | Responsibility |
+| --- | --- |
+| `probantia_experiments.challenge` | Seals a challenge, holds a bundle against its set and scores the answers of a check |
+
+Below it lie the readers of its documents and the exact binomial tails. It writes new files with the function that also keeps the secret of the harness.
+
 ## Intended domain boundaries
 
 | Record | Responsibility | Required evidence |
 | --- | --- | --- |
 | Adapter declaration | One experiment's adapter | Protocol version and pinned distribution digest |
 | Inspection report | What was checked | Bound parameter digests and every refusal |
-| Planted challenge set | Can a check be fooled | Commitment before the cycle and a separate realising actor |
+| Planted challenge | Does the check of an experiment notice defects | A set sealed before the cycle, a separate realising actor and the proven order of set, answers and key |
 | Scorer projection | A score in the benchmark format | Numeric environment and projection digest |
 
 ## Isolation
@@ -77,14 +85,18 @@ Implemented as prototypes, each hosted in `schemas/` and shipped with the packag
 - `probantia_experiments.improvement_cohort.v1`
 - `probantia_experiments.improvement_plan.v1`
 - `probantia_experiments.improvement_score.v1`
+- `probantia_experiments.planted_challenge_answers.v1`
+- `probantia_experiments.planted_challenge_draft.v1`
+- `probantia_experiments.planted_challenge_key.v1`
+- `probantia_experiments.planted_challenge_score.v1`
+- `probantia_experiments.planted_challenge_set.v1`
 
 Planned:
 
 - `probantia_experiments.adapter_declaration.v1`
 - `probantia_experiments.inspection_report.v1`
-- `probantia_experiments.planted_challenge_set.v1`
 - `probantia_experiments.scorer_projection.v1`
 
-The planned identifiers are declarations. None of these four is registered or qualified here.
+The planned identifiers are declarations. None of these three is registered or qualified here.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

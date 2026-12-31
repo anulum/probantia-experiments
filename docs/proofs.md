@@ -14,7 +14,7 @@ Some statements that this documentation makes about the package are proved with 
 
 A proof speaks about a function written in Lean, not about the Python text. Two things join them:
 
-- **The same cases.** The proved functions answer 274 cases, which make up small complete families: for example every order of four keys, or a descriptor with each of its fields left out or replaced by other values. The answers are tracked in `tests/proved_cases.json`. A test gives every case to the functions of the package and compares the answers, on every supported CPython.
+- **The same cases.** The proved functions answer 802 cases, which make up small complete families: for example every order of four keys, a descriptor with each of its fields left out or replaced by other values, or every number of right recipes in classes of up to eight. The answers are tracked in `tests/proved_cases.json`. A test gives every case to the functions of the package and compares the answers, on every supported CPython.
 - **The same check for both.** The workflow *Proofs* builds the proofs with a pinned release of Lean, lets Lean compute the answers again and refuses a tracked file that differs.
 
 ## The statements
@@ -32,11 +32,17 @@ The names stand in `proofs/Proofs/`, below the namespace `Proofs`.
 | An accepted descriptor names this repository, the maturity `computational_prototype`, exactly the capabilities that the package implements with the schemas they own, and no claim. | `Describe.described_bounded` | `describe` |
 | A descriptor that differs in one of these five fields is refused. | `Describe.other_refused` | `describe` |
 | Every report names this repository, the maturity `computational_prototype`, exactly the implemented capabilities and their schemas, and no claim. | `Describe.report_exact` | `describe` |
+| The weights of all numbers of right recipes add up to the whole, so both tails of a planted challenge are parts of one distribution. | `Challenge.weights_whole` | the decision of a challenge |
+| No number of right recipes speaks against both hypotheses, so a class never holds and fails. | `Challenge.never_both` | the same |
+| One more right recipe never lowers a finding. | `Challenge.never_lowers` | the same |
+| A challenge holds exactly when each of its questions holds. | `Challenge.outcome_held` | the outcome of a challenge |
+| A challenge fails exactly when one of its questions failed. | `Challenge.outcome_failed` | the same |
 
-Three of them have a condition, which the package checks by itself:
+Four of them have a condition, which the package checks by itself:
 
 - no object repeats a key (the first two statements); the strict JSON reader refuses such a document;
-- an integer is written as JSON writes it, without a zero in front of another digit (`Integers.read_exact`); the strict JSON reader refuses any other text.
+- an integer is written as JSON writes it, without a zero in front of another digit (`Integers.read_exact`); the strict JSON reader refuses any other text;
+- the level is below one half (`Challenge.never_both`); the reader of a challenge refuses any other level.
 
 `proofs/Proofs/Audit.lean` lists the same names. It refuses to build when one of them is no theorem, or when any declaration of these files rests on more than the three axioms of Lean's own library, `propext`, `Classical.choice` and `Quot.sound`. An unfinished proof and a proof by running compiled code both rest on other ones.
 
@@ -44,7 +50,7 @@ Three of them have a condition, which the package checks by itself:
 
 - **The Python text itself.** The cases show agreement on the inputs that they list. For other inputs it is an inference from the likeness of both functions, which a reader can compare.
 - **The syntax of JSON, files and processes.** The proofs begin with a value that has been read, and with a report that was written or not.
-- **The score of an improvement and the launch of a step.** Tests show their rules; no statement about them is proved.
+- **The score of an improvement, the launch of a step, and what a challenge seals and counts.** Tests show their rules; no statement about them is proved.
 - **Everything that is planned.** A statement about a function that does not exist yet would describe a wish.
 
 ## Build the proofs

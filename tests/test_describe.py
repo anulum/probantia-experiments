@@ -43,12 +43,18 @@ def test_the_description_names_the_capability_and_claims_nothing() -> None:
         "experiment-harness",
         "improvement-score",
         "improvement-study",
+        "planted-challenge",
     ]
     assert report["claims"] == []
     assert report["qualified_owned_schema_ids"] == [
         "probantia_experiments.improvement_cohort.v1",
         "probantia_experiments.improvement_plan.v1",
         "probantia_experiments.improvement_score.v1",
+        "probantia_experiments.planted_challenge_answers.v1",
+        "probantia_experiments.planted_challenge_draft.v1",
+        "probantia_experiments.planted_challenge_key.v1",
+        "probantia_experiments.planted_challenge_score.v1",
+        "probantia_experiments.planted_challenge_set.v1",
     ]
     assert report["planned_owned_schema_ids"] == [
         "probantia_experiments.adapter_declaration.v1",
@@ -56,6 +62,10 @@ def test_the_description_names_the_capability_and_claims_nothing() -> None:
         "probantia_experiments.improvement_plan.v1",
         "probantia_experiments.improvement_score.v1",
         "probantia_experiments.inspection_report.v1",
+        "probantia_experiments.planted_challenge_answers.v1",
+        "probantia_experiments.planted_challenge_draft.v1",
+        "probantia_experiments.planted_challenge_key.v1",
+        "probantia_experiments.planted_challenge_score.v1",
         "probantia_experiments.planted_challenge_set.v1",
         "probantia_experiments.scorer_projection.v1",
     ]

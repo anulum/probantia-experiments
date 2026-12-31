@@ -8,6 +8,7 @@
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 import Proofs.Canonical
+import Proofs.Challenge
 import Proofs.Describe
 import Proofs.ExitCode
 import Proofs.Integers
@@ -26,7 +27,12 @@ def statements : List Name := [
   ``Proofs.ExitCode.run_exact,
   ``Proofs.Describe.described_bounded,
   ``Proofs.Describe.other_refused,
-  ``Proofs.Describe.report_exact]
+  ``Proofs.Describe.report_exact,
+  ``Proofs.Challenge.weights_whole,
+  ``Proofs.Challenge.never_both,
+  ``Proofs.Challenge.never_lowers,
+  ``Proofs.Challenge.outcome_held,
+  ``Proofs.Challenge.outcome_failed]
 
 /-- The axioms of Lean's library; `sorryAx` and the axioms of compiled code are none of them. -/
 def admitted : List Name := [``propext, ``Classical.choice, ``Quot.sound]

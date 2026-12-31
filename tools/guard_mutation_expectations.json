@@ -488,6 +488,91 @@
         "tests/test_study.py",
         "tests/test_study_command.py"
       ]
+    },
+    {
+      "decisions": 2,
+      "guards": [],
+      "path": "src/probantia_experiments/_binomial_tails.py",
+      "tests": [
+        "tests/test_binomial_tails.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 2,
+          "function": "_rule",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "read_set",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/_challenge_form.py",
+      "tests": [
+        "tests/test_challenge.py",
+        "tests/test_challenge_form.py"
+      ]
+    },
+    {
+      "decisions": 17,
+      "guards": [
+        {
+          "count": 2,
+          "function": "decide",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_recipes",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_within_reach",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_case",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_seal",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_check",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_outcome",
+          "kind": "return"
+        },
+        {
+          "count": 4,
+          "function": "_scored",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "main",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_experiments/challenge.py",
+      "tests": [
+        "tests/test_challenge.py",
+        "tests/test_binomial_tails.py",
+        "tests/test_challenge_command.py",
+        "tests/test_challenge_form.py"
+      ]
     }
   ]
 }

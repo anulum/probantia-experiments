@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "identifier": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "type": "string"
+    },
+    "word": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "type": "string"
+    }
+  },
+  "$id": "probantia_experiments.planted_challenge_key.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What every case is; it stays with the planter until the answers stand. Rules beyond this schema, enforced by probantia_experiments.challenge: the file has at most 16777216 bytes and is strict JSON, in which a number has one form and a member one occurrence; its canonical form has the digest that the set names; it has the cases of the set, each of them once.",
+  "properties": {
+    "cases": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "defect": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/word"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The class of the defect, or null for a case without one."
+          },
+          "recipe": {
+            "$ref": "#/$defs/identifier",
+            "description": "What made the case. Cases of one recipe count once."
+          },
+          "sha256": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "required": [
+          "defect",
+          "recipe",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "maxItems": 10000,
+      "type": "array"
+    },
+    "salt": {
+      "$ref": "#/$defs/digest",
+      "description": "Thirty-two random bytes, without which the key could be guessed from its digest."
+    },
+    "schema_id": {
+      "const": "probantia_experiments.planted_challenge_key.v1"
+    }
+  },
+  "required": [
+    "cases",
+    "salt",
+    "schema_id"
+  ],
+  "title": "Key of a planted challenge",
+  "type": "object"
+}

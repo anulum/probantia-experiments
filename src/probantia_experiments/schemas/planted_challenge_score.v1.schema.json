@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "class": {
+      "additionalProperties": false,
+      "properties": {
+        "finding": {
+          "$ref": "#/$defs/finding"
+        },
+        "recipes": {
+          "description": "The recipes of the class.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "right": {
+          "description": "The recipes about which the check was right in every case.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "wrong": {
+          "description": "The other recipes in alphabetical order.",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "finding",
+        "recipes",
+        "right",
+        "wrong"
+      ],
+      "type": "object"
+    },
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "finding": {
+      "enum": [
+        "failed",
+        "held",
+        "undecided"
+      ],
+      "type": "string"
+    },
+    "identifier": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "type": "string"
+    },
+    "word": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "type": "string"
+    }
+  },
+  "$id": "probantia_experiments.planted_challenge_score.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What the answers show. The command that prints it computes it from the set, the key and the answers; nothing else makes one.",
+  "properties": {
+    "answers_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "classes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/class"
+      },
+      "maxProperties": 64,
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/word"
+      },
+      "type": "object"
+    },
+    "commitment_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "outcome": {
+      "$ref": "#/$defs/finding",
+      "description": "failed when one question failed, held when all are held."
+    },
+    "schema_id": {
+      "const": "probantia_experiments.planted_challenge_score.v1"
+    },
+    "separate_runner": {
+      "description": "Whether somebody else than the planter and the realiser ran the check.",
+      "type": "boolean"
+    },
+    "set_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "status": {
+      "const": "scored"
+    },
+    "unanswered": {
+      "description": "The cases without an answer, which count against the check.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "without_defect": {
+      "$ref": "#/$defs/class",
+      "description": "The recipes without a defect; the check is right when it accepts them."
+    }
+  },
+  "required": [
+    "answers_sha256",
+    "classes",
+    "commitment_sha256",
+    "outcome",
+    "schema_id",
+    "separate_runner",
+    "set_sha256",
+    "status",
+    "unanswered",
+    "without_defect"
+  ],
+  "title": "Score of a planted challenge",
+  "type": "object"
+}

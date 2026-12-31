@@ -130,19 +130,20 @@ known_first_party = ["probantia_experiments"]
 root_package = "probantia_experiments"
 
 [[tool.importlinter.contracts]]
-name = "Probantia Experiments: the command above the harness and the study, the study above the score, the score above its parts, strict JSON below them all"
+name = "Probantia Experiments: the command above the harness, the study and the challenge, the study above the score, the score above its parts, strict JSON below them all"
 type = "layers"
 containers = ["probantia_experiments"]
 exhaustive = true
 layers = [
     "command",
-    "common | describe | study",
+    "challenge | common | describe | study",
     "improvement",
     "_secondary_estimates",
     "_primary_result | _study_plan",
+    "_challenge_form",
     "_cohort_form | _student_t",
     "_command_report | _document_files | _document_form",
-    "refusal",
+    "_binomial_tails | _new_files | refusal",
     "_strict_json",
 ]
 

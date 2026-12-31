@@ -41,8 +41,7 @@ A model will be compared with three alternatives on four days. On each day two b
 ...     "scorer_sha256": scorer_sha256(),
 ...     "rule": rule,
 ...     "epochs": [
-...         {"epoch_id": f"day-{day}", "block_ids": ["morning", "evening"]}
-...         for day in (1, 2, 3, 4)
+...         {"epoch_id": f"day-{day}", "block_ids": ["morning", "evening"]} for day in (1, 2, 3, 4)
 ...     ],
 ...     "exclusions": [
 ...         {"reason": "reading_failed", "state": "missing"},
@@ -80,7 +79,6 @@ The results are a folder with the cohort document. On the third evening the answ
 ...         "improvements": {name: by_arm for name in rule["alternatives"]},
 ...         "samples": None,
 ...     }
-...
 >>> def left_out(name, reason):
 ...     return {
 ...         "block_id": name,
@@ -88,7 +86,6 @@ The results are a folder with the cohort document. On the third evening the answ
 ...         "improvements": None,
 ...         "samples": None,
 ...     }
-...
 >>> days = [
 ...     [block("morning", "0.12"), block("evening", "0.10")],
 ...     [block("morning", "0.11"), block("evening", "0.13")],
@@ -112,7 +109,6 @@ The results are a folder with the cohort document. On the third evening the answ
 ...     folder.mkdir()
 ...     _ = (folder / "cohort.json").write_text(json.dumps(cohort), encoding="utf-8")
 ...     return bundle_at(folder)
-...
 
 ```
 

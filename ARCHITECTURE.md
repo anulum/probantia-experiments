@@ -20,7 +20,7 @@ The checkout contains:
 - workflow definitions;
 - native documentation.
 
-Three capabilities of Probantia Experiments are implemented as prototypes: the experiment harness, the improvement score with its two record formats, and the improvement study with the format of its plan. Adapters of named experiments, inspectors and planted challenges do not exist yet, and the metadata keeps the claims empty.
+Four capabilities of Probantia Experiments are implemented as prototypes: the experiment harness, the improvement score with its two record formats, the improvement study with the format of its plan, and the planted challenge with the formats of its five documents. Adapters of named experiments and inspectors do not exist yet, and the metadata keeps the claims empty.
 
 ## The experiment harness
 
@@ -53,13 +53,23 @@ The registration and the enrolment stand in the document as digests. A record of
 
 The questions are those of the adapter protocol, so whoever asks needs to know nothing about blocks or scores.
 
+## The planted challenge
+
+`probantia_experiments.challenge` finds out by hidden defects whether a check notices them.
+
+1. **Seal.** A draft names files, the recipe that made each and the class of its defect. The files are handed over under their digests; the key stays, and the set holds its digest and the rule.
+2. **Answers.** Whoever runs the check states what it did with every file.
+3. **Score.** A recipe is the unit, because its files depend on each other. For each class and for false alarms the exact binomial distribution decides: held, failed or undecided.
+
+The module runs no check and shows no order in time. It uses the readers of files and of closed documents that the score uses, and nothing of the score or of the study.
+
 ## Intended data flow
 
 When finished, the parts will work together in this order:
 
 1. **Declaration.** An adapter declares its experiment and the pinned domain distribution it reads.
 2. **Inspection.** Inspectors check retained files and reported facts against bound parameters.
-3. **Challenges.** Planted challenges, committed beforehand, test whether the checks can be fooled.
+3. **Challenges.** Planted challenges of each experiment, sealed beforehand, show whether its checks notice defects.
 4. **Scoring.** Forecast scores are projected into the benchmark format.
 
 ## Ownership

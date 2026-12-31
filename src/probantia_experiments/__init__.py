@@ -7,11 +7,13 @@
 # PROBANTIA-EXPERIMENTS — package identity
 """Probantia Experiments: score a forecast experiment by a rule that was frozen before it ran.
 
-The package is a prototype with three capabilities: the harness that every experiment runs in, in
+The package is a prototype with four capabilities: the harness that every experiment runs in, in
 :mod:`probantia_experiments.common`; the score of a paired improvement over three alternatives, in
-:mod:`probantia_experiments.improvement`; and the study that holds the results behind a score
-against a frozen plan, in :mod:`probantia_experiments.study`. :mod:`probantia_experiments.describe`
-prints the declared state of the repository. The package holds no experiment and makes no claim.
+:mod:`probantia_experiments.improvement`; the study that holds the results behind a score against a
+frozen plan, in :mod:`probantia_experiments.study`; and the planted challenge that finds out whether
+a check notices hidden defects, in :mod:`probantia_experiments.challenge`.
+:mod:`probantia_experiments.describe` prints the declared state of the repository. The package holds
+no experiment and makes no claim.
 """
 
 __all__ = ["__version__"]

@@ -30,6 +30,7 @@ import secrets
 import stat
 from pathlib import Path
 
+from probantia_experiments._new_files import synchronise, write_new
 from probantia_experiments._strict_json import JsonValue, canonical_bytes
 from probantia_experiments.common._documents import (
     HEX64,
@@ -84,9 +85,9 @@ def commit_secret(folder: Path, experiment: str, custodian: str) -> Commitment:
     }
     try:
         folder.mkdir(mode=0o700)
-        _write(folder / _KEPT, canonical_bytes(record))
-        _synchronise(folder)
-        _synchronise(folder.parent)
+        write_new(folder / _KEPT, canonical_bytes(record))
+        synchronise(folder)
+        synchronise(folder.parent)
     except FileExistsError:
         raise HarnessRefusal("already_committed", "every secret has a new folder") from None
     except (OSError, ValueError):  # a folder with a null byte is a ValueError
@@ -136,9 +137,9 @@ def release_secret(folder: Path, frame: Path, pin: str) -> Path:
     try:
         with contextlib.ExitStack() as after:
             after.callback(unfinished.unlink, missing_ok=True)
-            _write(unfinished, canonical_bytes(record))
+            write_new(unfinished, canonical_bytes(record))
             os.link(unfinished, release)
-        _synchronise(folder)
+        synchronise(folder)
     except FileExistsError:
         raise HarnessRefusal("already_released", "a secret is released once") from None
     except OSError:
@@ -172,21 +173,3 @@ def _kept_secret(folder: Path, experiment: str, commitment: Commitment) -> str:
             "commitment_not_in_frame", "the frame was sealed without the commitment to this secret"
         )
     return secret
-
-
-def _write(path: Path, data: bytes) -> None:
-    """Write a new file that only its owner can read, down to the disk."""
-    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC, 0o600)
-    with os.fdopen(descriptor, "wb") as stream:
-        stream.write(data)
-        stream.flush()
-        os.fsync(stream.fileno())
-
-
-def _synchronise(folder: Path) -> None:
-    """Write the names in a folder down to the disk."""
-    descriptor = os.open(folder, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
-    try:
-        os.fsync(descriptor)
-    finally:
-        os.close(descriptor)

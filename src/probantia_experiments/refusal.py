@@ -22,12 +22,18 @@ __all__ = ["DocumentError"]
 type RefusalCode = (
     StrictJsonCode
     | Literal[
+        "already_there",
+        "another_key",
         "another_scorer",
+        "another_set",
+        "cases_differ",
+        "duplicate_case",
         "duplicate_name",
         "invalid_value",
         "missing_field",
         "not_regular_file",
         "not_single_link",
+        "too_few_recipes",
         "too_many_members",
         "unexpected_field",
         "values_of_excluded_block",
