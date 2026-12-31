@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Sequence
 from importlib import resources
@@ -20,7 +21,7 @@ from jsonschema import Draft202012Validator
 
 from challenge_documents import SCHEMA, Sealed, draft, encoded, sealed
 from improvement_documents import NO_DIGESTS, NO_NAMES, NO_WORDS, Change, changed
-from probantia_experiments.challenge import score, seal
+from probantia_experiments.challenge import check, score, seal
 from probantia_experiments.refusal import DocumentError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,9 @@ VALIDATORS = {
 }
 NO_SHARES = ["", "0", "0.0", "1", "1.0", "0.12345", ".5", "0.5\n", "-0.5", "0,5", "5e-1"]
 NOT_TEXT: list[Any] = [None, 7, True, [], {}]
+#: The set that Probantia Admission keeps as its example too, and the digest that it expects.
+SHARED = ROOT / "tests/planted_challenge_set.json"
+SHARED_SHA256 = "7dfc57b4c8bd9698675362b6954504a00f1107d72425dc4a37eb26ce65a42e9e"
 
 
 @pytest.fixture(scope="module")
@@ -230,3 +234,19 @@ def test_both_count_the_files_and_the_classes(whole: Sealed, tmp_path: Path) -> 
     (tmp_path / "draft.json").write_bytes(encoded(most))
     with pytest.raises(FileNotFoundError):  # the draft is sound, and none of its files is there
         seal(tmp_path / "draft.json", tmp_path / "files", tmp_path / "new")
+
+
+def test_the_set_that_the_admission_reads_is_one_of_this_package(tmp_path: Path) -> None:
+    """Make the ten files of the shared set again and hold them against it."""
+    cases = tmp_path / "cases"
+    cases.mkdir()
+    (tmp_path / "set.json").write_bytes(SHARED.read_bytes())
+    scores = ("0.5", "0.25", "0.75", "0.125", "0.625")
+    for rows in range(1, 6):
+        listed = "".join(f"{row},{scores[row - 1]}\n" for row in range(1, rows + 1))
+        for lost in ("", "0,\n"):
+            data = f"target,score\n{lost}{listed}".encode()
+            (cases / hashlib.sha256(data).hexdigest()).write_bytes(data)
+    assert check(tmp_path) == SHARED_SHA256
+    assert hashlib.sha256(SHARED.read_bytes()).hexdigest() == SHARED_SHA256
+    assert VALIDATORS["set"].is_valid(json.loads(SHARED.read_bytes()))

@@ -284,6 +284,8 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "src/probantia_experiments/schemas/planted_challenge_set.v1.schema.json.license",
         "src/probantia_experiments/study.py",
         "tests/challenge_documents.py",
+        "tests/planted_challenge_set.json",
+        "tests/planted_challenge_set.json.license",
         "tests/frame_documents.py",
         "tests/harness_process.py",
         "tests/improvement_documents.py",
