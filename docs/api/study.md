@@ -13,7 +13,7 @@ PROBANTIA-EXPERIMENTS — study reference
 The [improvement score](improvement.md) takes three things as stated: that its rule was fixed before the values were known, that every enrolled epoch is listed, and why a block was left out. A study holds the results behind a score against a plan that was frozen before them. It refuses results that depart from the plan and lets the score decide about the others.
 
 ```text
-probantia-experiments study scorer
+probantia-experiments study scorer [FILE]
 probantia-experiments study declare PLAN
 probantia-experiments study ask PLAN FOLDER
 probantia-experiments study compare PLAN FIRST SECOND
@@ -45,6 +45,8 @@ A plan that cannot succeed is refused before the study runs: at least `minimum_e
 ## The scorer
 
 A plan names the scorer by one digest, and a study with another scorer than the installed one is refused with the code `another_scorer`. The digest is the SHA-256 of the canonical JSON object that gives every Python source file of this package by its path and the SHA-256 of its bytes. It covers the whole package, so nobody has to judge which file has a part in a result.
+
+`scorer FILE` writes this object into a new file, whose digest is therefore the one that the plan names. Keep it with the plan: whoever judges the results later can read what the digest covers, and the ten gates of [Probantia Admission](https://anulum.github.io/probantia-admission/latest/api/gates/) want it as a file. A file that is there is never replaced.
 
 The price is that a plan belongs to one release. After an upgrade the old release has to be installed to ask an old study again.
 

@@ -19,7 +19,7 @@ The command prints the same answers, and with ``score`` everything behind them:
 
 .. code-block:: text
 
-    probantia-experiments boundary scorer
+    probantia-experiments boundary scorer [FILE]
     probantia-experiments boundary declare PLAN
     probantia-experiments boundary ask PLAN FOLDER
     probantia-experiments boundary score PLAN FOLDER
@@ -44,7 +44,13 @@ from probantia_admission.adapter import (
     UnitState,
 )
 
-from probantia_experiments._adapter_command import ask, compare, declare, folder_bundle
+from probantia_experiments._adapter_command import (
+    ask,
+    compare,
+    declare,
+    folder_bundle,
+    state_scorer,
+)
 from probantia_experiments._boundary_attempts import (
     REFUSAL_GROUNDS,
     Attempt,
@@ -78,12 +84,13 @@ __all__ = ["BoundaryStudy", "main"]
 SCORE_SCHEMA = "probantia_experiments.boundary_score.v1"
 
 _USAGE = (
-    "usage: probantia-experiments boundary scorer\n"
+    "usage: probantia-experiments boundary scorer [FILE]\n"
     "       probantia-experiments boundary declare PLAN\n"
     "       probantia-experiments boundary ask PLAN FOLDER\n"
     "       probantia-experiments boundary score PLAN FOLDER\n"
     "       probantia-experiments boundary compare PLAN FIRST SECOND\n"
-    "scorer   print the digest of the installed scorer, which a plan has to name\n"
+    "scorer   print the digest of the installed scorer, which a plan has to name, and write\n"
+    "         the document that has this digest into the new FILE\n"
     "declare  check a plan and print what the study says about itself\n"
     "ask      say whether results hold against the plan, and which outcome they have\n"
     "score    print the three answers, their table and the score of every point\n"
@@ -380,7 +387,7 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     Parameters
     ----------
     argv : Sequence[str] | None
-        ``scorer``, ``declare PLAN``, ``ask PLAN FOLDER``, ``score PLAN FOLDER`` or
+        ``scorer [FILE]``, ``declare PLAN``, ``ask PLAN FOLDER``, ``score PLAN FOLDER`` or
         ``compare PLAN FIRST SECOND``; the process arguments when omitted. ``--help``, alone or
         after one of the words, prints usage.
     output : TextIO | None
@@ -405,10 +412,12 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments in (["--help"], ["-h"]) or arguments[1:] in (["--help"], ["-h"]):
         return emit(stream, _USAGE, 0)
-    if arguments == ["scorer"]:
-        return report(stream, {"status": "stated", "scorer_sha256": installed_sha256()}, 0)
     try:
         match arguments:
+            case ["scorer"]:
+                return state_scorer(stream)
+            case ["scorer", file]:
+                return state_scorer(stream, file)
             case ["declare", plan]:
                 return declare(stream, _study(plan))
             case ["ask", plan, folder]:

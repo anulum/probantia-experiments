@@ -13,14 +13,14 @@ PROBANTIA-EXPERIMENTS — boundary reference
 A learned model that replaces a simulator holds in some places and not in others. An honest one comes with a report that says where. This study asks whether the report was right: for every held-out point it was fixed beforehand whether the model will reproduce the simulator there, and the study compares.
 
 ```text
-probantia-experiments boundary scorer
+probantia-experiments boundary scorer [FILE]
 probantia-experiments boundary declare PLAN
 probantia-experiments boundary ask PLAN FOLDER
 probantia-experiments boundary score PLAN FOLDER
 probantia-experiments boundary compare PLAN FIRST SECOND
 ```
 
-`scorer` prints the digest of the installed scorer, which a plan has to name. `declare` checks a plan and prints what the study says about itself. `ask` says whether results hold against the plan, what became of every point and whether the boundary is supported. `score` prints everything behind that answer. `compare` says whether a replay agrees with the first results. The [tutorial](../tutorials/first-boundary.md) goes through all five.
+`scorer` prints the digest of the installed scorer, which a plan has to name, and writes the [document with this digest](study.md#the-scorer) into a file when one is given. `declare` checks a plan and prints what the study says about itself. `ask` says whether results hold against the plan, what became of every point and whether the boundary is supported. `score` prints everything behind that answer. `compare` says whether a replay agrees with the first results. The [tutorial](../tutorials/first-boundary.md) goes through all five.
 
 The package knows nothing of the model or of the simulator. Both give trajectories, and a trajectory has events. `declare`, `ask` and `compare` answer in the words of the adapter protocol of Probantia Admission, like the [improvement study](study.md).
 

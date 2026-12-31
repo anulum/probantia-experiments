@@ -584,7 +584,7 @@ def test_the_command_prints_the_answers(tmp_path: Path) -> None:
     assert run("declare", path)[1]["code"] == "missing_field"
     output = io.StringIO()
     assert main(["ask", "--help"], output=output) == main(["-h"], output=output) == 0
-    assert output.getvalue().startswith("usage: probantia-experiments boundary scorer\n")
+    assert output.getvalue().startswith("usage: probantia-experiments boundary scorer [FILE]\n")
 
 
 def test_a_plan_of_another_scorer_is_refused() -> None:

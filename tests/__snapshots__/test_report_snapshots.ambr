@@ -18,12 +18,13 @@
 # name: test_the_report_is_the_recorded_one[boundary --help]
   '''
   exit 0
-  usage: probantia-experiments boundary scorer
+  usage: probantia-experiments boundary scorer [FILE]
          probantia-experiments boundary declare PLAN
          probantia-experiments boundary ask PLAN FOLDER
          probantia-experiments boundary score PLAN FOLDER
          probantia-experiments boundary compare PLAN FIRST SECOND
-  scorer   print the digest of the installed scorer, which a plan has to name
+  scorer   print the digest of the installed scorer, which a plan has to name, and write
+           the document that has this digest into the new FILE
   declare  check a plan and print what the study says about itself
   ask      say whether results hold against the plan, and which outcome they have
   score    print the three answers, their table and the score of every point
@@ -103,11 +104,12 @@
 # name: test_the_report_is_the_recorded_one[study --help]
   '''
   exit 0
-  usage: probantia-experiments study scorer
+  usage: probantia-experiments study scorer [FILE]
          probantia-experiments study declare PLAN
          probantia-experiments study ask PLAN FOLDER
          probantia-experiments study compare PLAN FIRST SECOND
-  scorer   print the digest of the installed scorer, which a plan has to name
+  scorer   print the digest of the installed scorer, which a plan has to name, and write
+           the document that has this digest into the new FILE
   declare  check a plan and print what the study says about itself
   ask      say whether results hold against the plan, and which outcome they have
   compare  say whether second results agree with the first

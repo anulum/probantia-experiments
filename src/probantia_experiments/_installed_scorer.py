@@ -15,7 +15,7 @@ from importlib import resources
 from importlib.resources.abc import Traversable
 from pathlib import Path
 
-from probantia_experiments._strict_json import JsonValue, canonical_sha256
+from probantia_experiments._strict_json import JsonValue, canonical_bytes
 
 
 def _sources(folder: Traversable | Path, place: str = "") -> Iterator[tuple[str, JsonValue]]:
@@ -26,11 +26,19 @@ def _sources(folder: Traversable | Path, place: str = "") -> Iterator[tuple[str,
             yield f"{place}{entry.name}", sha256(entry.read_bytes()).hexdigest()
 
 
+def installed_scorer() -> bytes:
+    """Return the document whose digest a plan names.
+
+    It is the canonical JSON object that gives every Python source file of this package by its path
+    and the SHA-256 of its bytes. Whoever has it can see which files the digest covers.
+    """
+    return canonical_bytes(dict(_sources(resources.files("probantia_experiments"))))
+
+
 def installed_sha256() -> str:
     """Return the digest of every source file of this package.
 
-    It is the SHA-256 of the canonical JSON object that gives every Python source file by its path
-    and the SHA-256 of its bytes.
+    It is the SHA-256 of the document of :func:`installed_scorer`.
 
     Returns
     -------
@@ -42,4 +50,4 @@ def installed_sha256() -> str:
     >>> len(installed_sha256())
     64
     """
-    return canonical_sha256(dict(_sources(resources.files("probantia_experiments"))))
+    return sha256(installed_scorer()).hexdigest()

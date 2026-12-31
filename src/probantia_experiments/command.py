@@ -14,14 +14,14 @@ The command carries the project's name and has five groups:
     probantia-experiments describe
     probantia-experiments improvement score COHORT
     probantia-experiments improvement verify SCORE COHORT
-    probantia-experiments study scorer
+    probantia-experiments study scorer [FILE]
     probantia-experiments study declare PLAN
     probantia-experiments study ask PLAN FOLDER
     probantia-experiments study compare PLAN FIRST SECOND
     probantia-experiments challenge seal DRAFT FILES NEW_FOLDER
     probantia-experiments challenge check BUNDLE
     probantia-experiments challenge score SET KEY ANSWERS
-    probantia-experiments boundary scorer
+    probantia-experiments boundary scorer [FILE]
     probantia-experiments boundary declare PLAN
     probantia-experiments boundary ask PLAN FOLDER
     probantia-experiments boundary score PLAN FOLDER

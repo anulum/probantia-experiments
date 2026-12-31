@@ -16,6 +16,7 @@ import subprocess
 import sys
 from collections.abc import Iterator
 from hashlib import sha256
+from importlib import resources
 from pathlib import Path
 from typing import Any
 
@@ -65,6 +66,27 @@ def unreadable(tmp_path: Path) -> Iterator[Path]:
 def test_the_scorer_states_its_digest() -> None:
     """Print what a plan has to name."""
     assert run("scorer") == (0, {"status": "stated", "scorer_sha256": scorer_sha256()})
+
+
+@pytest.mark.parametrize("group", ["study", "boundary"])
+def test_the_scorer_writes_the_document_with_its_digest(group: str, tmp_path: Path) -> None:
+    """Name every source file of the package, and never replace a file."""
+    path = tmp_path / "scorer.json"
+    output = io.StringIO()
+    assert command([group, "scorer", str(path)], output=output) == 0
+    assert json.loads(output.getvalue()) == {"status": "stated", "scorer_sha256": scorer_sha256()}
+    data = path.read_bytes()
+    assert sha256(data).hexdigest() == scorer_sha256()
+    named = json.loads(data)
+    source = resources.files("probantia_experiments").joinpath("study.py").read_bytes()
+    assert named["study.py"] == sha256(source).hexdigest()
+    assert "common/harness.py" in named
+    unavailable = {"code": "file_unavailable", "file": "FILE", "status": "unavailable"}
+    for taken in (path, tmp_path / "absent" / "scorer.json"):
+        output = io.StringIO()
+        assert command([group, "scorer", str(taken)], output=output) == 3
+        assert json.loads(output.getvalue()) == unavailable
+    assert path.read_bytes() == data
 
 
 def test_a_program_of_its_own_reads_its_arguments_and_prints() -> None:
@@ -183,7 +205,7 @@ def test_a_folder_with_more_than_files_is_refused(tmp_path: Path) -> None:
     "arguments",
     [
         [],
-        ["scorer", "x"],
+        ["scorer", "x", "y"],
         ["declare"],
         ["declare", "x", "y"],
         ["ask", "x"],
@@ -208,5 +230,5 @@ def test_the_usage_names_every_form(option: str) -> None:
         assert command(["study", *words, option], output=output) == 0
         texts.add(output.getvalue())
     (usage,) = texts
-    for form in ("scorer", "declare PLAN", "ask PLAN FOLDER", "compare PLAN FIRST SECOND"):
+    for form in ("scorer [FILE]", "declare PLAN", "ask PLAN FOLDER", "compare PLAN FIRST SECOND"):
         assert f"probantia-experiments study {form}\n" in usage

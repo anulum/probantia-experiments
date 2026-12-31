@@ -468,7 +468,7 @@
           "kind": "return"
         },
         {
-          "count": 2,
+          "count": 1,
           "function": "main",
           "kind": "return"
         }
@@ -565,7 +565,7 @@
       ]
     },
     {
-      "decisions": 2,
+      "decisions": 4,
       "guards": [
         {
           "count": 1,
@@ -731,7 +731,7 @@
           "kind": "return"
         },
         {
-          "count": 2,
+          "count": 1,
           "function": "main",
           "kind": "return"
         },

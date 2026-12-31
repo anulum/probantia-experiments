@@ -22,7 +22,7 @@ The command prints the same answers:
 
 .. code-block:: text
 
-    probantia-experiments study scorer
+    probantia-experiments study scorer [FILE]
     probantia-experiments study declare PLAN
     probantia-experiments study ask PLAN FOLDER
     probantia-experiments study compare PLAN FIRST SECOND
@@ -51,7 +51,7 @@ from probantia_admission.adapter import (
     UnitState,
 )
 
-from probantia_experiments._adapter_command import ask, compare, declare
+from probantia_experiments._adapter_command import ask, compare, declare, state_scorer
 from probantia_experiments._cohort_form import Cohort, Epoch, read_cohort
 from probantia_experiments._command_report import (
     FileFault,
@@ -59,7 +59,6 @@ from probantia_experiments._command_report import (
     fault,
     invalid_invocation,
     named_file,
-    report,
 )
 from probantia_experiments._document_files import parse_document, read_document_file
 from probantia_experiments._installed_scorer import installed_sha256
@@ -101,11 +100,12 @@ _SMALL_EPOCH = "the epoch has fewer eligible blocks than the rule needs"
 _DECIDING = re.compile(r"primary\.(?:outcome|conditions\.\w+|components\.\w+\.relations\.\w+)")
 _REPORTED = re.compile(r"primary\.components\.\w+\.(?:mean|sd|lower_bound|width)|secondary\..+")
 _USAGE = (
-    "usage: probantia-experiments study scorer\n"
+    "usage: probantia-experiments study scorer [FILE]\n"
     "       probantia-experiments study declare PLAN\n"
     "       probantia-experiments study ask PLAN FOLDER\n"
     "       probantia-experiments study compare PLAN FIRST SECOND\n"
-    "scorer   print the digest of the installed scorer, which a plan has to name\n"
+    "scorer   print the digest of the installed scorer, which a plan has to name, and write\n"
+    "         the document that has this digest into the new FILE\n"
     "declare  check a plan and print what the study says about itself\n"
     "ask      say whether results hold against the plan, and which outcome they have\n"
     "compare  say whether second results agree with the first\n"
@@ -392,7 +392,7 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     Parameters
     ----------
     argv : Sequence[str] | None
-        ``scorer``, ``declare PLAN``, ``ask PLAN FOLDER`` or ``compare PLAN FIRST SECOND``; the
+        ``scorer [FILE]``, ``declare PLAN``, ``ask PLAN FOLDER`` or ``compare PLAN FIRST SECOND``; the
         process arguments when omitted. ``--help``, alone or after one of the words, prints usage.
     output : TextIO | None
         Report destination, defaulting to standard output.
@@ -416,10 +416,12 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments in (["--help"], ["-h"]) or arguments[1:] in (["--help"], ["-h"]):
         return emit(stream, _USAGE, 0)
-    if arguments == ["scorer"]:
-        return report(stream, {"status": "stated", "scorer_sha256": scorer_sha256()}, 0)
     try:
         match arguments:
+            case ["scorer"]:
+                return state_scorer(stream)
+            case ["scorer", file]:
+                return state_scorer(stream, file)
             case ["declare", plan]:
                 return declare(stream, _study(plan))
             case ["ask", plan, folder]:

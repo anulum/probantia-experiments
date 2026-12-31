@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import json
+from hashlib import sha256
 from pathlib import Path
 from typing import TextIO
 
@@ -26,6 +27,8 @@ from probantia_admission.adapter import (
 from probantia_admission.payload import RecordError
 
 from probantia_experiments._command_report import named_file, report
+from probantia_experiments._installed_scorer import installed_scorer
+from probantia_experiments._new_files import write_new
 from probantia_experiments._strict_json import JsonValue
 from probantia_experiments.refusal import DocumentError
 
@@ -36,6 +39,15 @@ def answer_document(answer: Declaration | Inspection | Outcome | Comparison | No
         return None
     document: JsonValue = json.loads(answer_bytes(answer))
     return document
+
+
+def state_scorer(output: TextIO, file: str | None = None) -> int:
+    """Print the digest of the installed scorer, and write its document into a new file if asked."""
+    document = installed_scorer()
+    if file is not None:
+        with named_file("FILE"):
+            write_new(Path(file), document)
+    return report(output, {"status": "stated", "scorer_sha256": sha256(document).hexdigest()}, 0)
 
 
 def folder_bundle(folder: Path) -> Bundle:
