@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from probantia_admission.adapter import bundle_at
 
 from command_runner import run_child
 from measure import (
@@ -27,18 +28,22 @@ from measure import (
     PROGRAM,
     RECIPES,
     RECORDS,
+    STEPS,
     Operation,
+    boundary,
     challenge,
     cohort,
     first_value,
     main,
     measure,
     operations,
+    package_results,
     revision,
     summary,
 )
 from probantia_experiments import __version__
 from probantia_experiments._strict_json import canonical_bytes
+from probantia_experiments.boundary import BoundaryStudy
 from probantia_experiments.challenge import score as challenge_score
 from probantia_experiments.improvement import score
 
@@ -49,7 +54,7 @@ FEW = ["--warm-up", "1", "--samples", "4", "--rounds", "2"]
 def test_both_implementations_do_the_same_work(tmp_path: Path) -> None:
     """Return the same value, bytes and means from both implementations of every document."""
     rows = operations(tmp_path)
-    assert len(rows) == 12 * len(RECORDS) + 2
+    assert len(rows) == 14 * len(RECORDS) + 2
     assert {row.name for row in rows} == {
         "read",
         "write",
@@ -57,6 +62,7 @@ def test_both_implementations_do_the_same_work(tmp_path: Path) -> None:
         "score",
         "ask",
         "decide",
+        "compare",
         "start",
     }
     assert len({(row.name, row.implementation, row.document_bytes) for row in rows}) == len(rows)
@@ -85,6 +91,23 @@ def test_the_timed_challenges_come_to_a_decision(tmp_path: Path) -> None:
         folder.mkdir()
         found: Any = challenge_score(*challenge(folder, recipes))
         assert (found["outcome"], found["without_defect"]["recipes"]) == ("held", recipes)
+
+
+def test_the_timed_boundaries_are_supported(tmp_path: Path) -> None:
+    """Time the comparison of every point, with a result that passes and one that fails."""
+    for steps in STEPS:
+        plan, results = boundary(tmp_path / str(steps), steps)
+        study = BoundaryStudy(plan.read_bytes())
+        outcome = study.outcome(bundle_at(results))
+        assert outcome is not None and outcome.word == "supported"
+        assert package_results(study, results) == {
+            "in-1": "pass",
+            "in-2": "pass",
+            "out-1": "fail",
+            "out-2": "fail",
+        }
+    (results / "rollout" / "in-1").write_bytes(b"")
+    assert package_results(study, results) == {}
 
 
 def test_the_timed_step_runs_to_its_end_and_every_document_is_checked(tmp_path: Path) -> None:
@@ -151,7 +174,7 @@ def test_the_report_names_its_origin(tmp_path: Path) -> None:
     assert machine["processors"] and machine["platform"] and machine["architecture"]
     assert machine["python"].startswith("CPython 3.")
     assert len(machine["load_before"]) == len(machine["load_after"]) == 3
-    assert len(report["rows"]) == 12 * len(RECORDS) + 2
+    assert len(report["rows"]) == 14 * len(RECORDS) + 2
     for row in report["rows"]:
         order = ["minimum_ns", "p50_ns", "p95_ns", "p99_ns", "maximum_ns"]
         figures = [row[name] for name in order]

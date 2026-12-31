@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "bound": {
+      "description": "A decimal number that is not negative.",
+      "pattern": "^(?:(?:0|[1-9][0-9]{0,17})(?:\\.[0-9]{1,18})?(?:e-?[1-9][0-9]?)?)(?![\\s\\S])",
+      "type": "string"
+    },
+    "channel": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "$ref": "#/$defs/bound",
+          "description": "The greatest root mean square error of a rollout that passes."
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "replay_atol": {
+          "$ref": "#/$defs/bound",
+          "description": "The absolute part of the tolerance between two replays."
+        }
+      },
+      "required": [
+        "limit",
+        "name",
+        "replay_atol"
+      ],
+      "type": "object"
+    },
+    "digest": {
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "type": "string"
+    },
+    "event": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "$ref": "#/$defs/name",
+          "description": "The channel that an event resets."
+        },
+        "greatest_shift": {
+          "description": "How many steps an event may come earlier or later than in the reference.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "peak": {
+          "description": "The value below which the channel stays after every other step.",
+          "pattern": "^(?:-?(?:0|[1-9][0-9]{0,17})(?:\\.[0-9]{1,18})?(?:e-?[1-9][0-9]?)?)(?![\\s\\S])",
+          "type": "string"
+        },
+        "reset": {
+          "description": "The value of the channel after an event.",
+          "pattern": "^(?:-?(?:0|[1-9][0-9]{0,17})(?:\\.[0-9]{1,18})?(?:e-?[1-9][0-9]?)?)(?![\\s\\S])",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel",
+        "greatest_shift",
+        "peak",
+        "reset"
+      ],
+      "type": "object"
+    },
+    "name": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "point": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "prediction": {
+          "description": "The result that the frozen report predicts.",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "region": {
+          "enum": [
+            "inside",
+            "outside"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "prediction",
+        "region"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "probantia_experiments.boundary_plan.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The plan of a study of a predicted validity boundary. Left to the reader: the strict form of JSON, different names of channels and of points, that the event names a channel of the plan and resets it below its peak, a point outside, and no more required passes than there are points inside.",
+  "properties": {
+    "channels": {
+      "items": {
+        "$ref": "#/$defs/channel"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "type": "array"
+    },
+    "earlier_freeze_sha256s": {
+      "items": {
+        "$ref": "#/$defs/digest"
+      },
+      "maxItems": 64,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "event": {
+      "$ref": "#/$defs/event"
+    },
+    "name": {
+      "$ref": "#/$defs/name"
+    },
+    "points": {
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "maxItems": 10000,
+      "minItems": 2,
+      "type": "array"
+    },
+    "replay_rtol": {
+      "$ref": "#/$defs/bound",
+      "description": "The relative part of the tolerance between two replays."
+    },
+    "required_inside_passes": {
+      "description": "How many points inside have to pass before the label of the outside means anything.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "schema_id": {
+      "const": "probantia_experiments.boundary_plan.v1"
+    },
+    "scorer_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The digest of the scorer that decides."
+    },
+    "steps": {
+      "description": "The number of steps of a complete trajectory.",
+      "maximum": 100000,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "channels",
+    "earlier_freeze_sha256s",
+    "event",
+    "name",
+    "points",
+    "replay_rtol",
+    "required_inside_passes",
+    "schema_id",
+    "scorer_sha256",
+    "steps"
+  ],
+  "title": "Plan of a boundary study",
+  "type": "object"
+}

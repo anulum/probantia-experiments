@@ -435,7 +435,7 @@
       ]
     },
     {
-      "decisions": 32,
+      "decisions": 28,
       "guards": [
         {
           "count": 3,
@@ -465,16 +465,6 @@
         {
           "count": 1,
           "function": "ImprovementStudy.compare",
-          "kind": "return"
-        },
-        {
-          "count": 1,
-          "function": "_document",
-          "kind": "return"
-        },
-        {
-          "count": 1,
-          "function": "_ask",
           "kind": "return"
         },
         {
@@ -572,6 +562,196 @@
         "tests/test_binomial_tails.py",
         "tests/test_challenge_command.py",
         "tests/test_challenge_form.py"
+      ]
+    },
+    {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 1,
+          "function": "answer_document",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "ask",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_experiments/_adapter_command.py",
+      "tests": [
+        "tests/test_boundary.py",
+        "tests/test_study_command.py"
+      ]
+    },
+    {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 2,
+          "function": "_event",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "read_boundary_plan",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/_boundary_plan.py",
+      "tests": [
+        "tests/test_boundary.py",
+        "tests/test_boundary_form.py"
+      ]
+    },
+    {
+      "decisions": 10,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_attempt",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_point",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_trajectory",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_trajectory",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_is_misstated",
+          "kind": "return"
+        },
+        {
+          "count": 5,
+          "function": "read_results",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia_experiments/_boundary_attempts.py",
+      "tests": [
+        "tests/test_boundary.py",
+        "tests/test_boundary_form.py"
+      ]
+    },
+    {
+      "decisions": 30,
+      "guards": [
+        {
+          "count": 3,
+          "function": "_scored",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_label",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "ChannelError.is_near",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_experiments/_boundary_score.py",
+      "tests": [
+        "tests/test_boundary.py"
+      ]
+    },
+    {
+      "decisions": 6,
+      "guards": [
+        {
+          "count": 2,
+          "function": "read_trajectory",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "first_fault",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "shifts",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "replay_differences",
+          "kind": "continue"
+        }
+      ],
+      "path": "src/probantia_experiments/_trajectory.py",
+      "tests": [
+        "tests/test_boundary.py"
+      ]
+    },
+    {
+      "decisions": 24,
+      "guards": [
+        {
+          "count": 5,
+          "function": "_apart",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "BoundaryStudy.__init__",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "BoundaryStudy.inspect",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "BoundaryStudy.outcome",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "BoundaryStudy.compare",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_score",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "main",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "BoundaryStudy.score_document",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia_experiments/boundary.py",
+      "tests": [
+        "tests/test_boundary.py"
+      ]
+    },
+    {
+      "decisions": 2,
+      "guards": [],
+      "path": "src/probantia_experiments/_installed_scorer.py",
+      "tests": [
+        "tests/test_study.py"
       ]
     }
   ]

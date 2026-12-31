@@ -74,6 +74,9 @@
             "items": {
               "enum": [
                 "probantia_experiments.adapter_declaration.v1",
+                "probantia_experiments.boundary_attempts.v1",
+                "probantia_experiments.boundary_plan.v1",
+                "probantia_experiments.boundary_score.v1",
                 "probantia_experiments.improvement_cohort.v1",
                 "probantia_experiments.improvement_plan.v1",
                 "probantia_experiments.improvement_score.v1",
@@ -130,6 +133,9 @@
     "planned_owned_schema_ids": {
       "const": [
         "probantia_experiments.adapter_declaration.v1",
+        "probantia_experiments.boundary_attempts.v1",
+        "probantia_experiments.boundary_plan.v1",
+        "probantia_experiments.boundary_score.v1",
         "probantia_experiments.improvement_cohort.v1",
         "probantia_experiments.improvement_plan.v1",
         "probantia_experiments.improvement_score.v1",
@@ -147,6 +153,9 @@
     },
     "qualified_owned_schema_ids": {
       "const": [
+        "probantia_experiments.boundary_attempts.v1",
+        "probantia_experiments.boundary_plan.v1",
+        "probantia_experiments.boundary_score.v1",
         "probantia_experiments.improvement_cohort.v1",
         "probantia_experiments.improvement_plan.v1",
         "probantia_experiments.improvement_score.v1",

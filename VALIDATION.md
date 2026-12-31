@@ -16,7 +16,7 @@ This checkout's repository foundation is under qualification. Another repository
 
 - any adapter schema;
 - any inspector;
-- the experiment harness, the improvement score, the improvement study and the planted challenge, beyond what their sections state;
+- the experiment harness, the improvement score, the improvement study, the planted challenge and the validity boundary, beyond what their sections state;
 - any experiment.
 
 ## Experiment harness
@@ -87,6 +87,22 @@ The fourth implemented capability is the planted challenge, `probantia_experimen
 - the readers and the hosted JSON Schemas give one answer to each listed fault, except for the rules that the descriptions of the schemas leave to the readers.
 
 **Limits.** Every challenge of the tests is made up; no check of an experiment has been tested by one. A score speaks about the classes and the recipes that were planted. It does not show that the set is older than the answers or that the key was opened last, or that the parties are who they say. The reference page, `docs/api/challenge.md`, lists the limits.
+
+## Validity boundary
+
+The fifth implemented capability is the study of a predicted validity boundary, `probantia_experiments.boundary`, run as `probantia-experiments boundary scorer|declare|ask|score|compare` through the command module.
+
+**What its tests establish** (`tests/test_boundary.py`, `tests/test_boundary_form.py`):
+
+- an error that lies exactly on its limit passes, and the next binary64 number fails; an event may come as many steps earlier or later as the plan allows, and not one more;
+- the three answers are those of a second statement of the rules for every combination of passed, failed and missing points;
+- a failed attempt is an observed failure even without a reference, and an incomplete one shows nothing;
+- each ground of refusal has a case, a file that says something else than its state among them;
+- a trajectory gives back every bit that was written, and the mean of the squares is the exact one over drawn numbers, the greatest and the smallest included;
+- a replay agrees within the tolerance of the plan from either side, and not beyond it;
+- the check of the adapter protocol finds no fault, and the readers and the hosted JSON Schemas refuse the same documents, except for the rules that the descriptions leave to the reader.
+
+**Limits.** Every trajectory of the tests is made up; no model of an experiment has been studied. A supported boundary does not show that the plan is older than the model, that the rollouts come from the stated model, or that the model holds between the points. The reference page, `docs/api/boundary.md`, lists the limits.
 
 ## Maintained scope
 

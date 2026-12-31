@@ -13,7 +13,8 @@
           "experiment-harness",
           "improvement-score",
           "improvement-study",
-          "planted-challenge"
+          "planted-challenge",
+          "validity-boundary"
         ],
         "claims": [],
         "evidence_maturity": "computational_prototype",
@@ -368,6 +369,59 @@
       "exit": 4,
       "files": {},
       "name": "challenge-arguments",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "boundary",
+        "declare",
+        "plan.json"
+      ],
+      "exit": 2,
+      "files": {
+        "plan.json": "{\"schema_id\": \"probantia_experiments.boundary_plan.v1\", \"name\": \"small-boundary\", \"earlier_freeze_sha256s\": [\"318678825324247b8176d59f83c30bd94d23d2e3ac5cd4a743b0683ee58b88cd\"], \"scorer_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"steps\": 8, \"channels\": [{\"name\": \"v\", \"limit\": \"2\", \"replay_atol\": \"1e-9\"}, {\"name\": \"w\", \"limit\": \"0.5\", \"replay_atol\": \"1e-8\"}], \"event\": {\"channel\": \"v\", \"reset\": \"-70.6\", \"peak\": \"20\", \"greatest_shift\": 1}, \"replay_rtol\": \"1e-10\", \"points\": [{\"name\": \"in-1\", \"region\": \"inside\", \"prediction\": \"pass\"}, {\"name\": \"in-2\", \"region\": \"inside\", \"prediction\": \"pass\"}, {\"name\": \"out-1\", \"region\": \"outside\", \"prediction\": \"fail\"}, {\"name\": \"out-2\", \"region\": \"outside\", \"prediction\": \"fail\"}], \"required_inside_passes\": 2}"
+      },
+      "name": "boundary-another-scorer",
+      "report": {
+        "code": "another_scorer",
+        "detail": "the plan was frozen with another scorer",
+        "file": "PLAN",
+        "status": "refused"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "boundary",
+        "declare",
+        "plan.json"
+      ],
+      "exit": 2,
+      "files": {
+        "plan.json": "{\"schema_id\": \"probantia_experiments.boundary_plan.v1\", \"name\": \"small-boundary\", \"earlier_freeze_sha256s\": [\"318678825324247b8176d59f83c30bd94d23d2e3ac5cd4a743b0683ee58b88cd\"], \"scorer_sha256\": \"8804a2b816ea13ea119668c07e1b2ff3923ada364430a95efcedf7f003f8958f\", \"steps\": 0, \"channels\": [{\"name\": \"v\", \"limit\": \"2\", \"replay_atol\": \"1e-9\"}, {\"name\": \"w\", \"limit\": \"0.5\", \"replay_atol\": \"1e-8\"}], \"event\": {\"channel\": \"v\", \"reset\": \"-70.6\", \"peak\": \"20\", \"greatest_shift\": 1}, \"replay_rtol\": \"1e-10\", \"points\": [{\"name\": \"in-1\", \"region\": \"inside\", \"prediction\": \"pass\"}, {\"name\": \"in-2\", \"region\": \"inside\", \"prediction\": \"pass\"}, {\"name\": \"out-1\", \"region\": \"outside\", \"prediction\": \"fail\"}, {\"name\": \"out-2\", \"region\": \"outside\", \"prediction\": \"fail\"}], \"required_inside_passes\": 2}"
+      },
+      "name": "boundary-refused",
+      "report": {
+        "code": "invalid_value",
+        "detail": "the plan.steps is below 1",
+        "file": "PLAN",
+        "status": "refused"
+      }
+    },
+    {
+      "argv": [
+        "probantia-experiments",
+        "boundary",
+        "ask",
+        "plan.json"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "boundary-arguments",
       "report": {
         "code": "invalid_arguments",
         "status": "invalid_invocation"

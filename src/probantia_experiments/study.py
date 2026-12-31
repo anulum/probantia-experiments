@@ -38,8 +38,6 @@ import re
 import sys
 from collections.abc import Iterator, Sequence
 from hashlib import sha256
-from importlib import resources
-from importlib.resources.abc import Traversable
 from pathlib import Path
 from typing import TextIO
 
@@ -51,11 +49,9 @@ from probantia_admission.adapter import (
     Outcome,
     PlannedUnit,
     UnitState,
-    answer_bytes,
-    bundle_at,
 )
-from probantia_admission.payload import RecordError
 
+from probantia_experiments._adapter_command import ask, compare, declare
 from probantia_experiments._cohort_form import Cohort, Epoch, read_cohort
 from probantia_experiments._command_report import (
     FileFault,
@@ -66,6 +62,7 @@ from probantia_experiments._command_report import (
     report,
 )
 from probantia_experiments._document_files import parse_document, read_document_file
+from probantia_experiments._installed_scorer import installed_sha256
 from probantia_experiments._primary_result import (
     PRECEDENCE,
     included_epochs,
@@ -73,7 +70,7 @@ from probantia_experiments._primary_result import (
     primary_result,
 )
 from probantia_experiments._secondary_estimates import secondary_estimates
-from probantia_experiments._strict_json import JsonValue, canonical_sha256
+from probantia_experiments._strict_json import JsonValue
 from probantia_experiments._study_plan import Plan, read_plan
 from probantia_experiments.improvement import differences
 from probantia_experiments.refusal import DocumentError
@@ -117,14 +114,6 @@ _USAGE = (
 )
 
 
-def _sources(folder: Traversable | Path, place: str = "") -> Iterator[tuple[str, JsonValue]]:
-    for entry in folder.iterdir():
-        if entry.is_dir():
-            yield from _sources(entry, f"{place}{entry.name}/")
-        elif entry.name.endswith(".py"):
-            yield f"{place}{entry.name}", sha256(entry.read_bytes()).hexdigest()
-
-
 def scorer_sha256() -> str:
     """Return the digest of the installed scorer, which is this whole package.
 
@@ -142,7 +131,7 @@ def scorer_sha256() -> str:
     >>> len(scorer_sha256())
     64
     """
-    return canonical_sha256(dict(_sources(resources.files("probantia_experiments"))))
+    return installed_sha256()
 
 
 def _departure(plan: Plan, cohort: Cohort) -> str | None:
@@ -392,49 +381,9 @@ class ImprovementStudy:
         )
 
 
-def _document(answer: Declaration | Inspection | Outcome | Comparison | None) -> JsonValue:
-    """Return an answer as its document has it."""
-    if answer is None:
-        return None
-    document: JsonValue = json.loads(answer_bytes(answer))
-    return document
-
-
 def _study(plan: str) -> ImprovementStudy:
     with named_file("PLAN"):
         return ImprovementStudy(read_document_file(Path(plan)))
-
-
-def _bundle(folder: Path) -> Bundle:
-    try:
-        return bundle_at(folder)
-    except RecordError as error:
-        raise DocumentError("not_regular_file", error.detail) from None
-
-
-def _declare(output: TextIO, study: ImprovementStudy) -> int:
-    return report(output, {"status": "declared", "declaration": _document(study.declaration)}, 0)
-
-
-def _ask(output: TextIO, study: ImprovementStudy, folder: Path) -> int:
-    with named_file("FOLDER"):
-        bundle = _bundle(folder)
-        inspection, outcome = study.inspect(bundle), study.outcome(bundle)
-    content = {"inspection": _document(inspection), "outcome": _document(outcome)}
-    if inspection.ground is None:
-        return report(output, {"status": "accepted", **content}, 0)
-    return report(output, {"status": "refused", **content}, 5)
-
-
-def _compare(output: TextIO, study: ImprovementStudy, first: Path, second: Path) -> int:
-    with named_file("FIRST"):
-        one = _bundle(first)
-    with named_file("SECOND"):
-        two = _bundle(second)
-    with named_file("FIRST or SECOND"):
-        comparison = study.compare(one, two)
-    content = {"status": comparison.result, "comparison": _document(comparison)}
-    return report(output, content, 0 if comparison.result == "agrees" else 5)
 
 
 def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> int:
@@ -472,11 +421,11 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     try:
         match arguments:
             case ["declare", plan]:
-                return _declare(stream, _study(plan))
+                return declare(stream, _study(plan))
             case ["ask", plan, folder]:
-                return _ask(stream, _study(plan), Path(folder))
+                return ask(stream, _study(plan), Path(folder))
             case ["compare", plan, first, second]:
-                return _compare(stream, _study(plan), Path(first), Path(second))
+                return compare(stream, _study(plan), Path(first), Path(second))
             case _:
                 return invalid_invocation(stream)
     except FileFault as stopped:

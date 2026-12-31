@@ -20,6 +20,7 @@ import zipfile
 from collections.abc import Mapping
 from pathlib import Path
 
+from probantia_experiments._boundary_plan import BoundaryPlan, read_boundary_plan
 from probantia_experiments._challenge_form import read_answers, read_draft, read_key, read_set
 from probantia_experiments._document_files import parse_document
 from probantia_experiments._strict_json import (
@@ -188,6 +189,44 @@ def check_challenge(data: bytes) -> None:
         except DocumentError:
             continue
         require_same_challenge(found, read(parse_document(canonical_bytes(document))))
+
+
+def require_same_boundary(plan: BoundaryPlan, again: BoundaryPlan) -> None:
+    """Require the plan of a boundary study to say one thing, whatever its layout is.
+
+    Parameters
+    ----------
+    plan : BoundaryPlan
+        The plan as it was received.
+    again : BoundaryPlan
+        The plan in its canonical form.
+
+    Raises
+    ------
+    AssertionError
+        When the two differ.
+    """
+    if plan != again:
+        raise AssertionError("a boundary is read differently in its canonical form")
+
+
+def check_boundary(data: bytes) -> None:
+    """Require the plan of a boundary study to be refused by name, or to be read twice alike.
+
+    Any other exception passes through, so the engine reports it as a finding. That includes a
+    refusal of the canonical form.
+
+    Parameters
+    ----------
+    data : bytes
+        One document, of any content.
+    """
+    try:
+        document = parse_document(data)
+        plan = read_boundary_plan(document)
+    except DocumentError:
+        return
+    require_same_boundary(plan, read_boundary_plan(parse_document(canonical_bytes(document))))
 
 
 def write_seeds(cases: Path, archive: Path) -> int:

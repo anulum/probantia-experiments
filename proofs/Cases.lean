@@ -5,6 +5,7 @@
 -- ORCID: 0009-0009-3560-0851
 -- Contact: www.anulum.li | protoscience@anulum.li
 -- PROBANTIA-EXPERIMENTS — the proved functions, applied to the cases of the tests
+import Proofs.Boundary
 import Proofs.Canonical
 import Proofs.Challenge
 import Proofs.Describe
@@ -195,9 +196,41 @@ def decideCases : List Value :=
           ("part", number part), ("parts", number parts), ("questions", number questions)])
         (.string (findingName (Challenge.decide hit miss (fewer + 1) part parts questions right)))
 
+/-! ### The answers of a boundary study -/
+
+def answerName : Boundary.Answer → String
+  | .supported => "supported"
+  | .notSupported => "not_supported"
+  | .undecided => "undecided"
+  | .notEvaluable => "not_evaluable"
+
+def resultName (passed : Bool) : String := if passed then "pass" else "fail"
+
+/-- Every point that a study can have: both regions, both predictions and every result. -/
+def rows : List Boundary.Row :=
+  [true, false].flatMap fun inside => [true, false].flatMap fun predicted =>
+    [some true, some false, none].map fun found => ⟨inside, predicted, found⟩
+
+def answersCase (required : Nat) (points : List Boundary.Row) : Value :=
+  line "answers"
+    (.object [("required", number required), ("points", .array (points.map fun row =>
+      .array [.string (if row.inside then "inside" else "outside"), .string (resultName row.predicted),
+        match row.found with
+          | some passed => .string (resultName passed)
+          | none => .null]))])
+    (strings [answerName (Boundary.boundary required points), answerName (Boundary.inside points),
+      answerName (Boundary.outside required points)])
+
+/-- Every study of up to two points, with one or two passes that are required. -/
+def answersCases : List Value :=
+  [1, 2].flatMap fun required =>
+    ([[]] ++ rows.map (fun row => [row]) ++ rows.flatMap fun first => rows.map fun second => [first, second]).map
+      (answersCase required)
+
 def cases : List Value :=
   orderCases ++ nestedOrderCases ++ characterCases ++ depthCases ++ integerTexts.map integerCase ++ writtenCases ++
-    reportCases ++ processCases ++ describeCases ++ decideCases
+    reportCases ++ processCases ++ describeCases ++ decideCases ++
+    answersCases
 
 /-- One JSON array, with a line for each case. -/
 def main : IO UInt32 := do

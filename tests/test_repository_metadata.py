@@ -24,6 +24,7 @@ from typing import Any, get_args
 import pytest
 from jsonschema import Draft202012Validator
 
+from boundary_documents import plan as boundary_plan
 from check_repository_metadata import (
     CAPABILITIES,
     PLANNED_OWNED_SCHEMA_IDS,
@@ -36,6 +37,7 @@ from check_repository_metadata import (
 from declared_dependencies import DECLARED
 from documentation_policy import CONCEPT_DOI as DOCUMENTED_DOI
 from probantia_experiments import __version__, describe
+from probantia_experiments.boundary import BoundaryStudy
 from probantia_experiments.common.launch import start
 from probantia_experiments.common.refusal import RefusalCode as HarnessCode
 from probantia_experiments.describe import CONCEPT_DOI, DISTRIBUTION, REPOSITORY
@@ -586,6 +588,21 @@ def test_the_study_reference_names_every_ground_state_and_member() -> None:
     _, table = page.split("| Member | Content |\n", 1)
     members = re.findall(r"`(\w+)`", re.sub(r"(?m)^(\|[^|]*\|).*$", r"\1", table.split("\n\n")[0]))
     assert members == [*document]
+
+
+def test_the_boundary_reference_names_every_ground_state_and_member() -> None:
+    """Keep the tables of the boundary reference equal to the answers and the plan of a study."""
+    page = (ROOT / "docs" / "api" / "boundary.md").read_text(encoding="utf-8")
+    document = boundary_plan()
+    study = BoundaryStudy(json.dumps(document).encode())
+    assert _first_column(page, "Ground") == list(study.declaration.refusal_grounds)
+    schema = ROOT / "schemas/probantia_experiments.boundary_attempts.v1.schema.json"
+    states = json.loads(schema.read_bytes())["$defs"]["point"]["properties"]["rollout"]["oneOf"]
+    said = [one["properties"]["state"] for one in states]
+    assert _first_column(page, "State") == [*said[0]["enum"], said[1]["const"]]
+    _, table = page.split("| Member | Content |\n", 1)
+    members = re.findall(r"^\| `(\w+)`", table.split("\n\n")[0], re.MULTILINE)
+    assert sorted(members) == sorted(document)
 
 
 def test_the_challenge_reference_names_every_member_and_refusal() -> None:

@@ -20,10 +20,13 @@ def repository : String := "PROBANTIA-EXPERIMENTS"
 def maturity : String := "computational_prototype"
 
 /-- The implemented capabilities. -/
-def capabilities : List String := ["experiment-harness", "improvement-score", "improvement-study", "planted-challenge"]
+def capabilities : List String := ["experiment-harness", "improvement-score", "improvement-study", "planted-challenge",
+  "validity-boundary"]
 
 /-- The schemas that these capabilities own. -/
-def qualified : List String := ["probantia_experiments.improvement_cohort.v1",
+def qualified : List String := ["probantia_experiments.boundary_attempts.v1",
+  "probantia_experiments.boundary_plan.v1", "probantia_experiments.boundary_score.v1",
+  "probantia_experiments.improvement_cohort.v1",
   "probantia_experiments.improvement_plan.v1", "probantia_experiments.improvement_score.v1",
   "probantia_experiments.planted_challenge_answers.v1", "probantia_experiments.planted_challenge_draft.v1",
   "probantia_experiments.planted_challenge_key.v1", "probantia_experiments.planted_challenge_score.v1",

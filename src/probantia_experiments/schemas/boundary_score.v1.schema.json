@@ -1,0 +1,289 @@
+{
+  "$defs": {
+    "answer": {
+      "enum": [
+        "supported",
+        "not_supported",
+        "undecided"
+      ]
+    },
+    "counts": {
+      "additionalProperties": false,
+      "properties": {
+        "fail": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pass": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unavailable": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "fail",
+        "pass",
+        "unavailable"
+      ],
+      "type": "object"
+    },
+    "digest": {
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "type": "string"
+    },
+    "error": {
+      "additionalProperties": false,
+      "properties": {
+        "greatest": {
+          "$ref": "#/$defs/number"
+        },
+        "root_mean_square": {
+          "$ref": "#/$defs/number"
+        }
+      },
+      "required": [
+        "greatest",
+        "root_mean_square"
+      ],
+      "type": "object"
+    },
+    "name": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "number": {
+      "description": "A binary64 number in its shortest decimal form, or inf beyond the greatest one.",
+      "pattern": "^(?:inf|[0-9]+(?:\\.[0-9]+)?(?:e[+-][0-9]+)?)(?![\\s\\S])",
+      "type": "string"
+    },
+    "point": {
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "additionalProperties": {
+            "$ref": "#/$defs/error"
+          },
+          "description": "The errors by the name of the channel; empty when there is nothing to compare.",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "type": "object"
+        },
+        "failed": {
+          "description": "The conditions that the model did not meet.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "greatest_shift": {
+          "description": "The greatest distance of two paired events in steps; null when nothing could be paired.",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "missing": {
+          "description": "Why there is no result.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "prediction": {
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "reference": {
+          "additionalProperties": false,
+          "description": "The trajectory of the simulator.",
+          "properties": {
+            "sha256": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/digest"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state": {
+              "enum": [
+                "complete",
+                "not_acquired"
+              ]
+            }
+          },
+          "required": [
+            "sha256",
+            "state"
+          ],
+          "type": "object"
+        },
+        "region": {
+          "enum": [
+            "inside",
+            "outside"
+          ]
+        },
+        "result": {
+          "description": "Null for a point that was not observed.",
+          "enum": [
+            "pass",
+            "fail",
+            null
+          ]
+        },
+        "rollout": {
+          "additionalProperties": false,
+          "description": "The trajectory of the model.",
+          "properties": {
+            "sha256": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/digest"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state": {
+              "enum": [
+                "complete",
+                "failed",
+                "incomplete",
+                "not_acquired"
+              ]
+            }
+          },
+          "required": [
+            "sha256",
+            "state"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "errors",
+        "failed",
+        "greatest_shift",
+        "missing",
+        "name",
+        "prediction",
+        "reference",
+        "region",
+        "result",
+        "rollout"
+      ],
+      "type": "object"
+    },
+    "region": {
+      "additionalProperties": false,
+      "description": "The points by the predicted result.",
+      "properties": {
+        "fail": {
+          "$ref": "#/$defs/counts"
+        },
+        "pass": {
+          "$ref": "#/$defs/counts"
+        }
+      },
+      "required": [
+        "fail",
+        "pass"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "probantia_experiments.boundary_score.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The score of a predicted validity boundary with every file on which it rests.",
+  "properties": {
+    "boundary": {
+      "$ref": "#/$defs/answer",
+      "description": "Whether every prediction came true."
+    },
+    "inside": {
+      "$ref": "#/$defs/answer",
+      "description": "Whether the model holds inside."
+    },
+    "model_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "outside": {
+      "description": "Whether the model fails outside.",
+      "enum": [
+        "supported",
+        "not_supported",
+        "undecided",
+        "not_evaluable"
+      ]
+    },
+    "plan_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "points": {
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 2,
+      "type": "array"
+    },
+    "report_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "schema_id": {
+      "const": "probantia_experiments.boundary_score.v1"
+    },
+    "scorer_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "status": {
+      "const": "scored"
+    },
+    "table": {
+      "additionalProperties": false,
+      "properties": {
+        "inside": {
+          "$ref": "#/$defs/region"
+        },
+        "outside": {
+          "$ref": "#/$defs/region"
+        }
+      },
+      "required": [
+        "inside",
+        "outside"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "boundary",
+    "inside",
+    "model_sha256",
+    "outside",
+    "plan_sha256",
+    "points",
+    "report_sha256",
+    "schema_id",
+    "scorer_sha256",
+    "status",
+    "table"
+  ],
+  "title": "Score of a boundary study",
+  "type": "object"
+}

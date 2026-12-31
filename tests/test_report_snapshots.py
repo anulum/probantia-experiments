@@ -38,6 +38,8 @@ from probantia_experiments.command import main
         ["study", "ask"],
         ["challenge", "--help"],
         ["challenge", "score"],
+        ["boundary", "--help"],
+        ["boundary", "score", "no-such-plan.json", "no-such-folder"],
         ["unknown"],
     ],
     ids=" ".join,

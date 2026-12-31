@@ -21,21 +21,25 @@ from types import CodeType
 
 import pytest
 
+from boundary_documents import plan as boundary_plan
 from challenge_documents import draft, sealed
 from check_repository_metadata import RUNTIME_DEPENDENCIES
 from fuzz_checks import (
     MAX_DOCUMENT_BYTES,
+    check_boundary,
     check_challenge,
     check_cohort,
     check_plan,
     check_strict_json,
     require_canonical_form,
+    require_same_boundary,
     require_same_challenge,
     require_same_plan,
     require_same_score,
     write_seeds,
 )
 from improvement_documents import ACCEPTED, BROKEN, SOUND, changed, encode
+from probantia_experiments._boundary_plan import read_boundary_plan
 from probantia_experiments._document_files import parse_document
 from probantia_experiments._study_plan import read_plan
 from probantia_experiments.improvement import score
@@ -189,18 +193,33 @@ def test_a_challenge_that_says_something_else_is_a_finding() -> None:
         require_same_challenge(("a",), ("b",))
 
 
-@pytest.mark.parametrize("check", ["strict_json", "cohort", "plan", "challenge"])
+def test_the_plan_of_a_boundary_is_read_in_both_layouts() -> None:
+    """Compare a sound plan with its canonical form, and stop at one that is refused."""
+    comparison = require_same_boundary.__code__
+    assert _reached(check_boundary, encode(boundary_plan()), comparison)
+    for data in (encode(boundary_plan(steps=0)), b"{", b"[]"):
+        assert not _reached(check_boundary, data, comparison)
+
+
+def test_a_boundary_that_says_something_else_is_a_finding() -> None:
+    """Report two plans that differ."""
+    plans = [read_boundary_plan(boundary_plan(steps=steps)) for steps in (2, 3)]
+    with pytest.raises(AssertionError, match="read differently"):
+        require_same_boundary(*plans)
+
+
+@pytest.mark.parametrize("check", ["strict_json", "cohort", "plan", "challenge", "boundary"])
 def test_the_launchers_hand_over_the_tested_checks(check: str) -> None:
     """Let the image's launchers name the checks that the tests run, and nothing else."""
     loop, _, rest = BUILD.partition("<<LAUNCHER\n")
-    assert "\nfor check in strict_json cohort plan challenge; do\n" in loop
+    assert "\nfor check in strict_json cohort plan challenge boundary; do\n" in loop
     launcher = rest.partition("LAUNCHER\n")[0].replace("$check", check)
     assert f"from fuzz_checks import check_{check}\n" in launcher
     assert launcher.endswith(f"atheris.Setup(sys.argv, check_{check})\natheris.Fuzz()\n")
 
 
 def test_the_engine_starts_from_sound_documents(tmp_path: Path) -> None:
-    """Write every JSON file of the wheel cases once, a cohort, a plan and a challenge among them."""
+    """Write every JSON file of the wheel cases once, one for every reader among them."""
     cases = ROOT / "tools/wheel_boundary_cases.json"
     archive = tmp_path / "seeds.zip"
     count = write_seeds(cases, archive)
@@ -211,6 +230,7 @@ def test_the_engine_starts_from_sound_documents(tmp_path: Path) -> None:
         (check_cohort, require_same_score),
         (check_plan, require_same_plan),
         (check_challenge, require_same_challenge),
+        (check_boundary, require_same_boundary),
     ]
     for check, comparison in compared:
         assert any(_reached(check, document, comparison.__code__) for document in documents)
@@ -225,6 +245,6 @@ def test_the_image_writes_the_starting_documents(tmp_path: Path) -> None:
         "PYTHONDONTWRITEBYTECODE": "1",
     }
     subprocess.run(["/bin/bash", "-euc", command], cwd=ROOT, env=environment, check=True)
-    for check in ("cohort", "plan", "challenge"):
+    for check in ("cohort", "plan", "challenge", "boundary"):
         with zipfile.ZipFile(tmp_path / f"fuzz_{check}_seed_corpus.zip") as stored:
             assert "0.json" in stored.namelist()

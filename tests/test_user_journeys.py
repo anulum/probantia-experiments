@@ -31,6 +31,8 @@ from urllib.request import urlopen
 
 import pytest
 
+from boundary_documents import lay, packed, reference
+from boundary_documents import plan as boundary_plan
 from challenge_documents import draft, written
 from project_environment import environment_executable
 
@@ -237,6 +239,29 @@ def test_a_planter_finds_out_what_a_check_notices(
     assert found["outcome"] == "failed" and found["separate_runner"] is True
     findings = {name: entry["finding"] for name, entry in found["classes"].items()}
     assert findings == {"swapped_sign": "failed", "wrong_unit": "held"}
+
+
+def test_a_modeller_learns_whether_a_report_was_right(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Freeze predictions, lay trajectories and ask with the README's commands."""
+    _, variables, _ = installed
+    declare, ask, score = _printed_commands("README.md", "Predicted validity boundary")
+    stated = _run([PROJECT["name"], "boundary", "scorer"], tmp_path, variables).stdout
+    plan = boundary_plan(scorer_sha256=json.loads(stated)["scorer_sha256"])
+    (tmp_path / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    lay(tmp_path / "results", {})
+    declared = json.loads(_run(["/bin/bash", "-c", declare], tmp_path, variables).stdout)
+    points = [unit["name"] for unit in declared["declaration"]["units"]]
+    assert points == ["in-1", "in-2", "out-1", "out-2"]
+    asked = json.loads(_run(["/bin/bash", "-c", ask], tmp_path, variables).stdout)
+    assert (asked["status"], asked["outcome"]["word"]) == ("accepted", "supported")
+    # The report was too careful: the model holds at a point outside as well.
+    lay(tmp_path / "results", {"rollout/out-1": packed(reference())})
+    found = json.loads(_run(["/bin/bash", "-c", score], tmp_path, variables).stdout)
+    answers = [found[name] for name in ("boundary", "inside", "outside")]
+    assert answers == ["not_supported", "supported", "not_supported"]
+    assert found["table"]["outside"]["fail"] == {"fail": 1, "pass": 1, "unavailable": 0}
 
 
 class _Page(HTMLParser):

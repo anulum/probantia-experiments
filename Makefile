@@ -193,7 +193,7 @@ PACKAGE_OPTIONS_locked := --constraints requirements-dev.txt
 PACKAGE_OPTIONS_lowest := --resolution lowest-direct --constraints requirements-dev.txt
 # typeguard 4.8.0 imports a name that CPython 3.16 reports as deprecated, which the tests treat as an error.
 PACKAGE_OPTIONS_newest := --resolution highest --refresh 'typeguard!=4.8.0; python_version >= "3.16"'
-PACKAGE_TESTS := challenge_documents.py frame_documents.py harness_process.py improvement_documents.py study_documents.py test_binomial_tails.py test_challenge.py test_challenge_command.py test_challenge_properties.py test_command.py test_common_custody.py test_common_frame.py test_common_launch.py test_common_randomness.py test_common_step.py test_describe.py test_improvement.py test_improvement_command.py test_improvement_properties.py test_properties.py proved_cases.json test_proved_functions.py test_report_snapshots.py test_strict_json.py test_student_quantiles.py test_study.py test_study_command.py test_study_properties.py
+PACKAGE_TESTS := boundary_documents.py challenge_documents.py frame_documents.py harness_process.py improvement_documents.py study_documents.py test_binomial_tails.py test_boundary.py test_challenge.py test_challenge_command.py test_challenge_properties.py test_command.py test_common_custody.py test_common_frame.py test_common_launch.py test_common_randomness.py test_common_step.py test_describe.py test_improvement.py test_improvement_command.py test_improvement_properties.py test_properties.py proved_cases.json test_proved_functions.py test_report_snapshots.py test_strict_json.py test_student_quantiles.py test_study.py test_study_command.py test_study_properties.py
 PACKAGE_ROOT := .tool-cache/package-tests
 
 package-lane:

@@ -7,6 +7,7 @@
 -- PROBANTIA-EXPERIMENTS — the axioms on which the statements rest
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
+import Proofs.Boundary
 import Proofs.Canonical
 import Proofs.Challenge
 import Proofs.Describe
@@ -32,7 +33,11 @@ def statements : List Name := [
   ``Proofs.Challenge.never_both,
   ``Proofs.Challenge.never_lowers,
   ``Proofs.Challenge.outcome_held,
-  ``Proofs.Challenge.outcome_failed]
+  ``Proofs.Challenge.outcome_failed,
+  ``Proofs.Boundary.boundary_supported,
+  ``Proofs.Boundary.boundary_refuted,
+  ``Proofs.Boundary.boundary_stays,
+  ``Proofs.Boundary.nowhere]
 
 /-- The axioms of Lean's library; `sorryAx` and the axioms of compiled code are none of them. -/
 def admitted : List Name := [``propext, ``Classical.choice, ``Quot.sound]

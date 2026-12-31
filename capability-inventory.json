@@ -104,12 +104,37 @@
         "probantia_experiments.planted_challenge_score.v1",
         "probantia_experiments.planted_challenge_set.v1"
       ]
+    },
+    {
+      "capability_id": "validity-boundary",
+      "evidence": {
+        "coverage_scope": "src/probantia_experiments",
+        "test_modules": [
+          "tests/test_boundary.py",
+          "tests/test_boundary_form.py"
+        ],
+        "validation_anchor": "validity-boundary"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia_experiments.boundary",
+      "public_entry_points": [
+        "BoundaryStudy",
+        "main"
+      ],
+      "schema_ids_qualified": [
+        "probantia_experiments.boundary_attempts.v1",
+        "probantia_experiments.boundary_plan.v1",
+        "probantia_experiments.boundary_score.v1"
+      ]
     }
   ],
   "claims": [],
   "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",
   "qualified_owned_schema_ids": [
+    "probantia_experiments.boundary_attempts.v1",
+    "probantia_experiments.boundary_plan.v1",
+    "probantia_experiments.boundary_score.v1",
     "probantia_experiments.improvement_cohort.v1",
     "probantia_experiments.improvement_plan.v1",
     "probantia_experiments.improvement_score.v1",
@@ -122,6 +147,6 @@
   "repository_name": "PROBANTIA-EXPERIMENTS",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "e44ff370d06870ca3da047d8e14830b2b55def8d21e459956a44f5724ea1b868"
+    "sha256": "fba5567f6fae999f99a2eb7e199659faf7dfe7524f5a9f67bf993b94783bd1fe"
   }
 }

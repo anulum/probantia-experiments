@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "digest": {
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "type": "string"
+    },
+    "point": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(?![\\s\\S])",
+          "type": "string"
+        },
+        "reference": {
+          "description": "The trajectory of the simulator.",
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "sha256": {
+                  "$ref": "#/$defs/digest"
+                },
+                "state": {
+                  "enum": [
+                    "complete"
+                  ]
+                }
+              },
+              "required": [
+                "sha256",
+                "state"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "sha256": {
+                  "type": "null"
+                },
+                "state": {
+                  "const": "not_acquired"
+                }
+              },
+              "required": [
+                "sha256",
+                "state"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "rollout": {
+          "description": "The trajectory of the model.",
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "sha256": {
+                  "$ref": "#/$defs/digest"
+                },
+                "state": {
+                  "enum": [
+                    "complete",
+                    "failed",
+                    "incomplete"
+                  ]
+                }
+              },
+              "required": [
+                "sha256",
+                "state"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "sha256": {
+                  "type": "null"
+                },
+                "state": {
+                  "const": "not_acquired"
+                }
+              },
+              "required": [
+                "sha256",
+                "state"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "reference",
+        "rollout"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "probantia_experiments.boundary_attempts.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What became of every planned point of a boundary study. Left to the reader: the strict form of JSON, the points of the plan in their order, and that every file has its digest and says the same as its state.",
+  "properties": {
+    "model_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The digest of the model that made the rollouts."
+    },
+    "points": {
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "maxItems": 10000,
+      "type": "array"
+    },
+    "report_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The digest of the report that made the predictions."
+    },
+    "schema_id": {
+      "const": "probantia_experiments.boundary_attempts.v1"
+    }
+  },
+  "required": [
+    "model_sha256",
+    "points",
+    "report_sha256",
+    "schema_id"
+  ],
+  "title": "Attempts of a boundary study",
+  "type": "object"
+}

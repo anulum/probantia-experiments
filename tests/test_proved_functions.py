@@ -25,6 +25,7 @@ from typing import Any
 import pytest
 
 from probantia_experiments import describe
+from probantia_experiments._boundary_score import answers
 from probantia_experiments._strict_json import StrictJsonError, canonical_bytes, parse_strict
 from probantia_experiments.challenge import decide
 from probantia_experiments.command import run
@@ -43,6 +44,7 @@ SIZES = {
     "process": 6,
     "describe": 136,
     "decide": 528,
+    "answers": 314,
 }
 
 
@@ -91,6 +93,10 @@ def _decide(given: dict[str, int]) -> str:
     return decide(given["right"], given["recipes"], share, level, given["questions"])
 
 
+def _answers(given: dict[str, Any]) -> list[str]:
+    return list(answers([tuple(point) for point in given["points"]], given["required"]))
+
+
 ANSWERS: dict[str, Callable[[Any], object]] = {
     "canonical": _canonical,
     "depth": _depth,
@@ -98,6 +104,7 @@ ANSWERS: dict[str, Callable[[Any], object]] = {
     "written": lambda given: _canonical(int(given)),
     "describe": _describe,
     "decide": _decide,
+    "answers": _answers,
 }
 
 

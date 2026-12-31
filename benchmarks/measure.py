@@ -4,8 +4,8 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA-EXPERIMENTS — time the strict JSON functions, the harness, the score, a study and a challenge beside the standard library
-"""Time the strict JSON functions, the check of a frame, the start of a step, the score, a study and a challenge beside the standard library.
+# PROBANTIA-EXPERIMENTS — time the strict JSON functions, the harness, the score, both studies and a challenge beside the standard library
+"""Time the strict JSON functions, the check of a frame, the start of a step, the score, both studies and a challenge beside the standard library.
 
 Every row is one operation with one implementation on one fixed document. The two implementations are not equivalent:
 the strict reader also refuses duplicate names, fractions, unpaired surrogates and deep nesting, and the canonical writer orders
@@ -15,7 +15,9 @@ frame, isolates three processes and proves the isolation, where the standard lib
 decides on a cohort; beside it stand the mean improvements from the standard library, without a check, a bound, a secondary
 estimate or a digest. A study is asked what became of every planned block of its results; beside it the standard library reads
 the same two documents and compares their names. A planted challenge is scored with its three documents; beside it the standard
-library reads them and counts the right recipes, without a check, a digest or a decision. The pair shows what that work costs; it is no comparison of products.
+library reads them and counts the right recipes, without a check, a digest or a decision. A predicted boundary is compared with
+trajectories; beside it the standard library takes the root mean square errors in binary64, without a digest, a rule of a
+trajectory or an event. The pair shows what that work costs; it is no comparison of products.
 
 The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
 versions. It states ``isolated: false``: neither a hosted runner nor a shared workstation keeps other work away. A
@@ -27,9 +29,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import platform
 import statistics
+import struct
 import sys
 import tempfile
 import time
@@ -50,6 +54,7 @@ from probantia_experiments._strict_json import (
     canonical_sha256,
     parse_strict,
 )
+from probantia_experiments.boundary import BoundaryStudy
 from probantia_experiments.challenge import score as challenge_score
 from probantia_experiments.common.frame import read_frame
 from probantia_experiments.common.harness import Limits, run_step
@@ -64,6 +69,8 @@ RECORDS = (1, 16, 256)
 EPOCHS = (3, 12, 48)
 #: The recipes of each kind in each challenge: as few as can hold at one half and at nine tenths, and many.
 RECIPES = (5, 29, 256)
+#: The steps of each trajectory of a predicted boundary.
+STEPS = (40, 200, 1000)
 MAX_BYTES = 1 << 20
 #: The program of a step: it does nothing.
 PROGRAM = ("/usr/bin/true",)
@@ -78,12 +85,14 @@ class Operation:
     Parameters
     ----------
     name : str
-        What the call does: ``read``, ``write``, ``check``, ``score``, ``ask`` or ``start``.
+        What the call does: ``read``, ``write``, ``check``, ``score``, ``ask``, ``decide``,
+        ``compare`` or ``start``.
     implementation : str
         ``package`` or ``standard library``.
     document_bytes : int
         The size of the document in its canonical form; for ``check`` and ``start`` that of the frame
-        with every document it lists, and for ``ask`` that of the plan and the results.
+        with every document it lists, and for ``ask``, ``decide`` and ``compare`` that
+        of all files that are read.
     call : collections.abc.Callable
         The call without arguments; its result is discarded.
     """
@@ -383,6 +392,120 @@ def standard_right(sealed: Path, key: Path, answers: Path) -> dict[str, int]:
     return right
 
 
+def boundary(folder: Path, steps: int) -> tuple[Path, Path]:
+    """Write a predicted boundary with two points inside and two outside, the same on every machine.
+
+    Parameters
+    ----------
+    folder : pathlib.Path
+        An empty folder for the plan and the results.
+    steps : int
+        The number of steps of each trajectory; every tenth has an event.
+
+    Returns
+    -------
+    tuple of pathlib.Path
+        The plan, frozen with the installed scorer, and the folder of the results. The rollouts
+        inside are a thousandth away from the reference, and those outside three.
+    """
+    prefix = "probantia_experiments.boundary_"
+    regions = {"in-1": "inside", "in-2": "inside", "out-1": "outside", "out-2": "outside"}
+    channel: dict[str, JsonValue] = {"name": "level", "limit": "2", "replay_atol": "0"}
+    plan: JsonValue = {
+        "schema_id": f"{prefix}plan.v1",
+        "name": "timed-boundary",
+        "earlier_freeze_sha256s": [],
+        "scorer_sha256": scorer_sha256(),
+        "steps": steps,
+        "channels": [channel],
+        "event": {"channel": "level", "reset": "0", "peak": "50", "greatest_shift": 1},
+        "replay_rtol": "0",
+        "points": [
+            {
+                "name": name,
+                "region": region,
+                "prediction": "pass" if region == "inside" else "fail",
+            }
+            for name, region in regions.items()
+        ],
+        "required_inside_passes": 2,
+    }
+
+    def trajectory(away: float) -> bytes:
+        return b"".join(
+            struct.pack("<dB", 0.0 if at % 10 == 9 else at % 10 / 7 + away, at % 10 == 9)
+            for at in range(steps)
+        )
+
+    results = folder / "results"
+    points: list[JsonValue] = []
+    for name, region in regions.items():
+        point: dict[str, JsonValue] = {"name": name}
+        for kind, away in (("reference", 0.0), ("rollout", 0.001 if region == "inside" else 3.0)):
+            data = trajectory(away)
+            (results / kind).mkdir(parents=True, exist_ok=True)
+            (results / kind / name).write_bytes(data)
+            point[kind] = {"state": "complete", "sha256": hashlib.sha256(data).hexdigest()}
+        points.append(point)
+    attempts: JsonValue = {
+        "schema_id": f"{prefix}attempts.v1",
+        "model_sha256": hashlib.sha256(b"model").hexdigest(),
+        "report_sha256": hashlib.sha256(b"report").hexdigest(),
+        "points": points,
+    }
+    (results / "attempts.json").write_bytes(canonical_bytes(attempts))
+    path = folder / "plan.json"
+    path.write_bytes(canonical_bytes(plan))
+    return path, results
+
+
+def package_results(study: BoundaryStudy, results: Path) -> dict[str, str | None]:
+    """Return the result of every point of a predicted boundary.
+
+    Parameters
+    ----------
+    study : BoundaryStudy
+        The study with its plan.
+    results : pathlib.Path
+        The folder of its results.
+
+    Returns
+    -------
+    dict of str to str
+        ``pass`` or ``fail`` by the name of the point, and nothing for refused results.
+    """
+    found = study.score(bundle_at(results))
+    return {} if isinstance(found, str) else {one.point.name: one.result for one in found.points}
+
+
+def standard_results(plan: Path, results: Path) -> dict[str, str | None]:
+    """Compute the same errors in binary64 with the standard library.
+
+    Parameters
+    ----------
+    plan : pathlib.Path
+        The plan of a predicted boundary with one channel.
+    results : pathlib.Path
+        The folder of its results.
+
+    Returns
+    -------
+    dict of str to str
+        ``pass`` or ``fail`` by the name of the point.
+    """
+    limit = float(json.loads(plan.read_bytes())["channels"][0]["limit"])
+    found: dict[str, str | None] = {}
+    for point in json.loads((results / "attempts.json").read_bytes())["points"]:
+        name = point["name"]
+        reference, rollout = (
+            [level for level, _ in struct.iter_unpack("<dB", (results / kind / name).read_bytes())]
+            for kind in ("reference", "rollout")
+        )
+        error = math.dist(reference, rollout) / math.sqrt(len(reference))
+        found[name] = "pass" if error <= limit else "fail"
+    return found
+
+
 def frame(folder: Path, documents: int) -> tuple[Path, str]:
     """Write a frame with the documents of its plan, the same on every machine.
 
@@ -432,7 +555,7 @@ def operations(folder: Path) -> list[Operation]:
         The calls in their fixed order.
     """
     rows: list[Operation] = []
-    for records, epochs, recipes in zip(RECORDS, EPOCHS, RECIPES, strict=True):
+    for records, epochs, recipes, steps in zip(RECORDS, EPOCHS, RECIPES, STEPS, strict=True):
         value = document(records)
         data = canonical_bytes(value)
         place = folder / str(records)
@@ -486,6 +609,18 @@ def operations(folder: Path) -> list[Operation]:
         def decide_standard(three: tuple[Path, Path, Path] = three) -> object:
             return standard_right(*three)
 
+        predicted = place / "boundary"
+        predicted.mkdir()
+        two = boundary(predicted, steps)
+        two_bytes = sum(file.stat().st_size for file in predicted.rglob("*") if file.is_file())
+        bounds = BoundaryStudy(two[0].read_bytes())
+
+        def compare(bounds: BoundaryStudy = bounds, results: Path = two[1]) -> object:
+            return package_results(bounds, results)
+
+        def compare_standard(two: tuple[Path, Path] = two) -> object:
+            return standard_results(*two)
+
         def means(data: bytes = scored) -> object:
             return package_means(data)
 
@@ -511,6 +646,8 @@ def operations(folder: Path) -> list[Operation]:
             Operation("ask", "standard library", study_bytes, ask_standard),
             Operation("decide", "package", three_bytes, decide),
             Operation("decide", "standard library", three_bytes, decide_standard),
+            Operation("compare", "package", two_bytes, compare),
+            Operation("compare", "standard library", two_bytes, compare_standard),
         ]
     alone = folder / "step"
     alone.mkdir()

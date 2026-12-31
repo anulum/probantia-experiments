@@ -22,7 +22,7 @@ Foundation qualification is in progress.
 
 ## Implemented capabilities
 
-The package has four capabilities, the [experiment harness](api/harness.md), the [improvement score](api/improvement.md), the [improvement study](api/study.md) and the [planted challenge](api/challenge.md). The study rests on the score. Otherwise none of the four imports another.
+The package has five capabilities, the [experiment harness](api/harness.md), the [improvement score](api/improvement.md), the [improvement study](api/study.md), the [planted challenge](api/challenge.md) and the [boundary study](api/boundary.md). The improvement study rests on the score. Otherwise none of the five imports another.
 
 ### The harness
 
@@ -63,6 +63,14 @@ The reader of the plan lies below it and shares the form of the rule with the re
 
 Below it lie the readers of its documents and the exact binomial tails. It writes new files with the function that also keeps the secret of the harness.
 
+### The boundary study
+
+| Module | Responsibility |
+| --- | --- |
+| `probantia_experiments.boundary` | Compares a predicted validity boundary with trajectories and answers the adapter protocol |
+
+Below it lie the score of the points, the reader of the results, the arithmetic of trajectories and the reader of the plan, each above the next. It shares with the improvement study the digest of the installed scorer and the commands that every study has.
+
 ## Intended domain boundaries
 
 | Record | Responsibility | Required evidence |
@@ -82,6 +90,9 @@ Below it lie the readers of its documents and the exact binomial tails. It write
 
 Implemented as prototypes, each hosted in `schemas/` and shipped with the package:
 
+- `probantia_experiments.boundary_attempts.v1`
+- `probantia_experiments.boundary_plan.v1`
+- `probantia_experiments.boundary_score.v1`
 - `probantia_experiments.improvement_cohort.v1`
 - `probantia_experiments.improvement_plan.v1`
 - `probantia_experiments.improvement_score.v1`

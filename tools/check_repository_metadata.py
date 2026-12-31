@@ -43,9 +43,12 @@ def _as_list(value: object) -> list[object]:
     return value if isinstance(value, list) else []
 
 
-#: The eleven record schemas this repository plans to own and byte-host, in contract order.
+#: The fourteen record schemas this repository plans to own and byte-host, in contract order.
 PLANNED_OWNED_SCHEMA_IDS = (
     "probantia_experiments.adapter_declaration.v1",
+    "probantia_experiments.boundary_attempts.v1",
+    "probantia_experiments.boundary_plan.v1",
+    "probantia_experiments.boundary_score.v1",
     "probantia_experiments.improvement_cohort.v1",
     "probantia_experiments.improvement_plan.v1",
     "probantia_experiments.improvement_score.v1",
@@ -151,6 +154,22 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
             "probantia_experiments.planted_challenge_key.v1",
             "probantia_experiments.planted_challenge_score.v1",
             "probantia_experiments.planted_challenge_set.v1",
+        ],
+    },
+    {
+        "capability_id": "validity-boundary",
+        "evidence": {
+            "coverage_scope": "src/probantia_experiments",
+            "test_modules": ["tests/test_boundary.py", "tests/test_boundary_form.py"],
+            "validation_anchor": "validity-boundary",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia_experiments.boundary",
+        "public_entry_points": ["BoundaryStudy", "main"],
+        "schema_ids_qualified": [
+            "probantia_experiments.boundary_attempts.v1",
+            "probantia_experiments.boundary_plan.v1",
+            "probantia_experiments.boundary_score.v1",
         ],
     },
 )

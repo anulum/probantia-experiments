@@ -14,7 +14,7 @@ Some statements that this documentation makes about the package are proved with 
 
 A proof speaks about a function written in Lean, not about the Python text. Two things join them:
 
-- **The same cases.** The proved functions answer 802 cases, which make up small complete families: for example every order of four keys, a descriptor with each of its fields left out or replaced by other values, or every number of right recipes in classes of up to eight. The answers are tracked in `tests/proved_cases.json`. A test gives every case to the functions of the package and compares the answers, on every supported CPython.
+- **The same cases.** The proved functions answer 1116 cases, which make up small complete families: for example every order of four keys, a descriptor with each of its fields left out or replaced by other values, every number of right recipes in classes of up to eight, or every boundary study of up to two points. The answers are tracked in `tests/proved_cases.json`. A test gives every case to the functions of the package and compares the answers, on every supported CPython.
 - **The same check for both.** The workflow *Proofs* builds the proofs with a pinned release of Lean, lets Lean compute the answers again and refuses a tracked file that differs.
 
 ## The statements
@@ -37,12 +37,17 @@ The names stand in `proofs/Proofs/`, below the namespace `Proofs`.
 | One more right recipe never lowers a finding. | `Challenge.never_lowers` | the same |
 | A challenge holds exactly when each of its questions holds. | `Challenge.outcome_held` | the outcome of a challenge |
 | A challenge fails exactly when one of its questions failed. | `Challenge.outcome_failed` | the same |
+| A predicted boundary is supported exactly when enough points inside pass and every point has the predicted result. | `Boundary.boundary_supported` | the answers of a boundary study |
+| It is not supported exactly when a point has another result than the predicted one, whatever is missing. | `Boundary.boundary_refuted` | the same |
+| Results that arrive later never change an answer that was given before, unless it was *undecided*. | `Boundary.boundary_stays` | the same |
+| A model that passes nowhere inside has no supported boundary, and its outside cannot be evaluated. | `Boundary.nowhere` | the same |
 
-Four of them have a condition, which the package checks by itself:
+Five of them have a condition, which the package checks by itself:
 
 - no object repeats a key (the first two statements); the strict JSON reader refuses such a document;
 - an integer is written as JSON writes it, without a zero in front of another digit (`Integers.read_exact`); the strict JSON reader refuses any other text;
-- the level is below one half (`Challenge.never_both`); the reader of a challenge refuses any other level.
+- the level is below one half (`Challenge.never_both`); the reader of a challenge refuses any other level;
+- at least one pass inside is required (`Boundary.nowhere`); the reader of the plan refuses zero.
 
 `proofs/Proofs/Audit.lean` lists the same names. It refuses to build when one of them is no theorem, or when any declaration of these files rests on more than the three axioms of Lean's own library, `propext`, `Classical.choice` and `Quot.sound`. An unfinished proof and a proof by running compiled code both rest on other ones.
 
@@ -50,7 +55,7 @@ Four of them have a condition, which the package checks by itself:
 
 - **The Python text itself.** The cases show agreement on the inputs that they list. For other inputs it is an inference from the likeness of both functions, which a reader can compare.
 - **The syntax of JSON, files and processes.** The proofs begin with a value that has been read, and with a report that was written or not.
-- **The score of an improvement, the launch of a step, and what a challenge seals and counts.** Tests show their rules; no statement about them is proved.
+- **The score of an improvement, the launch of a step, what a challenge seals and counts, and when a point of a boundary study passes.** Tests show their rules; no statement about them is proved.
 - **Everything that is planned.** A statement about a function that does not exist yet would describe a wish.
 
 ## Build the proofs

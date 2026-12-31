@@ -20,7 +20,7 @@ The checkout contains:
 - workflow definitions;
 - native documentation.
 
-Four capabilities of Probantia Experiments are implemented as prototypes: the experiment harness, the improvement score with its two record formats, the improvement study with the format of its plan, and the planted challenge with the formats of its five documents. Adapters of named experiments and inspectors do not exist yet, and the metadata keeps the claims empty.
+Five capabilities of Probantia Experiments are implemented as prototypes: the experiment harness, the improvement score with its two record formats, the improvement study with the format of its plan, the planted challenge with the formats of its five documents, and the boundary study with the formats of its plan, its attempts and its score. Adapters of named experiments and inspectors do not exist yet, and the metadata keeps the claims empty.
 
 ## The experiment harness
 
@@ -62,6 +62,17 @@ The questions are those of the adapter protocol, so whoever asks needs to know n
 3. **Score.** A recipe is the unit, because its files depend on each other. For each class and for false alarms the exact binomial distribution decides: held, failed or undecided.
 
 The module runs no check and shows no order in time. It uses the readers of files and of closed documents that the score uses, and nothing of the score or of the study.
+
+## The boundary study
+
+`probantia_experiments.boundary` asks whether a model knows where it holds.
+
+1. **Plan.** It fixes the form of a trajectory, every limit, every held-out point and the result that is predicted for it, before the model is trained.
+2. **Results.** Every file has its digest and says the same as its state. A model that failed has failed; a file that nobody made shows nothing.
+3. **Points.** Events are paired in their order and counted in steps. Errors are fractions, compared without rounding.
+4. **Three answers.** Whether all predictions came true, whether the model holds inside, and whether it fails outside, are kept apart.
+
+The module knows neither the model nor the simulator, and it shows no order in time.
 
 ## Intended data flow
 

@@ -44,9 +44,13 @@ def test_the_description_names_the_capability_and_claims_nothing() -> None:
         "improvement-score",
         "improvement-study",
         "planted-challenge",
+        "validity-boundary",
     ]
     assert report["claims"] == []
     assert report["qualified_owned_schema_ids"] == [
+        "probantia_experiments.boundary_attempts.v1",
+        "probantia_experiments.boundary_plan.v1",
+        "probantia_experiments.boundary_score.v1",
         "probantia_experiments.improvement_cohort.v1",
         "probantia_experiments.improvement_plan.v1",
         "probantia_experiments.improvement_score.v1",
@@ -58,6 +62,9 @@ def test_the_description_names_the_capability_and_claims_nothing() -> None:
     ]
     assert report["planned_owned_schema_ids"] == [
         "probantia_experiments.adapter_declaration.v1",
+        "probantia_experiments.boundary_attempts.v1",
+        "probantia_experiments.boundary_plan.v1",
+        "probantia_experiments.boundary_score.v1",
         "probantia_experiments.improvement_cohort.v1",
         "probantia_experiments.improvement_plan.v1",
         "probantia_experiments.improvement_score.v1",

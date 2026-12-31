@@ -25,7 +25,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/probantia-experiments/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/probantia-experiments)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24905898.svg)](https://doi.org/10.5281/zenodo.24905898)
 
-Probantia Experiments holds an experiment to the plan that was frozen before it ran. Today it has four parts. The harness runs the steps of an experiment under one frozen frame. The first scorer decides whether one model improves on three alternatives, with whole epochs as the unit of inference, and states every number that the decision rests on. The study holds the results behind such a score against the plan and accounts for every planned block. The planted challenge finds out by hidden defects whether a check notices them.
+Probantia Experiments holds an experiment to the plan that was frozen before it ran. Today it has five parts. The harness runs the steps of an experiment under one frozen frame. The first scorer decides whether one model improves on three alternatives, with whole epochs as the unit of inference, and states every number that the decision rests on. The study holds the results behind such a score against the plan and accounts for every planned block. The planted challenge finds out by hidden defects whether a check notices them. The boundary study asks whether a model that replaces a simulator knows where it holds.
 
 When finished, Probantia Experiments will hold the Discovery side of each experiment: the adapters through which the discovery cycle inspects an experiment's inputs and outputs, without ever owning the domain model or its oracle. It will cover:
 
@@ -36,7 +36,7 @@ When finished, Probantia Experiments will hold the Discovery side of each experi
 
 Probantia Experiments is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the package `probantia-experiments`, a prototype of the harness that every experiment will run in and of a first scorer, with a command that scores a paired improvement over three alternatives, checks such a score, holds results against a frozen plan, seals and scores planted challenges and prints the declared state of the project, and the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the package `probantia-experiments`, a prototype of the harness that every experiment will run in and of a first scorer, with a command that scores a paired improvement over three alternatives, checks such a score, holds results against a frozen plan, seals and scores planted challenges, compares a predicted validity boundary with what happened and prints the declared state of the project, and the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
 There is no inspect command, no adapter of a named experiment, no planted challenge of one and no scorer that writes the benchmark format.
 
@@ -96,9 +96,21 @@ probantia-experiments challenge score sealed/bundle/set.json sealed/key.json ans
 
 The bundle names every file by its digest and holds the digest of the key, which stays with the planter until the answers stand. Exact binomial tails decide for each class of defects, and for false alarms, whether the check held, failed or left the question open. No check of an experiment has been tested by one yet. See the [reference](docs/api/challenge.md) and the [tutorial](docs/tutorials/first-challenge.md).
 
+## Predicted validity boundary
+
+A learned model that replaces a simulator holds in some places and not in others. Its report says where, and that report can be tested: for every held-out point it is fixed beforehand whether the model will reproduce the simulator there.
+
+```text
+probantia-experiments boundary declare plan.json
+probantia-experiments boundary ask plan.json results
+probantia-experiments boundary score plan.json results
+```
+
+A point passes when the model has the same events at the same steps and stays within the limit of every channel. All of it is decided without rounding, so a value on the limit has one answer on every machine. The score names every file on which it rests by its digest. The boundary is supported only when every point was tested and had the predicted result; one wrong prediction is enough against it. No model of an experiment has been studied yet. See the [reference](docs/api/boundary.md) and the [tutorial](docs/tutorials/first-boundary.md).
+
 ## Boundary
 
-**What this project owns.** The records of the first four rows exist; the other three are planned.
+**What this project owns.** The records of the first five rows exist; the other three are planned.
 
 | Record | Scope |
 |---|---|
@@ -106,6 +118,7 @@ The bundle names every file by its digest and holds the digest of the key, which
 | Improvement plan | What is frozen before a study: the rule, the scorer, the planned blocks and the reasons for leaving one out |
 | Improvement score | The outcome of a cohort with its bounds, conditions, denominators and secondary estimates |
 | Planted challenge | The draft, the sealed set, its key, the answers of a check and their score |
+| Predicted boundary | The plan with every prediction, what became of every reference and rollout, and the score |
 | Adapter declaration | Which experiment an adapter serves, the protocol version and the pinned domain distribution it reads |
 | Inspection report | What an inspector checked, against which bound parameters, and every refusal |
 | Scorer projection | A forecast score projected into the benchmark format, with its numeric environment |
@@ -136,7 +149,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with four implemented capabilities, the experiment harness, the improvement score, the improvement study and the planted challenge, and an empty claim inventory.
+Metadata declares computational-prototype maturity with five implemented capabilities, the experiment harness, the improvement score, the improvement study, the planted challenge and the validity boundary, and an empty claim inventory.
 
 - Use the exact environment in [Contributing](CONTRIBUTING.md).
 - Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.
@@ -146,11 +159,11 @@ Metadata declares computational-prototype maturity with four implemented capabil
 
 Every score names the environment that computed it, and its numbers do not depend on that environment, so a replay on another platform gives the same score. When finished, every inspection will bind the oracle edition's parameters by digest.
 
-The schemas `probantia_experiments.improvement_cohort.v1`, `probantia_experiments.improvement_plan.v1` and `probantia_experiments.improvement_score.v1` are implemented as prototypes. None of the other four record schemas is registered or qualified here.
+The schemas of the improvement cohort, its plan and its score, of the five documents of a planted challenge, and of the plan, the attempts and the score of a boundary study are implemented as prototypes. None of the three planned ones is registered or qualified here.
 
 ## Documentation and support
 
-The [documentation](https://anulum.github.io/probantia-experiments/) has four tutorials, the command reference and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
+The [documentation](https://anulum.github.io/probantia-experiments/) has six tutorials, the command reference and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
 
