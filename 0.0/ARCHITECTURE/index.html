@@ -351,6 +351,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-boundary-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The boundary study
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -593,6 +604,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../proofs/" class="md-nav__link">
         
   
@@ -755,6 +793,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/first-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../package/" class="md-nav__link">
         
   
@@ -844,10 +909,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -865,8 +930,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1200,6 +1265,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-boundary-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The boundary study
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1272,7 +1348,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <p><strong>What received metadata cannot do:</strong> select another acceptance policy or grant domain authority.</p>
 <p>Foundation qualification is in progress.</p>
 <h2 id="implemented-capabilities">Implemented capabilities</h2>
-<p>The package has four capabilities, the <a href="../api/harness/">experiment harness</a>, the <a href="../api/improvement/">improvement score</a>, the <a href="../api/study/">improvement study</a> and the <a href="../api/challenge/">planted challenge</a>. The study rests on the score. Otherwise none of the four imports another.</p>
+<p>The package has five capabilities, the <a href="../api/harness/">experiment harness</a>, the <a href="../api/improvement/">improvement score</a>, the <a href="../api/study/">improvement study</a>, the <a href="../api/challenge/">planted challenge</a> and the <a href="../api/boundary/">boundary study</a>. The improvement study rests on the score. Otherwise none of the five imports another.</p>
 <h3 id="the-harness">The harness</h3>
 <table>
 <thead>
@@ -1365,6 +1441,22 @@ PROBANTIA-EXPERIMENTS — repository foundation
 </tbody>
 </table>
 <p>Below it lie the readers of its documents and the exact binomial tails. It writes new files with the function that also keeps the secret of the harness.</p>
+<h3 id="the-boundary-study">The boundary study</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>probantia_experiments.boundary</code></td>
+<td>Compares a predicted validity boundary with trajectories and answers the adapter protocol</td>
+</tr>
+</tbody>
+</table>
+<p>Below it lie the score of the points, the reader of the results, the arithmetic of trajectories and the reader of the plan, each above the next. It shares with the improvement study the digest of the installed scorer and the commands that every study has.</p>
 <h2 id="intended-domain-boundaries">Intended domain boundaries</h2>
 <table>
 <thead>
@@ -1406,6 +1498,9 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <h2 id="record-schemas">Record schemas</h2>
 <p>Implemented as prototypes, each hosted in <code>schemas/</code> and shipped with the package:</p>
 <ul>
+<li><code>probantia_experiments.boundary_attempts.v1</code></li>
+<li><code>probantia_experiments.boundary_plan.v1</code></li>
+<li><code>probantia_experiments.boundary_score.v1</code></li>
 <li><code>probantia_experiments.improvement_cohort.v1</code></li>
 <li><code>probantia_experiments.improvement_plan.v1</code></li>
 <li><code>probantia_experiments.improvement_score.v1</code></li>

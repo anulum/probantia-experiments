@@ -439,6 +439,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../proofs/" class="md-nav__link">
         
   
@@ -601,6 +628,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/first-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../package/" class="md-nav__link">
         
   
@@ -692,10 +746,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" checked>
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -713,8 +767,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1031,6 +1085,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#validity-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validity boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#maintained-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1150,6 +1215,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#validity-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validity boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#maintained-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1215,7 +1291,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <ul>
 <li>any adapter schema;</li>
 <li>any inspector;</li>
-<li>the experiment harness, the improvement score, the improvement study and the planted challenge, beyond what their sections state;</li>
+<li>the experiment harness, the improvement score, the improvement study, the planted challenge and the validity boundary, beyond what their sections state;</li>
 <li>any experiment.</li>
 </ul>
 <h2 id="experiment-harness">Experiment harness</h2>
@@ -1275,6 +1351,19 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <li>the readers and the hosted JSON Schemas give one answer to each listed fault, except for the rules that the descriptions of the schemas leave to the readers.</li>
 </ul>
 <p><strong>Limits.</strong> Every challenge of the tests is made up; no check of an experiment has been tested by one. A score speaks about the classes and the recipes that were planted. It does not show that the set is older than the answers or that the key was opened last, or that the parties are who they say. The reference page, <code>docs/api/challenge.md</code>, lists the limits.</p>
+<h2 id="validity-boundary">Validity boundary</h2>
+<p>The fifth implemented capability is the study of a predicted validity boundary, <code>probantia_experiments.boundary</code>, run as <code>probantia-experiments boundary scorer|declare|ask|score|compare</code> through the command module.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_boundary.py</code>, <code>tests/test_boundary_form.py</code>):</p>
+<ul>
+<li>an error that lies exactly on its limit passes, and the next binary64 number fails; an event may come as many steps earlier or later as the plan allows, and not one more;</li>
+<li>the three answers are those of a second statement of the rules for every combination of passed, failed and missing points;</li>
+<li>a failed attempt is an observed failure even without a reference, and an incomplete one shows nothing;</li>
+<li>each ground of refusal has a case, a file that says something else than its state among them;</li>
+<li>a trajectory gives back every bit that was written, and the mean of the squares is the exact one over drawn numbers, the greatest and the smallest included;</li>
+<li>a replay agrees within the tolerance of the plan from either side, and not beyond it;</li>
+<li>the check of the adapter protocol finds no fault, and the readers and the hosted JSON Schemas refuse the same documents, except for the rules that the descriptions leave to the reader.</li>
+</ul>
+<p><strong>Limits.</strong> Every trajectory of the tests is made up; no model of an experiment has been studied. A supported boundary does not show that the plan is older than the model, that the rollouts come from the stated model, or that the model holds between the points. The reference page, <code>docs/api/boundary.md</code>, lists the limits.</p>
 <h2 id="maintained-scope">Maintained scope</h2>
 <p>The Python repository controls and their dedicated tests are enrolled in:</p>
 <ul>

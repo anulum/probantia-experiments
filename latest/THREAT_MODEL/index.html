@@ -441,6 +441,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../proofs/" class="md-nav__link">
         
   
@@ -584,6 +611,33 @@
     
   
     Tutorial of a first challenge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/first-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first boundary
   
 
     
@@ -805,10 +859,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -826,8 +880,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1201,13 +1255,14 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <li><strong>Who is trusted.</strong> The people named in a frame are taken by their names. The custodian is trusted to keep the secret and the record of its release.</li>
 </ul>
 <h2 id="received-documents">Received documents</h2>
-<p>The improvement score, the study and the planted challenge read documents that another party may have written.</p>
+<p>The improvement score, both studies and the planted challenge read documents that another party may have written.</p>
 <ul>
-<li><strong>Bounded reading.</strong> A document is a regular file with one name and at most 16 MiB. A link, a pipe, a socket, a device and a file with a second name are refused. A cohort has at most 1000 epochs with at most 1000 blocks each and 64 arms, and the plan of a study at most 20 000 blocks. A challenge has at most 10 000 files with 64 MiB together.</li>
+<li><strong>Bounded reading.</strong> A document is a regular file with one name and at most 16 MiB. A link, a pipe, a socket, a device and a file with a second name are refused. A cohort has at most 1000 epochs with at most 1000 blocks each and 64 arms, and the plan of a study at most 20 000 blocks. A challenge has at most 10 000 files with 64 MiB together. The plan of a boundary study has at most 10 000 points with at most 100 000 steps of 16 numbers.</li>
 <li><strong>Closed form.</strong> A member that is missing, unknown or of another form is refused with a closed code. The detail names the place and never repeats the content.</li>
 <li><strong>No silent rounding.</strong> Decimal numbers travel as text and are taken exactly. A binary fraction, <code>NaN</code> and an infinity are refused.</li>
 <li><strong>Only a sealed challenge is written.</strong> <code>challenge seal</code> makes one new folder that only its owner can open, and refuses a folder that is there. Every other command reads the named files and prints one report. It opens no connection and runs nothing that a document names.</li>
 <li><strong>What a document says about itself is not trusted.</strong> A recorded score is confirmed only when it is computed again from its cohort. The digests of a registration and of a planning record are carried along; nothing here looks them up.</li>
+<li><strong>A trajectory is held to its rules.</strong> A number that is not finite, or an event that breaks a rule, can only stand at the end of a rollout that is stated as failed. A file that says something else than its state is refused.</li>
 <li>
 <p><strong>Results cannot change their plan.</strong> A study takes the rule, the scorer, the blocks and the reasons for leaving one out from the plan alone and refuses results that state anything else. It cannot see when the plan was written, or whether a stated reason is true.</p>
 </li>

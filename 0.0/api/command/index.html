@@ -521,6 +521,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../proofs/" class="md-nav__link">
         
   
@@ -683,6 +710,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorials/first-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../package/" class="md-nav__link">
         
   
@@ -772,10 +826,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -793,8 +847,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1122,20 +1176,25 @@ PROBANTIA-EXPERIMENTS — command reference
 -->
 
 <h1 id="the-probantia-experiments-command">The probantia-experiments command</h1>
-<p>The package installs one command, named after the project, with four subcommand groups:</p>
+<p>The package installs one command, named after the project, with five subcommand groups:</p>
 <pre><code class="language-text">probantia-experiments describe
 probantia-experiments improvement score COHORT
 probantia-experiments improvement verify SCORE COHORT
-probantia-experiments study scorer
+probantia-experiments study scorer [FILE]
 probantia-experiments study declare PLAN
 probantia-experiments study ask PLAN FOLDER
 probantia-experiments study compare PLAN FIRST SECOND
 probantia-experiments challenge seal DRAFT FILES NEW_FOLDER
 probantia-experiments challenge check BUNDLE
 probantia-experiments challenge score SET KEY ANSWERS
+probantia-experiments boundary scorer [FILE]
+probantia-experiments boundary declare PLAN
+probantia-experiments boundary ask PLAN FOLDER
+probantia-experiments boundary score PLAN FOLDER
+probantia-experiments boundary compare PLAN FIRST SECOND
 probantia-experiments --help
 </code></pre>
-<p>Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for <code>--help</code>, and chooses the exit code: 0 when done, 2 when a document is refused, 3 when a file is unavailable or the report cannot be written, 4 for an invalid invocation, also when its report cannot be written, and 5 for a score that is not the score of its cohort, for results that depart from their plan and for two results that do not agree. A missing or unknown group is an invalid invocation. See the <a href="../describe/">describe reference</a>, the <a href="../improvement/">improvement reference</a>, the <a href="../study/">study reference</a> and the <a href="../challenge/">challenge reference</a> for the four groups.</p>
+<p>Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for <code>--help</code>, and chooses the exit code: 0 when done, 2 when a document is refused, 3 when a file is unavailable or the report cannot be written, 4 for an invalid invocation, also when its report cannot be written, and 5 for a score that is not the score of its cohort, for results that depart from their plan and for two results that do not agree. A missing or unknown group is an invalid invocation. See the <a href="../describe/">describe reference</a>, the <a href="../improvement/">improvement reference</a>, the <a href="../study/">study reference</a>, the <a href="../challenge/">challenge reference</a> and the <a href="../boundary/">boundary reference</a> for the five groups.</p>
 
 
 <div class="doc doc-object doc-module">
@@ -1146,23 +1205,29 @@ probantia-experiments --help
     <div class="doc doc-contents first">
 
         <p>Run the <code>probantia-experiments</code> command: one entry point, one subcommand group per part.</p>
-<p>The command carries the project's name and has four groups:</p>
+<p>The command carries the project's name and has five groups:</p>
 <p>.. code-block:: text</p>
 <pre><code>probantia-experiments describe
 probantia-experiments improvement score COHORT
 probantia-experiments improvement verify SCORE COHORT
-probantia-experiments study scorer
+probantia-experiments study scorer [FILE]
 probantia-experiments study declare PLAN
 probantia-experiments study ask PLAN FOLDER
 probantia-experiments study compare PLAN FIRST SECOND
 probantia-experiments challenge seal DRAFT FILES NEW_FOLDER
 probantia-experiments challenge check BUNDLE
 probantia-experiments challenge score SET KEY ANSWERS
+probantia-experiments boundary scorer [FILE]
+probantia-experiments boundary declare PLAN
+probantia-experiments boundary ask PLAN FOLDER
+probantia-experiments boundary score PLAN FOLDER
+probantia-experiments boundary compare PLAN FIRST SECOND
 </code></pre>
 <p>Everything after the group name goes unchanged to the group's own entry point:
 :func:<code>probantia_experiments.describe.main</code>, :func:<code>probantia_experiments.improvement.main</code>,
-:func:<code>probantia_experiments.study.main</code> or :func:<code>probantia_experiments.challenge.main</code>. That entry
-point writes the report and chooses the exit code.</p>
+:func:<code>probantia_experiments.study.main</code>, :func:<code>probantia_experiments.challenge.main</code> or
+:func:<code>probantia_experiments.boundary.main</code>. That entry point writes the report and chooses the exit
+code.</p>
 
 
 

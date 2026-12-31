@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://anulum.github.io/probantia-experiments/0.0/proofs/">
       
       
-        <link rel="prev" href="../api/challenge/">
+        <link rel="prev" href="../api/boundary/">
       
       
         <link rel="next" href="../tutorials/first-report/">
@@ -438,6 +438,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -683,6 +710,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/first-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../package/" class="md-nav__link">
         
   
@@ -772,10 +826,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -793,8 +847,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1125,7 +1179,7 @@ PROBANTIA-EXPERIMENTS — what is proved about the package
 <p>Some statements that this documentation makes about the package are proved with <a href="https://lean-lang.org/">Lean</a> for every input, and not only tried on examples. This page names each of them, the function of the package that it is about, and what the proofs leave open.</p>
 <p>A proof speaks about a function written in Lean, not about the Python text. Two things join them:</p>
 <ul>
-<li><strong>The same cases.</strong> The proved functions answer 802 cases, which make up small complete families: for example every order of four keys, a descriptor with each of its fields left out or replaced by other values, or every number of right recipes in classes of up to eight. The answers are tracked in <code>tests/proved_cases.json</code>. A test gives every case to the functions of the package and compares the answers, on every supported CPython.</li>
+<li><strong>The same cases.</strong> The proved functions answer 1116 cases, which make up small complete families: for example every order of four keys, a descriptor with each of its fields left out or replaced by other values, every number of right recipes in classes of up to eight, or every boundary study of up to two points. The answers are tracked in <code>tests/proved_cases.json</code>. A test gives every case to the functions of the package and compares the answers, on every supported CPython.</li>
 <li><strong>The same check for both.</strong> The workflow <em>Proofs</em> builds the proofs with a pinned release of Lean, lets Lean compute the answers again and refuses a tracked file that differs.</li>
 </ul>
 <h2 id="the-statements">The statements</h2>
@@ -1209,20 +1263,41 @@ PROBANTIA-EXPERIMENTS — what is proved about the package
 <td><code>Challenge.outcome_failed</code></td>
 <td>the same</td>
 </tr>
+<tr>
+<td>A predicted boundary is supported exactly when enough points inside pass and every point has the predicted result.</td>
+<td><code>Boundary.boundary_supported</code></td>
+<td>the answers of a boundary study</td>
+</tr>
+<tr>
+<td>It is not supported exactly when a point has another result than the predicted one, whatever is missing.</td>
+<td><code>Boundary.boundary_refuted</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Results that arrive later never change an answer that was given before, unless it was <em>undecided</em>.</td>
+<td><code>Boundary.boundary_stays</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>A model that passes nowhere inside has no supported boundary, and its outside cannot be evaluated.</td>
+<td><code>Boundary.nowhere</code></td>
+<td>the same</td>
+</tr>
 </tbody>
 </table>
-<p>Four of them have a condition, which the package checks by itself:</p>
+<p>Five of them have a condition, which the package checks by itself:</p>
 <ul>
 <li>no object repeats a key (the first two statements); the strict JSON reader refuses such a document;</li>
 <li>an integer is written as JSON writes it, without a zero in front of another digit (<code>Integers.read_exact</code>); the strict JSON reader refuses any other text;</li>
-<li>the level is below one half (<code>Challenge.never_both</code>); the reader of a challenge refuses any other level.</li>
+<li>the level is below one half (<code>Challenge.never_both</code>); the reader of a challenge refuses any other level;</li>
+<li>at least one pass inside is required (<code>Boundary.nowhere</code>); the reader of the plan refuses zero.</li>
 </ul>
 <p><code>proofs/Proofs/Audit.lean</code> lists the same names. It refuses to build when one of them is no theorem, or when any declaration of these files rests on more than the three axioms of Lean's own library, <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. An unfinished proof and a proof by running compiled code both rest on other ones.</p>
 <h2 id="what-stays-outside">What stays outside</h2>
 <ul>
 <li><strong>The Python text itself.</strong> The cases show agreement on the inputs that they list. For other inputs it is an inference from the likeness of both functions, which a reader can compare.</li>
 <li><strong>The syntax of JSON, files and processes.</strong> The proofs begin with a value that has been read, and with a report that was written or not.</li>
-<li><strong>The score of an improvement, the launch of a step, and what a challenge seals and counts.</strong> Tests show their rules; no statement about them is proved.</li>
+<li><strong>The score of an improvement, the launch of a step, what a challenge seals and counts, and when a point of a boundary study passes.</strong> Tests show their rules; no statement about them is proved.</li>
 <li><strong>Everything that is planned.</strong> A statement about a function that does not exist yet would describe a wish.</li>
 </ul>
 <h2 id="build-the-proofs">Build the proofs</h2>

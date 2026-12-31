@@ -29,6 +29,10 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
+         <loc>https://anulum.github.io/probantia-experiments/0.0/api/boundary/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
          <loc>https://anulum.github.io/probantia-experiments/0.0/api/challenge/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
@@ -50,6 +54,10 @@
     </url>
     <url>
          <loc>https://anulum.github.io/probantia-experiments/0.0/api/study/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://anulum.github.io/probantia-experiments/0.0/tutorials/first-boundary/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>

@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://anulum.github.io/probantia-experiments/0.0/package/">
       
       
-        <link rel="prev" href="../tutorials/first-challenge/">
+        <link rel="prev" href="../tutorials/first-boundary/">
       
       
         <link rel="next" href="../THREAT_MODEL/">
@@ -441,6 +441,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../proofs/" class="md-nav__link">
         
   
@@ -600,6 +627,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/first-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -702,10 +756,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -723,8 +777,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1011,15 +1065,16 @@ PROBANTIA-EXPERIMENTS — package description
 -->
 
 <h1 id="probantia-experiments">Probantia Experiments</h1>
-<p>Probantia Experiments is the repository of a part of the Probantia evidence programme. This package is a prototype with its first four capabilities: the harness that every experiment runs in, the score of a paired improvement of one model over three alternatives by a rule that was frozen before the experiment ran, the study that holds the results behind such a score against a frozen plan, and the planted challenge that finds out whether a check notices hidden defects. When finished, it will also hold the adapters of named experiments, a planted challenge for each of their checks and further scorers.</p>
+<p>Probantia Experiments is the repository of a part of the Probantia evidence programme. This package is a prototype with its first five capabilities: the harness that every experiment runs in, the score of a paired improvement of one model over three alternatives by a rule that was frozen before the experiment ran, the study that holds the results behind such a score against a frozen plan, the planted challenge that finds out whether a check notices hidden defects, and the study that asks whether a model that replaces a simulator knows where it holds. When finished, it will also hold the adapters of named experiments, a planted challenge for each of their checks and further scorers.</p>
 <ul>
 <li><code>probantia_experiments.common.harness.run_step</code> runs a program as a step of an experiment. It refuses any frame but the one whose digest the experiment recorded, a changed document of the plan, a network that the frame does not declare and randomness that was not committed before the frame was sealed. It needs Linux on x86-64 or 64-bit ARM.</li>
 <li><code>probantia_experiments.common.launch.start</code> is the same harness for a launcher that keeps the record of a run. Launchers find it by the entry point <code>isolated-step</code> of the group <code>probantia.harnesses</code>.</li>
 <li><code>probantia_experiments.common.custody</code> keeps the secret of an experiment's randomness and releases it once, for the final frame.</li>
 <li>The command <code>probantia-experiments improvement score COHORT</code> reads the frozen rule and the values of every epoch from one JSON document and prints the score: a one-sided bound of Student's t and an interval width for each alternative with epochs as the unit of inference, one of six outcomes, every condition of the rule, the denominators and everything that was left out.</li>
 <li>The command <code>probantia-experiments improvement verify SCORE COHORT</code> computes a score again and names every place that differs. The numbers are the same on every platform.</li>
-<li>The commands <code>probantia-experiments study scorer</code>, <code>study declare PLAN</code>, <code>study ask PLAN FOLDER</code> and <code>study compare PLAN FIRST SECOND</code> hold results against the plan of a study, account for every planned block and compare two results. The same answers come through the adapter protocol of Probantia Admission, so a package with a frozen plan can offer its study to a discovery loop.</li>
+<li>The commands <code>probantia-experiments study scorer [FILE]</code>, <code>study declare PLAN</code>, <code>study ask PLAN FOLDER</code> and <code>study compare PLAN FIRST SECOND</code> hold results against the plan of a study, account for every planned block and compare two results. The same answers come through the adapter protocol of Probantia Admission, so a package with a frozen plan can offer its study to a discovery loop.</li>
 <li>The commands <code>probantia-experiments challenge seal DRAFT FILES NEW_FOLDER</code>, <code>challenge check BUNDLE</code> and <code>challenge score SET KEY ANSWERS</code> hand files with and without planted defects to a check under their digests alone, and decide by exact binomial tails for each class of defects whether the check held, failed or left the question open.</li>
+<li>The commands <code>probantia-experiments boundary scorer [FILE]</code>, <code>boundary declare PLAN</code>, <code>boundary ask PLAN FOLDER</code>, <code>boundary score PLAN FOLDER</code> and <code>boundary compare PLAN FIRST SECOND</code> compare a boundary that was predicted before the training with trajectories of the simulator and of the model, without rounding, and keep apart whether the predictions came true, whether the model holds inside and whether it fails outside.</li>
 <li>The command <code>probantia-experiments describe</code> prints the declared state as one JSON report: the repository, the lifecycle, the prototype maturity, the implemented capabilities, no claim, the qualified and the planned record schemas, the public remote and the concept DOI.</li>
 <li>The package needs <a href="https://github.com/anulum/probantia-admission">Probantia Admission</a>, whose protocol a study answers, and the Python standard library.</li>
 </ul>

@@ -670,6 +670,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../proofs/" class="md-nav__link">
         
   
@@ -832,6 +859,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorials/first-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../package/" class="md-nav__link">
         
   
@@ -921,10 +975,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
             
   
   
@@ -942,8 +996,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_19">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1421,7 +1475,7 @@ PROBANTIA-EXPERIMENTS — study reference
 
 <h1 id="improvement-study">Improvement study</h1>
 <p>The <a href="../improvement/">improvement score</a> takes three things as stated: that its rule was fixed before the values were known, that every enrolled epoch is listed, and why a block was left out. A study holds the results behind a score against a plan that was frozen before them. It refuses results that depart from the plan and lets the score decide about the others.</p>
-<pre><code class="language-text">probantia-experiments study scorer
+<pre><code class="language-text">probantia-experiments study scorer [FILE]
 probantia-experiments study declare PLAN
 probantia-experiments study ask PLAN FOLDER
 probantia-experiments study compare PLAN FIRST SECOND
@@ -1476,6 +1530,7 @@ probantia-experiments study compare PLAN FIRST SECOND
 <p>A plan that cannot succeed is refused before the study runs: at least <code>minimum_epochs</code> of its epochs need <code>minimum_eligible_blocks</code> planned blocks.</p>
 <h2 id="the-scorer">The scorer</h2>
 <p>A plan names the scorer by one digest, and a study with another scorer than the installed one is refused with the code <code>another_scorer</code>. The digest is the SHA-256 of the canonical JSON object that gives every Python source file of this package by its path and the SHA-256 of its bytes. It covers the whole package, so nobody has to judge which file has a part in a result.</p>
+<p><code>scorer FILE</code> writes this object into a new file, whose digest is therefore the one that the plan names. Keep it with the plan: whoever judges the results later can read what the digest covers, and the ten gates of <a href="https://anulum.github.io/probantia-admission/latest/api/gates/">Probantia Admission</a> want it as a file. A file that is there is never replaced.</p>
 <p>The price is that a plan belongs to one release. After an upgrade the old release has to be installed to ask an old study again.</p>
 <p>A discovery loop cannot ask a study whose plan names another scorer, and reports it as faulty. <code>study declare</code> with that plan gives the reason.</p>
 <h2 id="the-results">The results</h2>
@@ -1655,7 +1710,7 @@ where somebody has already scored it also <code>score.json</code>, what
 <code>probantia-experiments improvement score</code> printed.</p>
 <p>The command prints the same answers:</p>
 <p>.. code-block:: text</p>
-<pre><code>probantia-experiments study scorer
+<pre><code>probantia-experiments study scorer [FILE]
 probantia-experiments study declare PLAN
 probantia-experiments study ask PLAN FOLDER
 probantia-experiments study compare PLAN FIRST SECOND
@@ -2088,7 +2143,7 @@ no alternative and are worse than none; <code>None</code> for refused results.</
             </td>
             <td>
               <div class="doc-md-description">
-                <p><code>scorer</code>, <code>declare PLAN</code>, <code>ask PLAN FOLDER</code> or <code>compare PLAN FIRST SECOND</code>; the
+                <p><code>scorer [FILE]</code>, <code>declare PLAN</code>, <code>ask PLAN FOLDER</code> or <code>compare PLAN FIRST SECOND</code>; the
 process arguments when omitted. <code>--help</code>, alone or after one of the words, prints usage.</p>
               </div>
             </td>
