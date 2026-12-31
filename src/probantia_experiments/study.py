@@ -199,7 +199,7 @@ def _leaves(value: JsonValue, place: str) -> Iterator[tuple[str, str]]:
         for name, inner in value.items():
             yield from _leaves(inner, f"{place}.{name}")
     else:
-        yield place, json.dumps(value)
+        yield place, json.dumps(value, allow_nan=False)
 
 
 def _numbers(cohort: Cohort) -> dict[str, str]:
