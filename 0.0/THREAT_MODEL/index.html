@@ -414,6 +414,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/challenge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Challenge reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../proofs/" class="md-nav__link">
         
   
@@ -530,6 +557,33 @@
     
   
     Tutorial of a first study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/first-challenge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first challenge
   
 
     
@@ -751,10 +805,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
         
           
-          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
             
   
   
@@ -772,8 +826,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_17">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_19">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1147,14 +1201,20 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <li><strong>Who is trusted.</strong> The people named in a frame are taken by their names. The custodian is trusted to keep the secret and the record of its release.</li>
 </ul>
 <h2 id="received-documents">Received documents</h2>
-<p>The improvement score and the study read documents that another party may have written.</p>
+<p>The improvement score, the study and the planted challenge read documents that another party may have written.</p>
 <ul>
-<li><strong>Bounded reading.</strong> A document is a regular file with one name and at most 16 MiB. A link, a pipe, a socket, a device and a file with a second name are refused. A cohort has at most 1000 epochs with at most 1000 blocks each and 64 arms, and the plan of a study at most 20 000 blocks.</li>
+<li><strong>Bounded reading.</strong> A document is a regular file with one name and at most 16 MiB. A link, a pipe, a socket, a device and a file with a second name are refused. A cohort has at most 1000 epochs with at most 1000 blocks each and 64 arms, and the plan of a study at most 20 000 blocks. A challenge has at most 10 000 files with 64 MiB together.</li>
 <li><strong>Closed form.</strong> A member that is missing, unknown or of another form is refused with a closed code. The detail names the place and never repeats the content.</li>
 <li><strong>No silent rounding.</strong> Decimal numbers travel as text and are taken exactly. A binary fraction, <code>NaN</code> and an infinity are refused.</li>
-<li><strong>Nothing is written.</strong> The command reads the named files and prints one report. It opens no connection and runs nothing that a document names.</li>
+<li><strong>Only a sealed challenge is written.</strong> <code>challenge seal</code> makes one new folder that only its owner can open, and refuses a folder that is there. Every other command reads the named files and prints one report. It opens no connection and runs nothing that a document names.</li>
 <li><strong>What a document says about itself is not trusted.</strong> A recorded score is confirmed only when it is computed again from its cohort. The digests of a registration and of a planning record are carried along; nothing here looks them up.</li>
-<li><strong>Results cannot change their plan.</strong> A study takes the rule, the scorer, the blocks and the reasons for leaving one out from the plan alone and refuses results that state anything else. It cannot see when the plan was written, or whether a stated reason is true.</li>
+<li>
+<p><strong>Results cannot change their plan.</strong> A study takes the rule, the scorer, the blocks and the reasons for leaving one out from the plan alone and refuses results that state anything else. It cannot see when the plan was written, or whether a stated reason is true.</p>
+</li>
+<li>
+<p><strong>A name in a draft is no path.</strong> It has no separator, so only files of the named folder are read, and what is written is called by its digest.</p>
+</li>
+<li><strong>A key cannot be guessed.</strong> It holds 32 random bytes, so its digest in the set tells nothing. Who can read the files of the planter's user can read the key; keep it where the check does not run.</li>
 </ul>
 <h2 id="future-domain-inputs">Future domain inputs</h2>
 <p><strong>Supplied data, with no authority.</strong> The following inputs are treated strictly as supplied data:</p>
@@ -1189,8 +1249,8 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <td>Only released, pinned distributions are installed, in a clean environment</td>
 </tr>
 <tr>
-<td>A check that a planted challenge can fool</td>
-<td>Challenges are committed before the cycle and realised by a separate actor</td>
+<td>A check that misses defects nobody told it about</td>
+<td>Planted challenges are sealed before the cycle and realised by a separate actor</td>
 </tr>
 </tbody>
 </table>

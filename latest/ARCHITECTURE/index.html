@@ -340,6 +340,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-challenge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The challenge
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -555,6 +566,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/challenge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Challenge reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../proofs/" class="md-nav__link">
         
   
@@ -690,6 +728,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/first-challenge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first challenge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../package/" class="md-nav__link">
         
   
@@ -779,10 +844,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" >
         
           
-          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
             
   
   
@@ -800,8 +865,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_17">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_19">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1124,6 +1189,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-challenge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The challenge
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1196,7 +1272,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <p><strong>What received metadata cannot do:</strong> select another acceptance policy or grant domain authority.</p>
 <p>Foundation qualification is in progress.</p>
 <h2 id="implemented-capabilities">Implemented capabilities</h2>
-<p>The package has three capabilities, the <a href="../api/harness/">experiment harness</a>, the <a href="../api/improvement/">improvement score</a> and the <a href="../api/study/">improvement study</a>. The study rests on the score. The harness and these two do not import each other.</p>
+<p>The package has four capabilities, the <a href="../api/harness/">experiment harness</a>, the <a href="../api/improvement/">improvement score</a>, the <a href="../api/study/">improvement study</a> and the <a href="../api/challenge/">planted challenge</a>. The study rests on the score. Otherwise none of the four imports another.</p>
 <h3 id="the-harness">The harness</h3>
 <table>
 <thead>
@@ -1273,6 +1349,22 @@ PROBANTIA-EXPERIMENTS — repository foundation
 </tbody>
 </table>
 <p>The reader of the plan lies below it and shares the form of the rule with the reader of the cohort. The study computes no number of its own: the outcome, the bounds and the estimates are those of the score. It imports <code>probantia_admission.adapter</code> for the words of the protocol. Probantia finds a study by an entry point of the group <code>probantia.experiments</code>; this package declares none, because it holds no plan.</p>
+<h3 id="the-challenge">The challenge</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>probantia_experiments.challenge</code></td>
+<td>Seals a challenge, holds a bundle against its set and scores the answers of a check</td>
+</tr>
+</tbody>
+</table>
+<p>Below it lie the readers of its documents and the exact binomial tails. It writes new files with the function that also keeps the secret of the harness.</p>
 <h2 id="intended-domain-boundaries">Intended domain boundaries</h2>
 <table>
 <thead>
@@ -1294,9 +1386,9 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <td>Bound parameter digests and every refusal</td>
 </tr>
 <tr>
-<td>Planted challenge set</td>
-<td>Can a check be fooled</td>
-<td>Commitment before the cycle and a separate realising actor</td>
+<td>Planted challenge</td>
+<td>Does the check of an experiment notice defects</td>
+<td>A set sealed before the cycle, a separate realising actor and the proven order of set, answers and key</td>
 </tr>
 <tr>
 <td>Scorer projection</td>
@@ -1317,15 +1409,19 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <li><code>probantia_experiments.improvement_cohort.v1</code></li>
 <li><code>probantia_experiments.improvement_plan.v1</code></li>
 <li><code>probantia_experiments.improvement_score.v1</code></li>
+<li><code>probantia_experiments.planted_challenge_answers.v1</code></li>
+<li><code>probantia_experiments.planted_challenge_draft.v1</code></li>
+<li><code>probantia_experiments.planted_challenge_key.v1</code></li>
+<li><code>probantia_experiments.planted_challenge_score.v1</code></li>
+<li><code>probantia_experiments.planted_challenge_set.v1</code></li>
 </ul>
 <p>Planned:</p>
 <ul>
 <li><code>probantia_experiments.adapter_declaration.v1</code></li>
 <li><code>probantia_experiments.inspection_report.v1</code></li>
-<li><code>probantia_experiments.planted_challenge_set.v1</code></li>
 <li><code>probantia_experiments.scorer_projection.v1</code></li>
 </ul>
-<p>The planned identifiers are declarations. None of these four is registered or qualified here.</p>
+<p>The planned identifiers are declarations. None of these three is registered or qualified here.</p>
 <p>Read <a href="../validation-tooling/">validation tooling</a> for the executable repository interfaces.</p>
 
 

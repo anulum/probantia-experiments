@@ -412,6 +412,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/challenge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Challenge reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../proofs/" class="md-nav__link">
         
   
@@ -547,6 +574,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/first-challenge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial of a first challenge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../package/" class="md-nav__link">
         
   
@@ -638,10 +692,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_19" checked>
         
           
-          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
             
   
   
@@ -659,8 +713,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_17">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_19_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_19">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -966,6 +1020,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#planted-challenge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planted challenge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#maintained-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1074,6 +1139,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#planted-challenge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planted challenge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#maintained-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1138,8 +1214,8 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <p><strong>Not qualified here:</strong></p>
 <ul>
 <li>any adapter schema;</li>
-<li>any inspector or challenge;</li>
-<li>the experiment harness, the improvement score and the improvement study, beyond what their sections state;</li>
+<li>any inspector;</li>
+<li>the experiment harness, the improvement score, the improvement study and the planted challenge, beyond what their sections state;</li>
 <li>any experiment.</li>
 </ul>
 <h2 id="experiment-harness">Experiment harness</h2>
@@ -1186,6 +1262,19 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <li>the reader of the plan and the hosted JSON Schema give one answer to each listed fault, except for the rules that the schema's description leaves to the reader.</li>
 </ul>
 <p><strong>Limits.</strong> Every plan and every result of the tests is synthetic; no study has run. A study compares two documents. It does not show that the plan is older than the values, that the stated reasons are true, that the installed source files are the ones that ran, or anything that a score does not show. The reference page, <code>docs/api/study.md</code>, lists the limits.</p>
+<h2 id="planted-challenge">Planted challenge</h2>
+<p>The fourth implemented capability is the planted challenge, <code>probantia_experiments.challenge</code>, run as <code>probantia-experiments challenge seal|check|score</code> through the command module.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_binomial_tails.py</code>, <code>tests/test_challenge.py</code>, <code>tests/test_challenge_command.py</code>, <code>tests/test_challenge_form.py</code>, <code>tests/test_challenge_properties.py</code>):</p>
+<ul>
+<li>what is handed over names each file by its digest, in ascending order, and holds no name of a file or a recipe;</li>
+<li>the key is bound by the digest of its canonical form, every key has random bytes of its own, and a key, answers or files that belong to another set are refused;</li>
+<li>over generated numbers both tails are the sums of probabilities that are added up trial by trial;</li>
+<li>one more right recipe never lowers a finding, and no number of right recipes refuses both hypotheses at a level below one half;</li>
+<li>a class has enough recipes exactly when a check without a mistake can hold, and a draft with fewer is refused;</li>
+<li>over generated challenges and answers the counts, the findings and the outcome are those that the tests compute themselves; a recipe with one wrong file is wrong, and an unanswered file counts against the check;</li>
+<li>the readers and the hosted JSON Schemas give one answer to each listed fault, except for the rules that the descriptions of the schemas leave to the readers.</li>
+</ul>
+<p><strong>Limits.</strong> Every challenge of the tests is made up; no check of an experiment has been tested by one. A score speaks about the classes and the recipes that were planted. It does not show that the set is older than the answers or that the key was opened last, or that the parties are who they say. The reference page, <code>docs/api/challenge.md</code>, lists the limits.</p>
 <h2 id="maintained-scope">Maintained scope</h2>
 <p>The Python repository controls and their dedicated tests are enrolled in:</p>
 <ul>
@@ -1209,7 +1298,7 @@ PROBANTIA-EXPERIMENTS — repository foundation
 <li><strong>Inspection.</strong> A passing inspection shows integrity and completeness, not domain correctness.</li>
 <li><strong>Workflows.</strong> A static workflow policy check is not hosted execution.</li>
 </ul>
-<p><strong>Proved statements.</strong> Nine statements about the canonical form, integers, exit codes and the packaged descriptor are proved with Lean, and the tests compare the package with the proved functions on 274 cases. The page <code>docs/proofs.md</code> names each statement and what stays outside.</p>
+<p><strong>Proved statements.</strong> Fourteen statements about the canonical form, integers, exit codes, the packaged descriptor and the decision of a planted challenge are proved with Lean, and the tests compare the package with the proved functions on 802 cases. The page <code>docs/proofs.md</code> names each statement and what stays outside.</p>
 <p><strong>The maintained repository controls do not establish:</strong></p>
 <ul>
 <li>domain correctness;</li>
