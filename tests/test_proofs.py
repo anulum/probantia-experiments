@@ -42,7 +42,7 @@ def test_the_page_names_exactly_the_statements_that_are_audited() -> None:
     """Find every name once in both lists, in one order, and as a theorem in the file of its namespace."""
     listed = _listed()
     assert listed == _stated()
-    assert len(set(listed)) == len(listed) == 14
+    assert len(set(listed)) == len(listed) == 18
     for name in listed:
         space, theorem = name.split(".")
         text = (PROOFS / f"{space}.lean").read_text(encoding="utf-8")
